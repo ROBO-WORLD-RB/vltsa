@@ -275,8 +275,8 @@ export function createApp(options = {}) {
     if (!Number.isSafeInteger(amountCents) || amountCents<100) return res.status(409).json({error:'This order cannot be priced right now.'});
     const id = randomUUID(), token = randomBytes(32).toString('hex');
     const software = softwareOrders();
-    try { software.create({id,token,email,amount_cents:amountCents,items:lines,status:'creating',created_at:Date.now()}); }
-    catch { return res.status(503).json({error:'Order storage is temporarily unavailable.'}); }
+    try { await software.create({id,token,email,amount_cents:amountCents,items:lines,status:'creating',created_at:Date.now()}); }
+    catch(e) { console.error('[software-create]', 'status=', e.status, 'msg=', (e.message??'').slice(0,200)); return res.status(503).json({error:'Order storage is temporarily unavailable.', code:'appwrite_create_failed'}); }
     try {
       const invoice = await provider('invoice', {
         amount: amountCents/100, currency:'USD', lifetime:60, mixed_payment:false,
@@ -298,8 +298,10 @@ export function createApp(options = {}) {
         :e.httpStatus>=500?'provider_unavailable'
         :e.name==='TimeoutError'||e.name==='AbortError'?'provider_timeout'
         :e.message==='Invalid payment expiry'||e.message==='Invalid payment invoice'?'provider_invalid_response'
+        :e.status===404?'appwrite_row_missing'
+        :e.status>=400&&e.status<500?'appwrite_write_failed'
         :'provider_rejected';
-      console.error('[software-checkout]', code, 'http=', e.httpStatus, 'providerStatus=', e.providerStatus, 'msg=', e.providerMessage ?? e.message);
+      console.error('[software-checkout]', code, 'http=', e.httpStatus, 'providerStatus=', e.providerStatus, 'appwriteStatus=', e.status, 'name=', e.name, 'msg=', (e.providerMessage ?? e.message ?? '').slice(0,300));
       res.status(502).json({error:'Unable to start payment. Please contact support before retrying.', code});
     }
   });
