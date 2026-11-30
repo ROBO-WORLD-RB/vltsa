@@ -63,6 +63,10 @@ export function createApp(options = {}) {
     if (!response.ok || providerError || result.status !== 200) {
       const error = new Error('Payment provider rejected request');
       error.definitive = response.status >= 400 && response.status < 500;
+      error.httpStatus = response.status;
+      error.providerStatus = result?.status ?? null;
+      error.providerMessage = typeof result?.message === 'string' ? result.message.slice(0,200) : null;
+      console.error('[oxapay]', endpoint, 'http=', response.status, 'providerStatus=', result?.status, 'msg=', error.providerMessage);
       throw error;
     }
     return result.data;
@@ -288,8 +292,15 @@ export function createApp(options = {}) {
       await software.setInvoice(id,{trackId:String(invoice.track_id),paymentUrl:url.href,expiresAt:Number(invoice.expired_at)*1000});
       res.status(201).json({id,amountCents,currency:'USD',status:'payment_pending',providerStatus:'pending',expiresAt:Number(invoice.expired_at)*1000,paidAt:null,paymentUrl:url.href,token});
     } catch(e) {
-      software.setStatus(id,e.definitive?'failed':'invoice_unknown');
-      res.status(502).json({error:'Unable to start payment. Please contact support before retrying.'});
+      try { await software.setStatus(id,e.definitive?'failed':'invoice_unknown'); } catch { /* ignore */ }
+      const code = e.providerStatus===401?'provider_unauthorized'
+        :e.providerStatus===400?'provider_bad_request'
+        :e.httpStatus>=500?'provider_unavailable'
+        :e.name==='TimeoutError'||e.name==='AbortError'?'provider_timeout'
+        :e.message==='Invalid payment expiry'||e.message==='Invalid payment invoice'?'provider_invalid_response'
+        :'provider_rejected';
+      console.error('[software-checkout]', code, 'http=', e.httpStatus, 'providerStatus=', e.providerStatus, 'msg=', e.providerMessage ?? e.message);
+      res.status(502).json({error:'Unable to start payment. Please contact support before retrying.', code});
     }
   });
   app.get('/api/software/orders/:token', rateLimit({windowMs:60000,limit:120,standardHeaders:'draft-8',legacyHeaders:false}), async(req,res) => {
@@ -301,6 +312,38 @@ export function createApp(options = {}) {
       try { order = await reconcileSoftware(order); } catch { /* Keep the last verified state. */ }
     }
     res.json(publicSoftwareOrder(order));
+  });
+  app.get('/api/diagnostics', async (req,res) => {
+    const token = (process.env.DIAGNOSTICS_TOKEN ?? '').trim();
+    if (!token || req.get('x-diagnostics-token') !== token) return res.status(404).json({error:'Not found.'});
+    const shape = v => v ? { present: true, length: v.length } : { present: false };
+    const env = {
+      ORDER_STORE: process.env.ORDER_STORE ?? null,
+      OXAPAY_SANDBOX: process.env.OXAPAY_SANDBOX ?? null,
+      PUBLIC_BASE_URL: process.env.PUBLIC_BASE_URL ?? null,
+      OXAPAY_MERCHANT_API_KEY: shape((process.env.OXAPAY_MERCHANT_API_KEY ?? '').trim()),
+      APPWRITE_ENDPOINT: process.env.APPWRITE_ENDPOINT ?? null,
+      APPWRITE_PROJECT_ID: shape((process.env.APPWRITE_PROJECT_ID ?? '').trim()),
+      APPWRITE_API_KEY: shape((process.env.APPWRITE_API_KEY ?? '').trim()),
+      APPWRITE_DATABASE_ID: shape((process.env.APPWRITE_DATABASE_ID ?? '').trim()),
+      APPWRITE_ORDERS_COLLECTION_ID: shape((process.env.APPWRITE_ORDERS_COLLECTION_ID ?? '').trim())
+    };
+    let appwrite = {ok:false};
+    try { await store.health?.(); appwrite = {ok:true}; }
+    catch(e) { appwrite = {ok:false, status: e.status ?? null, message: (e.message??'').slice(0,200)}; }
+    let oxapay = {ok:false};
+    if (apiKey) {
+      try {
+        const r = await fetcher('https://api.oxapay.com/v1/payment/invoice', {
+          method:'POST', headers:{'Content-Type':'application/json', merchant_api_key:apiKey},
+          body: JSON.stringify({amount:1, currency:'USD', lifetime:60, mixed_payment:false, order_id:'diag-'+randomUUID(), email:'diag@example.com', description:'diagnostics probe'}),
+          signal: AbortSignal.timeout(10000)
+        });
+        const body = await r.json().catch(()=>({}));
+        oxapay = {ok: r.ok && body?.status===200, httpStatus:r.status, providerStatus: body?.status ?? null, message: typeof body?.message==='string'?body.message.slice(0,200):null};
+      } catch(e) { oxapay = {ok:false, message:(e.message??'').slice(0,200), name:e.name}; }
+    }
+    res.json({env, appwrite, oxapay, sandbox, publicBaseUrl: baseUrl});
   });
   app.use('/api', (req,res)=>res.status(404).json({error:'Endpoint not found.'}));
   // Software Catalog is an isolated extension: existing catalogue routes are untouched.
