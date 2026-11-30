@@ -1,250 +1,5 @@
 [
   {
-    "id": "2b49df8d-acc0-48b5-b1ca-7cb5628b7223",
-    "name": "@root",
-    "priceCents": 6200000,
-    "category": "discord",
-    "tag": "OG",
-    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
-    "description": [
-      "Sniped username: @root",
-      "Instant delivery of Discord account",
-      "Full access + OGE (original email)",
-      "No past owners",
-      "Insane dev username"
-    ],
-    "active": true,
-    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
-  },
-  {
-    "id": "6e1241c4-e68a-45ba-9470-c7a2a1471d97",
-    "name": "@asap",
-    "priceCents": 2250000,
-    "category": "discord",
-    "tag": "OG",
-    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
-    "description": [
-      "Sniped username: @asap",
-      "Instant delivery of Discord account",
-      "Full access + OGE (original email)",
-      "No past owners"
-    ],
-    "active": true,
-    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
-  },
-  {
-    "id": "ac2b3294-675a-4bf5-8a77-27c490fafda6",
-    "name": "@btw",
-    "priceCents": 2250000,
-    "category": "discord",
-    "tag": "OG",
-    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
-    "description": [
-      "Sniped username: @btw",
-      "Instant delivery of Discord account",
-      "Full access + OGE (original email)",
-      "No past owners"
-    ],
-    "active": true,
-    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
-  },
-  {
-    "id": "bc566e30-ec7a-45d0-9f6b-76fcd786de4a",
-    "name": "@bby",
-    "priceCents": 2250000,
-    "category": "discord",
-    "tag": "OG",
-    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
-    "description": [
-      "Sniped username: @bby",
-      "Instant delivery of Discord account",
-      "Full access + OGE (original email)",
-      "No past owners"
-    ],
-    "active": true,
-    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
-  },
-  {
-    "id": "169ef7a6-08b2-4dd2-bbe7-a25f631e5f06",
-    "name": "@erase",
-    "priceCents": 2057136,
-    "category": "discord",
-    "tag": "OG",
-    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
-    "description": [
-      "Sniped username: @erase",
-      "Instant delivery of Discord account",
-      "Full access + OGE (original email)",
-      "No past owners"
-    ],
-    "active": true,
-    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
-  },
-  {
-    "id": "89e47a29-a47a-4a32-a87a-e161a5a6ab26",
-    "name": "@87",
-    "priceCents": 2000000,
-    "category": "discord",
-    "tag": "2 Char",
-    "image": "/assets/6b3fb546-a305-43f4-9ff3-72169a90a06b.png",
-    "description": [
-      "Sniped username: @87",
-      "Instant delivery of Discord account",
-      "Full access + OGE (original email)",
-      "No past owners"
-    ],
-    "active": true,
-    "modelUrl": "/assets/models/4359e653-6942-40e7-a89c-d32b5e65c89f.glb"
-  },
-  {
-    "id": "c03dccb6-c1e1-4c4b-bf7e-4e13ce5bfc22",
-    "name": "@wu",
-    "priceCents": 1950000,
-    "category": "discord",
-    "tag": "2 Char",
-    "image": "/assets/6b3fb546-a305-43f4-9ff3-72169a90a06b.png",
-    "description": [
-      "Sniped username: @wu",
-      "Instant delivery of Discord account",
-      "Full access + OGE (original email)",
-      "No past owners"
-    ],
-    "active": true,
-    "modelUrl": "/assets/models/4359e653-6942-40e7-a89c-d32b5e65c89f.glb"
-  },
-  {
-    "id": "ca0216d9-ac9f-4d60-83ef-74d3fa748864",
-    "name": "@have",
-    "priceCents": 1750000,
-    "category": "discord",
-    "tag": "OG",
-    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
-    "description": [
-      "Sniped username: @have",
-      "Instant delivery of Discord account",
-      "Full access + OGE (original email)",
-      "No past owners"
-    ],
-    "active": true,
-    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
-  },
-  {
-    "id": "c7c8092f-b61d-4677-813b-25d879b7430d",
-    "name": "@gey",
-    "priceCents": 1500000,
-    "category": "discord",
-    "tag": "OG",
-    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
-    "description": [
-      "Sniped username: @gey",
-      "Instant delivery of Discord account",
-      "Full access + OGE (original email)",
-      "No past owners",
-      "Sounds like 'gay'"
-    ],
-    "active": true,
-    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
-  },
-  {
-    "id": "fff85435-465e-49a4-952e-61fdf70cce2d",
-    "name": "@lg",
-    "priceCents": 1402923,
-    "category": "discord",
-    "tag": "2 Char",
-    "image": "/assets/6b3fb546-a305-43f4-9ff3-72169a90a06b.png",
-    "description": [
-      "Sniped username: @lg",
-      "Instant delivery of Discord account",
-      "Full access + OGE (original email)",
-      "Name of Electronics company",
-      "Short for \"let's go\"",
-      "No past owners"
-    ],
-    "active": true,
-    "modelUrl": "/assets/models/4359e653-6942-40e7-a89c-d32b5e65c89f.glb"
-  },
-  {
-    "id": "62386f52-1dea-4329-9129-9b864b19a402",
-    "name": "@.0",
-    "priceCents": 1400000,
-    "category": "discord",
-    "tag": "2 Char",
-    "image": "/assets/6b3fb546-a305-43f4-9ff3-72169a90a06b.png",
-    "description": [
-      "Sniped username: @.0",
-      "Instant delivery of Discord account",
-      "Full access + OGE (original email)",
-      "No past owners"
-    ],
-    "active": true,
-    "modelUrl": "/assets/models/4359e653-6942-40e7-a89c-d32b5e65c89f.glb"
-  },
-  {
-    "id": "e39f55d0-e783-4b10-a086-6aa2ac006d73",
-    "name": "@higuruma",
-    "priceCents": 1050000,
-    "category": "discord",
-    "tag": "OG",
-    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
-    "description": [
-      "Sniped username: @higuruma",
-      "Instant delivery of Discord account",
-      "Full access + OGE (original email)",
-      "No past owners",
-      "Anime character"
-    ],
-    "active": true,
-    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
-  },
-  {
-    "id": "87dd986a-fa6a-4972-8b96-f984b55a528c",
-    "name": "@leach",
-    "priceCents": 950000,
-    "category": "discord",
-    "tag": "OG",
-    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
-    "description": [
-      "Sniped username: @leach",
-      "Instant delivery of Discord account",
-      "Full access + OGE (original email)",
-      "No past owners"
-    ],
-    "active": true,
-    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
-  },
-  {
-    "id": "46dd617e-6b3e-49b4-a50b-712a152a4648",
-    "name": "@clam",
-    "priceCents": 850000,
-    "category": "discord",
-    "tag": "OG",
-    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
-    "description": [
-      "Sniped username: @clam",
-      "Instant delivery of Discord account",
-      "Full access + OGE (original email)",
-      "No past owners"
-    ],
-    "active": true,
-    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
-  },
-  {
-    "id": "cdc72736-e4c1-4c0e-9b37-fce6ee957b4e",
-    "name": "@coerce",
-    "priceCents": 750000,
-    "category": "discord",
-    "tag": "OG",
-    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
-    "description": [
-      "Sniped username: @coerce",
-      "Instant delivery of Discord account",
-      "Full access + OGE (original email)",
-      "No past owners"
-    ],
-    "active": true,
-    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
-  },
-  {
     "id": "3ccda0b4-b4a7-4c6a-b26d-0ad795d5122b",
     "name": "Splash",
     "priceCents": 733676,
@@ -584,473 +339,2832 @@
     "active": true
   },
   {
-    "id": "twitter-titan",
-    "name": "@titan",
-    "category": "twitter",
-    "priceCents": 133735,
-    "tag": "OG",
-    "image": "/assets/twitter-legend.svg",
-    "modelUrl": "/assets/models/twitter-legend.glb",
+    "id": "fff85435-465e-49a4-952e-61fdf70cce2d",
+    "name": "@lg",
+    "priceCents": 1200000,
+    "category": "discord",
+    "tag": "2 Char",
+    "image": "/assets/6b3fb546-a305-43f4-9ff3-72169a90a06b.png",
     "description": [
-      "X / Twitter handle: @titan",
-      "Legacy era username",
-      "187.47K followers"
+      "Sniped username: @lg",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Two-letter legend. Ultra-clean dev handle.",
+      "Three-character (or shorter) OG tier"
     ],
-    "active": true
+    "active": true,
+    "modelUrl": "/assets/models/4359e653-6942-40e7-a89c-d32b5e65c89f.glb"
   },
   {
-    "id": "twitter-icon",
-    "name": "@icon",
-    "category": "twitter",
-    "priceCents": 122160,
-    "tag": "OG",
-    "image": "/assets/twitter-legend.svg",
-    "modelUrl": "/assets/models/twitter-legend.glb",
+    "id": "c03dccb6-c1e1-4c4b-bf7e-4e13ce5bfc22",
+    "name": "@wu",
+    "priceCents": 1044400,
+    "category": "discord",
+    "tag": "2 Char",
+    "image": "/assets/6b3fb546-a305-43f4-9ff3-72169a90a06b.png",
     "description": [
-      "X / Twitter handle: @icon",
-      "Legacy era username",
-      "164.32K followers"
+      "Sniped username: @wu",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Classic two-letter. Pronounceable and short.",
+      "Three-character (or shorter) OG tier"
     ],
-    "active": true
+    "active": true,
+    "modelUrl": "/assets/models/4359e653-6942-40e7-a89c-d32b5e65c89f.glb"
   },
   {
-    "id": "twitter-legend",
-    "name": "@legend",
-    "category": "twitter",
-    "priceCents": 164400,
-    "tag": "OG",
-    "image": "/assets/twitter-legend.svg",
-    "modelUrl": "/assets/models/twitter-legend.glb",
+    "id": "89e47a29-a47a-4a32-a87a-e161a5a6ab26",
+    "name": "@87",
+    "priceCents": 300000,
+    "category": "discord",
+    "tag": "Numeric",
+    "image": "/assets/6b3fb546-a305-43f4-9ff3-72169a90a06b.png",
     "description": [
-      "X / Twitter handle: @legend",
-      "2012-era handle",
-      "248.80K followers"
+      "Sniped username: @87",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Pure numeric two-digit. Year-code vibe.",
+      "Three-character (or shorter) OG tier"
     ],
-    "active": true
+    "active": true,
+    "modelUrl": "/assets/models/4359e653-6942-40e7-a89c-d32b5e65c89f.glb"
   },
   {
-    "id": "twitter-reign",
-    "name": "@reign",
-    "category": "twitter",
-    "priceCents": 137570,
-    "tag": "OG",
-    "image": "/assets/twitter-legend.svg",
-    "modelUrl": "/assets/models/twitter-legend.glb",
+    "id": "ac2b3294-675a-4bf5-8a77-27c490fafda6",
+    "name": "@btw",
+    "priceCents": 1100000,
+    "category": "discord",
+    "tag": "3 Char",
+    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
     "description": [
-      "X / Twitter handle: @reign",
-      "Legacy era username",
-      "195.14K followers"
+      "Sniped username: @btw",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Chat-native acronym. Instantly readable.",
+      "Three-character (or shorter) OG tier"
     ],
-    "active": true
+    "active": true,
+    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
   },
   {
-    "id": "twitter-oracle",
-    "name": "@oracle",
-    "category": "twitter",
-    "priceCents": 198360,
-    "tag": "OG",
-    "image": "/assets/twitter-legend.svg",
-    "modelUrl": "/assets/models/twitter-legend.glb",
+    "id": "bc566e30-ec7a-45d0-9f6b-76fcd786de4a",
+    "name": "@bby",
+    "priceCents": 1000000,
+    "category": "discord",
+    "tag": "3 Char",
+    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
     "description": [
-      "X / Twitter handle: @oracle",
-      "2014-era handle",
-      "316.72K followers"
+      "Sniped username: @bby",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Playful three-letter staple.",
+      "Three-character (or shorter) OG tier"
     ],
-    "active": true
+    "active": true,
+    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
   },
   {
-    "id": "twitter-bronze",
-    "name": "@bronze",
-    "category": "twitter",
-    "priceCents": 116315,
-    "tag": "OG",
-    "image": "/assets/twitter-legend.svg",
-    "modelUrl": "/assets/models/twitter-legend.glb",
+    "id": "10ebf83f-a090-4c78-9ddf-7ea0d58c31d8",
+    "name": "@kai",
+    "priceCents": 1088900,
+    "category": "discord",
+    "tag": "3 Char",
+    "image": "/assets/6b3fb546-a305-43f4-9ff3-72169a90a06b.png",
     "description": [
-      "X / Twitter handle: @bronze",
-      "Legacy era username",
-      "152.63K followers"
+      "Sniped username: @kai",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Clean three-letter name handle.",
+      "Three-character (or shorter) OG tier"
     ],
-    "active": true
+    "active": true,
+    "modelUrl": "/assets/models/4359e653-6942-40e7-a89c-d32b5e65c89f.glb"
   },
   {
-    "id": "instagram-crown",
-    "name": "@crown",
-    "category": "instagram",
-    "priceCents": 138711,
-    "tag": "OG",
-    "image": "/assets/instagram-legend.svg",
-    "modelUrl": "/assets/models/instagram-legend.glb",
+    "id": "dcfe92ad-7302-4145-848e-ecf76b3ca30a",
+    "name": "@zen",
+    "priceCents": 1133300,
+    "category": "discord",
+    "tag": "3 Char",
+    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
     "description": [
-      "Instagram handle: @crown",
-      "Short handle",
-      "284.47K followers",
-      "3.82M profile views"
+      "Sniped username: @zen",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Calm, memorable, iconic.",
+      "Three-character (or shorter) OG tier"
     ],
-    "active": true
+    "active": true,
+    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
   },
   {
-    "id": "instagram-prime",
-    "name": "@prime",
-    "category": "instagram",
-    "priceCents": 107310,
-    "tag": "OG",
-    "image": "/assets/instagram-legend.svg",
-    "modelUrl": "/assets/models/instagram-legend.glb",
+    "id": "01c459c4-f08d-44a9-bf8a-626d02782cf0",
+    "name": "@rex",
+    "priceCents": 1111100,
+    "category": "discord",
+    "tag": "3 Char",
+    "image": "/assets/6b3fb546-a305-43f4-9ff3-72169a90a06b.png",
     "description": [
-      "Instagram handle: @prime",
-      "Short handle",
-      "196.25K followers",
-      "2.41M profile views"
+      "Sniped username: @rex",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Short, strong, instantly familiar.",
+      "Three-character (or shorter) OG tier"
     ],
-    "active": true
+    "active": true,
+    "modelUrl": "/assets/models/4359e653-6942-40e7-a89c-d32b5e65c89f.glb"
   },
   {
-    "id": "instagram-onyx",
-    "name": "@onyx",
-    "category": "instagram",
-    "priceCents": 98554,
+    "id": "51016cea-1e0a-47fb-849f-d42b69b0c43d",
+    "name": "@nyx",
+    "priceCents": 1200000,
+    "category": "discord",
     "tag": "OG",
-    "image": "/assets/instagram-legend.svg",
-    "modelUrl": "/assets/models/instagram-legend.glb",
+    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
     "description": [
-      "Instagram handle: @onyx",
-      "Short handle",
-      "172.08K followers",
-      "1.98M profile views"
+      "Sniped username: @nyx",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Mythic three-letter. Rare across platforms.",
+      "Three-character (or shorter) OG tier"
     ],
-    "active": true
+    "active": true,
+    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
   },
   {
-    "id": "instagram-blaze",
-    "name": "@blaze",
-    "category": "instagram",
-    "priceCents": 121229,
-    "tag": "OG",
-    "image": "/assets/instagram-legend.svg",
-    "modelUrl": "/assets/models/instagram-legend.glb",
+    "id": "414bbee0-ef24-4e36-a4c4-f2481b3109f8",
+    "name": "@sun",
+    "priceCents": 1155600,
+    "category": "discord",
+    "tag": "3 Char",
+    "image": "/assets/6b3fb546-a305-43f4-9ff3-72169a90a06b.png",
     "description": [
-      "Instagram handle: @blaze",
-      "Short handle",
-      "251.63K followers",
-      "1.64M profile views"
+      "Sniped username: @sun",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Elemental word handle. Globally recognised.",
+      "Three-character (or shorter) OG tier"
     ],
-    "active": true
+    "active": true,
+    "modelUrl": "/assets/models/4359e653-6942-40e7-a89c-d32b5e65c89f.glb"
   },
   {
-    "id": "instagram-phantom",
+    "id": "5190b436-2122-41a9-9f5b-9797f4d35a6e",
+    "name": "@ice",
+    "priceCents": 1177800,
+    "category": "discord",
+    "tag": "3 Char",
+    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
+    "description": [
+      "Sniped username: @ice",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Cold, clean, iconic.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
+  },
+  {
+    "id": "b857bc29-067e-4f76-b55a-59f5b5c3027d",
+    "name": "@owl",
+    "priceCents": 1022200,
+    "category": "discord",
+    "tag": "3 Char",
+    "image": "/assets/6b3fb546-a305-43f4-9ff3-72169a90a06b.png",
+    "description": [
+      "Sniped username: @owl",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Short word handle with character.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/4359e653-6942-40e7-a89c-d32b5e65c89f.glb"
+  },
+  {
+    "id": "c3a31b7c-74b4-4a2f-8f5c-68081ea0d2db",
+    "name": "@vex",
+    "priceCents": 1200000,
+    "category": "discord",
+    "tag": "3 Char",
+    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
+    "description": [
+      "Sniped username: @vex",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Edgy, short, dev-friendly.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
+  },
+  {
+    "id": "3ca76ccb-dab7-4e7f-bd34-461d40b2e941",
+    "name": "@foo",
+    "priceCents": 1050000,
+    "category": "discord",
+    "tag": "3 Char",
+    "image": "/assets/6b3fb546-a305-43f4-9ff3-72169a90a06b.png",
+    "description": [
+      "Sniped username: @foo",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Programmer-canon placeholder — now a handle.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/4359e653-6942-40e7-a89c-d32b5e65c89f.glb"
+  },
+  {
+    "id": "bff855e6-d479-4d96-b09a-fd01e6830b17",
+    "name": "@ash",
+    "priceCents": 1066700,
+    "category": "discord",
+    "tag": "3 Char",
+    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
+    "description": [
+      "Sniped username: @ash",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Short, elemental, universally readable.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
+  },
+  {
+    "id": "2b49df8d-acc0-48b5-b1ca-7cb5628b7223",
+    "name": "@root",
+    "priceCents": 200000,
+    "category": "discord",
+    "tag": "OG",
+    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
+    "description": [
+      "Sniped username: @root",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Insane dev username. Full access + OGE.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
+  },
+  {
+    "id": "aa3f606d-baa6-4c20-a755-e0cb1abcb0bd",
+    "name": "@luna",
+    "priceCents": 190000,
+    "category": "discord",
+    "tag": "Clean",
+    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
+    "description": [
+      "Sniped username: @luna",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Four-letter word handle. Smooth and feminine.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
+  },
+  {
+    "id": "6e1241c4-e68a-45ba-9470-c7a2a1471d97",
+    "name": "@asap",
+    "priceCents": 180000,
+    "category": "discord",
+    "tag": "4 Char",
+    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
+    "description": [
+      "Sniped username: @asap",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Iconic chat acronym. Already brand-ready.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
+  },
+  {
+    "id": "b4a03d6d-6d68-4d2b-81d6-702420c79eb6",
+    "name": "@void",
+    "priceCents": 170000,
+    "category": "discord",
+    "tag": "4 Char",
+    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
+    "description": [
+      "Sniped username: @void",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Minimalist four-letter. Elite tech aesthetic.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
+  },
+  {
+    "id": "a3e7a1e7-42c0-457d-b857-fb1396118e11",
+    "name": "@moon",
+    "priceCents": 160000,
+    "category": "discord",
+    "tag": "Clean",
+    "image": "/assets/6b3fb546-a305-43f4-9ff3-72169a90a06b.png",
+    "description": [
+      "Sniped username: @moon",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Classic nature word. Crypto-core flavour.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/4359e653-6942-40e7-a89c-d32b5e65c89f.glb"
+  },
+  {
+    "id": "30d199cf-4fdb-4320-b72e-bcb340c5f1d3",
+    "name": "@glow",
+    "priceCents": 150000,
+    "category": "discord",
+    "tag": "4 Char",
+    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
+    "description": [
+      "Sniped username: @glow",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Positive-vibe four-letter word.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
+  },
+  {
+    "id": "50d891d0-cf42-4d19-9976-6a0ed030a684",
+    "name": "@echo",
+    "priceCents": 140000,
+    "category": "discord",
+    "tag": "4 Char",
+    "image": "/assets/6b3fb546-a305-43f4-9ff3-72169a90a06b.png",
+    "description": [
+      "Sniped username: @echo",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Clean four-letter. Audio/tech connotation.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/4359e653-6942-40e7-a89c-d32b5e65c89f.glb"
+  },
+  {
+    "id": "c8239da0-4606-47b7-8c64-43cc6d11064d",
+    "name": "@halo",
+    "priceCents": 130000,
+    "category": "discord",
+    "tag": "4 Char",
+    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
+    "description": [
+      "Sniped username: @halo",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Four-letter gamer-core handle.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
+  },
+  {
+    "id": "ca0216d9-ac9f-4d60-83ef-74d3fa748864",
+    "name": "@have",
+    "priceCents": 120000,
+    "category": "discord",
+    "tag": "4 Char",
+    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
+    "description": [
+      "Sniped username: @have",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Common-word handle. Easy to remember.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
+  },
+  {
+    "id": "f4676160-ceb7-4341-9079-b7607ec7095e",
+    "name": "@dusk",
+    "priceCents": 110000,
+    "category": "discord",
+    "tag": "4 Char",
+    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
+    "description": [
+      "Sniped username: @dusk",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Moody four-letter word.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
+  },
+  {
+    "id": "3bd69555-3f91-438e-aa97-c08937246079",
+    "name": "@dune",
+    "priceCents": 100000,
+    "category": "discord",
+    "tag": "4 Char",
+    "image": "/assets/6b3fb546-a305-43f4-9ff3-72169a90a06b.png",
+    "description": [
+      "Sniped username: @dune",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Classic four-letter word handle.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/4359e653-6942-40e7-a89c-d32b5e65c89f.glb"
+  },
+  {
+    "id": "c0fd0ce0-fc42-48a6-83c9-1fc1c38efe2c",
+    "name": "@orca",
+    "priceCents": 95000,
+    "category": "discord",
+    "tag": "4 Char",
+    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
+    "description": [
+      "Sniped username: @orca",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Clean animal word, uncommon pick.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
+  },
+  {
+    "id": "46dd617e-6b3e-49b4-a50b-712a152a4648",
+    "name": "@clam",
+    "priceCents": 80000,
+    "category": "discord",
+    "tag": "4 Char",
+    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
+    "description": [
+      "Sniped username: @clam",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Short, quirky, memorable.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
+  },
+  {
+    "id": "5ef0af89-a2da-432b-94e6-aa342166b022",
+    "name": "@sage",
+    "priceCents": 70000,
+    "category": "discord",
+    "tag": "4 Char",
+    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
+    "description": [
+      "Sniped username: @sage",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Four-letter plant-name handle.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
+  },
+  {
+    "id": "76bda964-e528-4ace-a943-cb12d91cf490",
+    "name": "@koda",
+    "priceCents": 55000,
+    "category": "discord",
+    "tag": "4 Char",
+    "image": "/assets/6b3fb546-a305-43f4-9ff3-72169a90a06b.png",
+    "description": [
+      "Sniped username: @koda",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Pet-name vibe, four-letter clean.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/4359e653-6942-40e7-a89c-d32b5e65c89f.glb"
+  },
+  {
+    "id": "e39f55d0-e783-4b10-a086-6aa2ac006d73",
+    "name": "@higuruma",
+    "priceCents": 30000,
+    "category": "discord",
+    "tag": "Clean",
+    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
+    "description": [
+      "Sniped username: @higuruma",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Anime-inspired username, long and crisp.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
+  },
+  {
+    "id": "d63221d0-5f3f-4a17-aecf-0b4bd3396734",
     "name": "@phantom",
-    "category": "instagram",
-    "priceCents": 116487,
-    "tag": "OG",
-    "image": "/assets/instagram-legend.svg",
-    "modelUrl": "/assets/models/instagram-legend.glb",
+    "priceCents": 27500,
+    "category": "discord",
+    "tag": "7 Char",
+    "image": "/assets/6b3fb546-a305-43f4-9ff3-72169a90a06b.png",
     "description": [
-      "Instagram handle: @phantom",
-      "Short handle",
-      "238.39K followers",
-      "1.42M profile views"
+      "Sniped username: @phantom",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Classic gamer-core handle.",
+      "Premium full-word handle"
     ],
-    "active": true
+    "active": true,
+    "modelUrl": "/assets/models/4359e653-6942-40e7-a89c-d32b5e65c89f.glb"
   },
   {
-    "id": "instagram-erase",
+    "id": "169ef7a6-08b2-4dd2-bbe7-a25f631e5f06",
     "name": "@erase",
-    "category": "instagram",
-    "priceCents": 111232,
-    "tag": "OG",
-    "image": "/assets/instagram-legend.svg",
-    "modelUrl": "/assets/models/instagram-legend.glb",
+    "priceCents": 27500,
+    "category": "discord",
+    "tag": "Clean",
+    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
     "description": [
-      "Instagram handle: @erase",
-      "Short handle",
-      "222.74K followers",
-      "1.26M profile views"
+      "Sniped username: @erase",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Minimal verb handle.",
+      "Premium full-word handle"
     ],
-    "active": true
+    "active": true,
+    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
+  },
+  {
+    "id": "cdc72736-e4c1-4c0e-9b37-fce6ee957b4e",
+    "name": "@coerce",
+    "priceCents": 27500,
+    "category": "discord",
+    "tag": "Clean",
+    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
+    "description": [
+      "Sniped username: @coerce",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Six-letter word handle.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
+  },
+  {
+    "id": "c1da545a-c777-4a6d-881c-b597873461d1",
+    "name": "@nebula",
+    "priceCents": 25000,
+    "category": "discord",
+    "tag": "Space",
+    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
+    "description": [
+      "Sniped username: @nebula",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Astronomy-flavour, aesthetic pick.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
+  },
+  {
+    "id": "87dd986a-fa6a-4972-8b96-f984b55a528c",
+    "name": "@leach",
+    "priceCents": 25000,
+    "category": "discord",
+    "tag": "Clean",
+    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
+    "description": [
+      "Sniped username: @leach",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Short verb-like handle.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
+  },
+  {
+    "id": "6f489110-349f-4a41-b3de-a82e08238048",
+    "name": "@crystal",
+    "priceCents": 25000,
+    "category": "discord",
+    "tag": "Clean",
+    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
+    "description": [
+      "Sniped username: @crystal",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Seven-letter gem word.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
+  },
+  {
+    "id": "9166657c-2228-49af-8fe5-baa893344ebb",
+    "name": "@paradox",
+    "priceCents": 22500,
+    "category": "discord",
+    "tag": "7 Char",
+    "image": "/assets/6b3fb546-a305-43f4-9ff3-72169a90a06b.png",
+    "description": [
+      "Sniped username: @paradox",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Philosophical gamer handle.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/4359e653-6942-40e7-a89c-d32b5e65c89f.glb"
+  },
+  {
+    "id": "e2ea1ce7-1615-4294-b92a-9c47eb3d0fd2",
+    "name": "@velvet",
+    "priceCents": 22500,
+    "category": "discord",
+    "tag": "Clean",
+    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
+    "description": [
+      "Sniped username: @velvet",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Soft six-letter handle.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
+  },
+  {
+    "id": "e78ffac1-fb7c-4b21-9351-a9025cddfb2a",
+    "name": "@thunder",
+    "priceCents": 20000,
+    "category": "discord",
+    "tag": "7 Char",
+    "image": "/assets/6b3fb546-a305-43f4-9ff3-72169a90a06b.png",
+    "description": [
+      "Sniped username: @thunder",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Classic weather-word handle.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/4359e653-6942-40e7-a89c-d32b5e65c89f.glb"
+  },
+  {
+    "id": "e39eb804-bb94-46a3-87de-9af8293ec049",
+    "name": "@meadow",
+    "priceCents": 20000,
+    "category": "discord",
+    "tag": "Clean",
+    "image": "/assets/1f94e00c-05ed-4939-9087-458f6da571c3.png",
+    "description": [
+      "Sniped username: @meadow",
+      "Instant delivery of Discord account",
+      "Full access + OGE (original email)",
+      "No past owners",
+      "Serene six-letter nature word.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/4868d6de-e332-4fd5-add0-2c829975915a.glb"
+  },
+  {
+    "id": "a9224b95-14cc-4a0f-bef8-abcbe2e23cef",
+    "name": "@11",
+    "priceCents": 180000,
+    "category": "tiktok",
+    "tag": "Numeric",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @11",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Pure double-digit. Ultra-rare TikTok.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "6bd777dc-6aae-45dc-9942-89c008b69aad",
+    "name": "@99",
+    "priceCents": 300000,
+    "category": "tiktok",
+    "tag": "Numeric",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @99",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Classic double-digit handle.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "ee07ec8c-a418-4cce-8f03-10f2bf22f989",
+    "name": "@ace",
+    "priceCents": 1111100,
+    "category": "tiktok",
+    "tag": "3 Char",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @ace",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Elite three-letter creator name.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "dc6109a0-500f-4af3-a720-c2c7bc4d0f28",
+    "name": "@kai",
+    "priceCents": 1066700,
+    "category": "tiktok",
+    "tag": "3 Char",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @kai",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Clean three-letter name handle.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "ab21e189-563f-4d75-ae76-ace50d196104",
+    "name": "@zen",
+    "priceCents": 1133300,
+    "category": "tiktok",
+    "tag": "3 Char",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @zen",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Calm, memorable, iconic.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "ce0fb842-10d4-4f4d-aedd-7cad4e3402cb",
+    "name": "@nyx",
+    "priceCents": 1200000,
+    "category": "tiktok",
+    "tag": "OG",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @nyx",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Mythic three-letter. Rare across platforms.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "1d538888-36d4-4f66-830b-2b6da4cdecc6",
+    "name": "@rex",
+    "priceCents": 1088900,
+    "category": "tiktok",
+    "tag": "3 Char",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @rex",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Short, strong, instantly familiar.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "f549e539-b50c-4429-8ca2-689410952eaf",
+    "name": "@sun",
+    "priceCents": 1155600,
+    "category": "tiktok",
+    "tag": "3 Char",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @sun",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Elemental word handle. Globally recognised.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "195dd4b1-1806-4c9d-b127-9fd669ec911c",
+    "name": "@ice",
+    "priceCents": 1177800,
+    "category": "tiktok",
+    "tag": "3 Char",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @ice",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Cold, clean, iconic.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "23be08d5-76d2-4059-92a2-a209dc353626",
+    "name": "@ash",
+    "priceCents": 1044400,
+    "category": "tiktok",
+    "tag": "3 Char",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @ash",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Short, elemental, universally readable.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "9eaee356-d8ea-41e6-aae0-b80e587681ab",
+    "name": "@leo",
+    "priceCents": 1000000,
+    "category": "tiktok",
+    "tag": "3 Char",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @leo",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Classic short name handle.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "b3358c90-bd2f-4772-adb4-5fef1f853417",
+    "name": "@mia",
+    "priceCents": 1022200,
+    "category": "tiktok",
+    "tag": "3 Char",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @mia",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Pronounceable three-letter name.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "3c477f2b-a500-4d6d-b72f-2fc85695f8e4",
+    "name": "@axe",
+    "priceCents": 1200000,
+    "category": "tiktok",
+    "tag": "3 Char",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @axe",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Edgy three-letter handle.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "d1aae86b-d741-43a7-b017-f9d2a3cd7f7f",
+    "name": "@dev",
+    "priceCents": 1150000,
+    "category": "tiktok",
+    "tag": "3 Char",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @dev",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Tech-creator three-letter handle.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "e31ca817-8b78-41bd-bf51-8195e4175d1e",
+    "name": "@bam",
+    "priceCents": 1050000,
+    "category": "tiktok",
+    "tag": "3 Char",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @bam",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Punchy three-letter handle.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
   },
   {
     "id": "tiktok-myth",
     "name": "@myth",
+    "priceCents": 200000,
     "category": "tiktok",
-    "priceCents": 240894,
     "tag": "OG",
     "image": "/assets/tiktok-legend.svg",
-    "modelUrl": "/assets/models/tiktok-legend.glb",
     "description": [
       "TikTok handle: @myth",
-      "Short creator handle",
-      "640.47K followers",
-      "18.2M likes"
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Legendary four-letter OG handle.",
+      "Four-character clean handle"
     ],
-    "active": true
-  },
-  {
-    "id": "tiktok-legend",
-    "name": "@legend",
-    "category": "tiktok",
-    "priceCents": 171236,
-    "tag": "OG",
-    "image": "/assets/tiktok-legend.svg",
-    "modelUrl": "/assets/models/tiktok-legend.glb",
-    "description": [
-      "TikTok handle: @legend",
-      "Short creator handle",
-      "420.18K followers",
-      "11.8M likes"
-    ],
-    "active": true
-  },
-  {
-    "id": "tiktok-titan",
-    "name": "@titan",
-    "category": "tiktok",
-    "priceCents": 128746,
-    "tag": "OG",
-    "image": "/assets/tiktok-legend.svg",
-    "modelUrl": "/assets/models/tiktok-legend.glb",
-    "description": [
-      "TikTok handle: @titan",
-      "Short creator handle",
-      "295.73K followers",
-      "7.4M likes"
-    ],
-    "active": true
-  },
-  {
-    "id": "tiktok-icon",
-    "name": "@icon",
-    "category": "tiktok",
-    "priceCents": 95712,
-    "tag": "OG",
-    "image": "/assets/tiktok-legend.svg",
-    "modelUrl": "/assets/models/tiktok-legend.glb",
-    "description": [
-      "TikTok handle: @icon",
-      "Short creator handle",
-      "180.56K followers",
-      "4.9M likes"
-    ],
-    "active": true
-  },
-  {
-    "id": "tiktok-asap",
-    "name": "@asap",
-    "category": "tiktok",
-    "priceCents": 87684,
-    "tag": "OG",
-    "image": "/assets/tiktok-legend.svg",
-    "modelUrl": "/assets/models/tiktok-legend.glb",
-    "description": [
-      "TikTok handle: @asap",
-      "Short creator handle",
-      "196.42K followers",
-      "2.1M likes"
-    ],
-    "active": true
-  },
-  {
-    "id": "tiktok-coerce",
-    "name": "@coerce",
-    "category": "tiktok",
-    "priceCents": 75294,
-    "tag": "OG",
-    "image": "/assets/tiktok-legend.svg",
-    "modelUrl": "/assets/models/tiktok-legend.glb",
-    "description": [
-      "TikTok handle: @coerce",
-      "Short creator handle",
-      "154.87K followers",
-      "1.08M likes"
-    ],
-    "active": true
-  },
-  {
-    "id": "twitter-monarch",
-    "name": "@monarch",
-    "category": "twitter",
-    "priceCents": 154820,
-    "tag": "OG",
-    "image": "/assets/twitter-legend.svg",
-    "modelUrl": "/assets/models/twitter-legend.glb",
-    "description": [
-      "X / Twitter handle: @monarch",
-      "Legacy era username",
-      "229.64K followers"
-    ],
-    "active": true
-  },
-  {
-    "id": "twitter-velvet",
-    "name": "@velvet",
-    "category": "twitter",
-    "priceCents": 147090,
-    "tag": "OG",
-    "image": "/assets/twitter-legend.svg",
-    "modelUrl": "/assets/models/twitter-legend.glb",
-    "description": [
-      "X / Twitter handle: @velvet",
-      "2013-era handle",
-      "214.18K followers"
-    ],
-    "active": true
-  },
-  {
-    "id": "twitter-atlas",
-    "name": "@atlas",
-    "category": "twitter",
-    "priceCents": 141860,
-    "tag": "OG",
-    "image": "/assets/twitter-legend.svg",
-    "modelUrl": "/assets/models/twitter-legend.glb",
-    "description": [
-      "X / Twitter handle: @atlas",
-      "2014-era handle",
-      "203.72K followers"
-    ],
-    "active": true
-  },
-  {
-    "id": "twitter-nova",
-    "name": "@nova",
-    "category": "twitter",
-    "priceCents": 129230,
-    "tag": "OG",
-    "image": "/assets/twitter-legend.svg",
-    "modelUrl": "/assets/models/twitter-legend.glb",
-    "description": [
-      "X / Twitter handle: @nova",
-      "Legacy era username",
-      "178.46K followers"
-    ],
-    "active": true
-  },
-  {
-    "id": "instagram-halo",
-    "name": "@halo",
-    "category": "instagram",
-    "priceCents": 131335,
-    "tag": "OG",
-    "image": "/assets/instagram-legend.svg",
-    "modelUrl": "/assets/models/instagram-legend.glb",
-    "description": [
-      "Instagram handle: @halo",
-      "Short handle",
-      "267.35K followers",
-      "3.18M profile views"
-    ],
-    "active": true
-  },
-  {
-    "id": "instagram-luxe",
-    "name": "@luxe",
-    "category": "instagram",
-    "priceCents": 119152,
-    "tag": "OG",
-    "image": "/assets/instagram-legend.svg",
-    "modelUrl": "/assets/models/instagram-legend.glb",
-    "description": [
-      "Instagram handle: @luxe",
-      "Short handle",
-      "231.64K followers",
-      "2.76M profile views"
-    ],
-    "active": true
-  },
-  {
-    "id": "instagram-muse",
-    "name": "@muse",
-    "category": "instagram",
-    "priceCents": 103836,
-    "tag": "OG",
-    "image": "/assets/instagram-legend.svg",
-    "modelUrl": "/assets/models/instagram-legend.glb",
-    "description": [
-      "Instagram handle: @muse",
-      "Short handle",
-      "188.52K followers",
-      "2.08M profile views"
-    ],
-    "active": true
-  },
-  {
-    "id": "instagram-glow",
-    "name": "@glow",
-    "category": "instagram",
-    "priceCents": 98961,
-    "tag": "OG",
-    "image": "/assets/instagram-legend.svg",
-    "modelUrl": "/assets/models/instagram-legend.glb",
-    "description": [
-      "Instagram handle: @glow",
-      "Short handle",
-      "176.47K followers",
-      "1.72M profile views"
-    ],
-    "active": true
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
   },
   {
     "id": "tiktok-vibe",
     "name": "@vibe",
+    "priceCents": 180000,
     "category": "tiktok",
-    "priceCents": 119568,
-    "tag": "OG",
+    "tag": "Clean",
     "image": "/assets/tiktok-legend.svg",
-    "modelUrl": "/assets/models/tiktok-legend.glb",
     "description": [
       "TikTok handle: @vibe",
-      "Short creator handle",
-      "271.84K followers",
-      "6.3M likes"
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Culture-core four-letter word.",
+      "Four-character clean handle"
     ],
-    "active": true
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
   },
   {
     "id": "tiktok-drip",
     "name": "@drip",
+    "priceCents": 170000,
     "category": "tiktok",
-    "priceCents": 105638,
-    "tag": "OG",
+    "tag": "Clean",
     "image": "/assets/tiktok-legend.svg",
-    "modelUrl": "/assets/models/tiktok-legend.glb",
     "description": [
       "TikTok handle: @drip",
-      "Short creator handle",
-      "226.19K followers",
-      "5.1M likes"
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Classic culture handle. Instantly brandable.",
+      "Four-character clean handle"
     ],
-    "active": true
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "tiktok-icon",
+    "name": "@icon",
+    "priceCents": 160000,
+    "category": "tiktok",
+    "tag": "4 Char",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @icon",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Status-word four-letter handle.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
   },
   {
     "id": "tiktok-rizz",
     "name": "@rizz",
+    "priceCents": 150000,
     "category": "tiktok",
-    "priceCents": 94552,
-    "tag": "OG",
+    "tag": "Clean",
     "image": "/assets/tiktok-legend.svg",
-    "modelUrl": "/assets/models/tiktok-legend.glb",
     "description": [
       "TikTok handle: @rizz",
-      "Short creator handle",
-      "198.76K followers",
-      "3.7M likes"
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Gen-Z culture handle.",
+      "Four-character clean handle"
     ],
-    "active": true
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "tiktok-asap",
+    "name": "@asap",
+    "priceCents": 140000,
+    "category": "tiktok",
+    "tag": "4 Char",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @asap",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Iconic chat acronym. Already brand-ready.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
   },
   {
     "id": "tiktok-aura",
     "name": "@aura",
+    "priceCents": 130000,
     "category": "tiktok",
-    "priceCents": 83084,
-    "tag": "OG",
+    "tag": "4 Char",
     "image": "/assets/tiktok-legend.svg",
-    "modelUrl": "/assets/models/tiktok-legend.glb",
     "description": [
       "TikTok handle: @aura",
-      "Short creator handle",
-      "167.42K followers",
-      "2.4M likes"
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Aesthetic four-letter word.",
+      "Four-character clean handle"
     ],
-    "active": true
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "5b208c53-93d6-4706-a0d8-7269cdd41d57",
+    "name": "@luna",
+    "priceCents": 120000,
+    "category": "tiktok",
+    "tag": "4 Char",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @luna",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Four-letter word handle, smooth and feminine.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "05b48fb9-178c-4ffc-bb1a-451cb5543574",
+    "name": "@fire",
+    "priceCents": 110000,
+    "category": "tiktok",
+    "tag": "4 Char",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @fire",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "High-energy four-letter word.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "1b9aad08-aa36-4d60-ad32-4104d5fab889",
+    "name": "@wave",
+    "priceCents": 100000,
+    "category": "tiktok",
+    "tag": "4 Char",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @wave",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Chill four-letter nature handle.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "bcf6f13c-8767-40c5-ae74-34fc13fd8e35",
+    "name": "@dojo",
+    "priceCents": 90000,
+    "category": "tiktok",
+    "tag": "4 Char",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @dojo",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Culture-core four-letter handle.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "277fd5e0-de74-457d-86a5-30a61099bc9b",
+    "name": "@frog",
+    "priceCents": 80000,
+    "category": "tiktok",
+    "tag": "4 Char",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @frog",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Fun four-letter creature handle.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "4b19ec51-3a68-40ea-991b-97f8ee555ea8",
+    "name": "@trap",
+    "priceCents": 70000,
+    "category": "tiktok",
+    "tag": "4 Char",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @trap",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Music-core four-letter handle.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "542c52ea-51d2-45c8-a1ac-e9994f67fcfb",
+    "name": "@nova",
+    "priceCents": 60000,
+    "category": "tiktok",
+    "tag": "4 Char",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @nova",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Space-core four-letter word.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "4c1a2ac4-d95a-40d3-bd17-fd926a22576a",
+    "name": "@mint",
+    "priceCents": 50000,
+    "category": "tiktok",
+    "tag": "4 Char",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @mint",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Fresh four-letter word handle.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "tiktok-legend",
+    "name": "@legend",
+    "priceCents": 30000,
+    "category": "tiktok",
+    "tag": "Clean",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @legend",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Six-letter status word handle.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "tiktok-titan",
+    "name": "@titan",
+    "priceCents": 27500,
+    "category": "tiktok",
+    "tag": "Clean",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @titan",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Five-letter power word.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "tiktok-coerce",
+    "name": "@coerce",
+    "priceCents": 27500,
+    "category": "tiktok",
+    "tag": "Clean",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @coerce",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Six-letter verb handle.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "d4d0a29f-5bf1-42bd-b7d4-cc79132ac5d8",
+    "name": "@vortex",
+    "priceCents": 27500,
+    "category": "tiktok",
+    "tag": "Clean",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @vortex",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Energy-flavour six-letter word.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "50cb3b0b-dfaa-4174-84fc-3931e35b7a7f",
+    "name": "@cosmic",
+    "priceCents": 25000,
+    "category": "tiktok",
+    "tag": "Space",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @cosmic",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Space-core six-letter word.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "32a1d08b-d11b-438d-9423-70f727629d87",
+    "name": "@echoes",
+    "priceCents": 25000,
+    "category": "tiktok",
+    "tag": "Clean",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @echoes",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Six-letter poetic word.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "e0ffd4a1-6637-4394-a879-5aefea2a758d",
+    "name": "@phoenix",
+    "priceCents": 25000,
+    "category": "tiktok",
+    "tag": "7 Char",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @phoenix",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Seven-letter mythology handle.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "988401d4-a7ed-407e-a725-d950c65a28a5",
+    "name": "@sylvan",
+    "priceCents": 22500,
+    "category": "tiktok",
+    "tag": "Clean",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @sylvan",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Six-letter nature-core word.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "5c4d350c-5e63-4c41-9b34-752f1e471848",
+    "name": "@zephyr",
+    "priceCents": 22500,
+    "category": "tiktok",
+    "tag": "Clean",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @zephyr",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Weather-flavour six-letter word.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "54da8d96-7b88-4e4d-a9fe-3cb042b3078e",
+    "name": "@embers",
+    "priceCents": 20000,
+    "category": "tiktok",
+    "tag": "Clean",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @embers",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Six-letter fire-core word.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "f42a312c-590a-4d72-b905-662144a8fdc3",
+    "name": "@lumina",
+    "priceCents": 20000,
+    "category": "tiktok",
+    "tag": "Clean",
+    "image": "/assets/tiktok-legend.svg",
+    "description": [
+      "TikTok handle: @lumina",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Light-core six-letter word.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/tiktok-legend.glb"
+  },
+  {
+    "id": "bdd42a4a-16c5-4498-801d-5700d86cf1f7",
+    "name": "@22",
+    "priceCents": 180000,
+    "category": "instagram",
+    "tag": "Numeric",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @22",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Double-digit insta handle.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "e1e96394-981f-467f-ac24-c7265a274f26",
+    "name": "@33",
+    "priceCents": 300000,
+    "category": "instagram",
+    "tag": "Numeric",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @33",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Double-digit insta handle.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "fd7b51f2-bbc1-47a6-8105-41286b700b14",
+    "name": "@ace",
+    "priceCents": 1127300,
+    "category": "instagram",
+    "tag": "3 Char",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @ace",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Elite three-letter handle.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "28721a6d-1672-4c43-9b8a-24c227db9512",
+    "name": "@kai",
+    "priceCents": 1090900,
+    "category": "instagram",
+    "tag": "3 Char",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @kai",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Clean three-letter name handle.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "517f5d46-05c8-4146-a473-27468601e9ab",
+    "name": "@zen",
+    "priceCents": 1145500,
+    "category": "instagram",
+    "tag": "3 Char",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @zen",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Calm, memorable, iconic.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "0bbe6017-3792-4f27-a0a8-0023987b8040",
+    "name": "@nyx",
+    "priceCents": 1200000,
+    "category": "instagram",
+    "tag": "OG",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @nyx",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Mythic three-letter. Rare across platforms.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "7e8012fd-08c6-4617-9a14-5e9af563013e",
+    "name": "@rex",
+    "priceCents": 1109100,
+    "category": "instagram",
+    "tag": "3 Char",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @rex",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Short, strong, instantly familiar.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "1ac5e812-9cec-4239-8477-10a7b186ff2d",
+    "name": "@sun",
+    "priceCents": 1163600,
+    "category": "instagram",
+    "tag": "3 Char",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @sun",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Elemental word handle. Globally recognised.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "5056ffda-f358-4fdf-8fad-7aef172dfd1d",
+    "name": "@ice",
+    "priceCents": 1181800,
+    "category": "instagram",
+    "tag": "3 Char",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @ice",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Cold, clean, iconic.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "c57673c8-c6ce-4f2f-b97f-2fa355f3bd2b",
+    "name": "@ivy",
+    "priceCents": 1018200,
+    "category": "instagram",
+    "tag": "3 Char",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @ivy",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Botanical three-letter name handle.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "52aa5f09-0ad8-469a-8e6b-73c955abdfe8",
+    "name": "@zoe",
+    "priceCents": 1072700,
+    "category": "instagram",
+    "tag": "3 Char",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @zoe",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Popular three-letter name handle.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "a078eb34-62a9-4bab-bb64-606d32df42df",
+    "name": "@liv",
+    "priceCents": 1054500,
+    "category": "instagram",
+    "tag": "3 Char",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @liv",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Short name handle.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "af460d44-272b-49dd-94c1-45d8b286ab54",
+    "name": "@mia",
+    "priceCents": 1036400,
+    "category": "instagram",
+    "tag": "3 Char",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @mia",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Pronounceable three-letter name.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "6b047bc4-69f1-43b0-b03a-50ffce85e46b",
+    "name": "@leo",
+    "priceCents": 1000000,
+    "category": "instagram",
+    "tag": "3 Char",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @leo",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Classic short name handle.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "8ef6972d-25f6-4ae4-8431-e1783539c583",
+    "name": "@vee",
+    "priceCents": 1150000,
+    "category": "instagram",
+    "tag": "3 Char",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @vee",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Short one-syllable handle.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "instagram-halo",
+    "name": "@halo",
+    "priceCents": 200000,
+    "category": "instagram",
+    "tag": "OG",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @halo",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Four-letter gamer-core handle.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "instagram-luxe",
+    "name": "@luxe",
+    "priceCents": 180000,
+    "category": "instagram",
+    "tag": "Clean",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @luxe",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Four-letter luxury-core word.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "instagram-onyx",
+    "name": "@onyx",
+    "priceCents": 170000,
+    "category": "instagram",
+    "tag": "Clean",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @onyx",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Gemstone-core four-letter word.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "instagram-muse",
+    "name": "@muse",
+    "priceCents": 160000,
+    "category": "instagram",
+    "tag": "Clean",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @muse",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Art-core four-letter word.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "instagram-glow",
+    "name": "@glow",
+    "priceCents": 150000,
+    "category": "instagram",
+    "tag": "Clean",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @glow",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Beauty-core four-letter word.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "f7365baf-e80b-4e6a-90a9-d021c48020b7",
+    "name": "@milk",
+    "priceCents": 140000,
+    "category": "instagram",
+    "tag": "4 Char",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @milk",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Aesthetic four-letter word.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "835db44f-b838-4205-aaff-61d934d81714",
+    "name": "@silk",
+    "priceCents": 130000,
+    "category": "instagram",
+    "tag": "4 Char",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @silk",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Fashion-core four-letter word.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "f1c1f167-123f-4d69-97f9-2a86b9fabe49",
+    "name": "@sage",
+    "priceCents": 120000,
+    "category": "instagram",
+    "tag": "4 Char",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @sage",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Botanical four-letter word.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "2835c159-b940-4bdb-8dbb-d60f23a61862",
+    "name": "@lush",
+    "priceCents": 110000,
+    "category": "instagram",
+    "tag": "4 Char",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @lush",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Nature-core four-letter word.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "cbd4ecef-b0c6-45bb-9920-acdba3d9e438",
+    "name": "@dove",
+    "priceCents": 100000,
+    "category": "instagram",
+    "tag": "4 Char",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @dove",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Nature-core four-letter bird word.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "3e21bcbc-ddab-4585-bf2a-1cdc07d88890",
+    "name": "@dune",
+    "priceCents": 90000,
+    "category": "instagram",
+    "tag": "4 Char",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @dune",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Classic four-letter word handle.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "678d156e-01f0-4f7a-b3db-7d1ba1f2e743",
+    "name": "@isle",
+    "priceCents": 80000,
+    "category": "instagram",
+    "tag": "4 Char",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @isle",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Travel-core four-letter word.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "835ae4bc-d49e-4960-b6d6-5ee3a046d8f0",
+    "name": "@kiss",
+    "priceCents": 70000,
+    "category": "instagram",
+    "tag": "4 Char",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @kiss",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Four-letter emotion word.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "0d96ac70-c59e-4f19-a2e7-bd211abf409e",
+    "name": "@vibe",
+    "priceCents": 60000,
+    "category": "instagram",
+    "tag": "4 Char",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @vibe",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Culture-core four-letter word.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "276e745c-bd53-4012-b125-741cfe2ae36d",
+    "name": "@noir",
+    "priceCents": 50000,
+    "category": "instagram",
+    "tag": "4 Char",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @noir",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Fashion-core French four-letter word.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "instagram-crown",
+    "name": "@crown",
+    "priceCents": 30000,
+    "category": "instagram",
+    "tag": "Clean",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @crown",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Five-letter status handle.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "instagram-blaze",
+    "name": "@blaze",
+    "priceCents": 27500,
+    "category": "instagram",
+    "tag": "Clean",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @blaze",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Five-letter fire-core word.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "instagram-phantom",
+    "name": "@phantom",
+    "priceCents": 27500,
+    "category": "instagram",
+    "tag": "7 Char",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @phantom",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Seven-letter mystery word.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "instagram-prime",
+    "name": "@prime",
+    "priceCents": 27500,
+    "category": "instagram",
+    "tag": "Clean",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @prime",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Five-letter status word.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "instagram-erase",
+    "name": "@erase",
+    "priceCents": 25000,
+    "category": "instagram",
+    "tag": "Clean",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @erase",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Five-letter verb handle.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "c26e5f5a-378e-4164-97b5-773cb679069b",
+    "name": "@amber",
+    "priceCents": 25000,
+    "category": "instagram",
+    "tag": "Clean",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @amber",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Five-letter warm-tone word.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "09e3e67f-1a13-4e58-8ae1-4e8856edd60c",
+    "name": "@olive",
+    "priceCents": 25000,
+    "category": "instagram",
+    "tag": "Clean",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @olive",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Five-letter nature word.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "198f1374-0ad4-4b26-be8a-7353a112c01a",
+    "name": "@pearl",
+    "priceCents": 22500,
+    "category": "instagram",
+    "tag": "Clean",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @pearl",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Five-letter gem word.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "7ff5ab43-5140-4e37-9206-6b177a4e1f4c",
+    "name": "@coral",
+    "priceCents": 22500,
+    "category": "instagram",
+    "tag": "Clean",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @coral",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Five-letter ocean word.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "9df3a202-1489-48ac-a8d1-1f038becc760",
+    "name": "@sunset",
+    "priceCents": 20000,
+    "category": "instagram",
+    "tag": "Clean",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @sunset",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Six-letter atmospheric word.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "c3447a6d-1a64-499b-a134-0b758277eaaa",
+    "name": "@azalea",
+    "priceCents": 20000,
+    "category": "instagram",
+    "tag": "Clean",
+    "image": "/assets/instagram-legend.svg",
+    "description": [
+      "Instagram handle: @azalea",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Six-letter botanical word.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/instagram-legend.glb"
+  },
+  {
+    "id": "d4b5b175-cc7c-4c43-9531-3dd42626b46c",
+    "name": "@x",
+    "priceCents": 1200000,
+    "category": "twitter",
+    "tag": "OG",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @x",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Single-letter X handle. Platform-ultra rare.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "057bff79-7ca9-4be4-857f-893e35579ee0",
+    "name": "@00",
+    "priceCents": 300000,
+    "category": "twitter",
+    "tag": "Numeric",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @00",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Double-zero handle. Ultra minimal.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "8e6aee28-8118-4829-afe0-261ba41609ee",
+    "name": "@69",
+    "priceCents": 204000,
+    "category": "twitter",
+    "tag": "Numeric",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @69",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Classic double-digit handle.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "b0a04d83-705e-4eab-8632-90334044ed9c",
+    "name": "@ai",
+    "priceCents": 1183300,
+    "category": "twitter",
+    "tag": "2 Char",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @ai",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "AI-era two-letter handle.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "1fb8f3c3-5d49-4093-b58a-c444a3a150c7",
+    "name": "@gm",
+    "priceCents": 1066700,
+    "category": "twitter",
+    "tag": "2 Char",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @gm",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Crypto-native two-letter greeting.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "e1e34d46-bb9d-4ec9-b051-1ff77026fd55",
+    "name": "@dao",
+    "priceCents": 1133300,
+    "category": "twitter",
+    "tag": "3 Char",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @dao",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Crypto-native three-letter word.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "38e49739-aac5-499c-a5c7-b32d4c7e2205",
+    "name": "@nft",
+    "priceCents": 1100000,
+    "category": "twitter",
+    "tag": "3 Char",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @nft",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Crypto-native three-letter acronym.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "db0eecaa-6712-45e9-9ae4-6e3dbf55869a",
+    "name": "@ceo",
+    "priceCents": 1050000,
+    "category": "twitter",
+    "tag": "3 Char",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @ceo",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Status three-letter acronym.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "3d72be3f-4fe6-4200-97f4-f5186357a0dd",
+    "name": "@nyx",
+    "priceCents": 1166700,
+    "category": "twitter",
+    "tag": "OG",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @nyx",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Mythic three-letter. Rare across platforms.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "20c84ee2-bd91-4bd2-a417-859f9d927876",
+    "name": "@zen",
+    "priceCents": 1083300,
+    "category": "twitter",
+    "tag": "3 Char",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @zen",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Calm, memorable, iconic.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "79c04b1a-dba1-4443-927d-11857365b9da",
+    "name": "@sun",
+    "priceCents": 1116700,
+    "category": "twitter",
+    "tag": "3 Char",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @sun",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Elemental word handle. Globally recognised.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "8e94cd8a-3bc4-4d04-b250-8170d3069949",
+    "name": "@ice",
+    "priceCents": 1150000,
+    "category": "twitter",
+    "tag": "3 Char",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @ice",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Cold, clean, iconic.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "a5bbcd4a-de5d-4609-8552-e1b953067b66",
+    "name": "@kai",
+    "priceCents": 1016700,
+    "category": "twitter",
+    "tag": "3 Char",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @kai",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Clean three-letter name handle.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "a831872d-fe12-44fb-abec-32c3b7e197e0",
+    "name": "@rex",
+    "priceCents": 1033300,
+    "category": "twitter",
+    "tag": "3 Char",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @rex",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Short, strong, instantly familiar.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "100e1d78-d410-4eb9-824f-93c9e0350cfa",
+    "name": "@ash",
+    "priceCents": 1000000,
+    "category": "twitter",
+    "tag": "3 Char",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @ash",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Short, elemental, universally readable.",
+      "Three-character (or shorter) OG tier"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "twitter-nova",
+    "name": "@nova",
+    "priceCents": 200000,
+    "category": "twitter",
+    "tag": "OG",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @nova",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Space-core four-letter word.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "twitter-icon",
+    "name": "@icon",
+    "priceCents": 180000,
+    "category": "twitter",
+    "tag": "4 Char",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @icon",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Status-word four-letter handle.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "f9ef44e0-e6a8-4c7d-88f9-0f9285421b70",
+    "name": "@void",
+    "priceCents": 170000,
+    "category": "twitter",
+    "tag": "4 Char",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @void",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Minimalist four-letter. Elite tech aesthetic.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "9f5215f6-b720-4858-a2a7-160ffb66b96a",
+    "name": "@cult",
+    "priceCents": 160000,
+    "category": "twitter",
+    "tag": "4 Char",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @cult",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Culture-core four-letter word.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "67af314f-53e0-4003-9a28-3c4db01cad89",
+    "name": "@alfa",
+    "priceCents": 150000,
+    "category": "twitter",
+    "tag": "4 Char",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @alfa",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Crypto-native four-letter word.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "9c536623-24a2-488b-bb73-ae989ba6e6b9",
+    "name": "@base",
+    "priceCents": 140000,
+    "category": "twitter",
+    "tag": "4 Char",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @base",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Tech-core four-letter word.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "7bb1d2f0-ab08-46fb-9e8a-d5ce28ea2731",
+    "name": "@zero",
+    "priceCents": 130000,
+    "category": "twitter",
+    "tag": "4 Char",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @zero",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Minimal four-letter number word.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "af667b5b-3555-46b3-9555-5a0c35e6dcc0",
+    "name": "@axis",
+    "priceCents": 120000,
+    "category": "twitter",
+    "tag": "4 Char",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @axis",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Tech-core four-letter word.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "89287174-6307-41f2-910e-c230e4b4113f",
+    "name": "@echo",
+    "priceCents": 110000,
+    "category": "twitter",
+    "tag": "4 Char",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @echo",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Tech-core four-letter word.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "0d7ef142-7ec0-4082-b490-4a457be580ad",
+    "name": "@flux",
+    "priceCents": 100000,
+    "category": "twitter",
+    "tag": "4 Char",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @flux",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Energy-core four-letter word.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "69542b3b-d00b-46a8-94f5-c487272dd9c2",
+    "name": "@dojo",
+    "priceCents": 90000,
+    "category": "twitter",
+    "tag": "4 Char",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @dojo",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Culture-core four-letter word.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "963add4b-517b-4072-ba88-8b0e27996fa4",
+    "name": "@sync",
+    "priceCents": 80000,
+    "category": "twitter",
+    "tag": "4 Char",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @sync",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Tech-core four-letter word.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "d570d156-41d5-468c-b7b1-06ccc639c544",
+    "name": "@byte",
+    "priceCents": 70000,
+    "category": "twitter",
+    "tag": "4 Char",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @byte",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Programmer-core four-letter word.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "170e7635-2cc2-43e3-b1ec-c574b4f2555e",
+    "name": "@drop",
+    "priceCents": 60000,
+    "category": "twitter",
+    "tag": "4 Char",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @drop",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Culture-core four-letter word.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "4f464303-48ed-4bd9-ac67-3433eb5d866c",
+    "name": "@buzz",
+    "priceCents": 50000,
+    "category": "twitter",
+    "tag": "4 Char",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @buzz",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Energy-core four-letter word.",
+      "Four-character clean handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "twitter-oracle",
+    "name": "@oracle",
+    "priceCents": 30000,
+    "category": "twitter",
+    "tag": "Clean",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @oracle",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Six-letter mythology word.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "twitter-legend",
+    "name": "@legend",
+    "priceCents": 27500,
+    "category": "twitter",
+    "tag": "Clean",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @legend",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Six-letter status handle.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "twitter-monarch",
+    "name": "@monarch",
+    "priceCents": 27500,
+    "category": "twitter",
+    "tag": "7 Char",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @monarch",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Seven-letter status word.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "twitter-atlas",
+    "name": "@atlas",
+    "priceCents": 27500,
+    "category": "twitter",
+    "tag": "Clean",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @atlas",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Five-letter mythology word.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "twitter-velvet",
+    "name": "@velvet",
+    "priceCents": 25000,
+    "category": "twitter",
+    "tag": "Clean",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @velvet",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Six-letter texture word.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "twitter-reign",
+    "name": "@reign",
+    "priceCents": 25000,
+    "category": "twitter",
+    "tag": "Clean",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @reign",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Five-letter status verb.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "twitter-titan",
+    "name": "@titan",
+    "priceCents": 25000,
+    "category": "twitter",
+    "tag": "Clean",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @titan",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Five-letter power word.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "twitter-bronze",
+    "name": "@bronze",
+    "priceCents": 22500,
+    "category": "twitter",
+    "tag": "Clean",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @bronze",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Six-letter metal word.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "3908000a-6d38-4473-8f58-df2d56005261",
+    "name": "@aether",
+    "priceCents": 22500,
+    "category": "twitter",
+    "tag": "Clean",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @aether",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Six-letter atmospheric word.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "2fa9dca3-9dfc-40b3-9fb4-9972059bc5b6",
+    "name": "@signal",
+    "priceCents": 20000,
+    "category": "twitter",
+    "tag": "Clean",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @signal",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Tech-core six-letter word.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
+  },
+  {
+    "id": "baf28b52-c1ce-4170-8e65-083ac24679b2",
+    "name": "@vertex",
+    "priceCents": 20000,
+    "category": "twitter",
+    "tag": "Clean",
+    "image": "/assets/twitter-legend.svg",
+    "description": [
+      "X / Twitter handle: @vertex",
+      "Full account access + OGE (original email)",
+      "No past owners",
+      "Math-core six-letter word.",
+      "Premium full-word handle"
+    ],
+    "active": true,
+    "modelUrl": "/assets/models/twitter-legend.glb"
   }
 ]
