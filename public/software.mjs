@@ -234,13 +234,13 @@ async function cartPage() {
       <div class="sw-subtotal"><span>Subtotal (${rows.reduce((total, row) => total + row.item.quantity, 0)} item(s))</span><strong>${money(subtotal)}</strong></div>
       <form class="sw-checkout" id="software-checkout" novalidate>
         <h2>Complete your software order</h2>
-        <p class="sw-checkout-notice">Payments are processed securely by OxaPay. Your total is confirmed on our server before an invoice is created. Licence editions, seats and terms are confirmed during procurement.</p>
+        <p class="sw-checkout-notice">Payments are strictly secure.</p>
         <label for="software-email">Your email <span style="color:#f87171">*</span>
           <input type="email" id="software-email" name="email" autocomplete="email" maxlength="254" required placeholder="you@example.com">
         </label>
         <p class="sw-checkout-hint">We use this address for your order reference and delivery updates.</p>
         <p class="sw-error" id="software-error" role="alert"></p>
-        <button class="sw-button" type="submit" id="software-pay">Pay ${money(subtotal)} with OxaPay</button>
+        <button class="sw-button" type="submit" id="software-pay">Complete Checkout</button>
         <a class="sw-button sw-button-quiet" href="/software">Continue browsing</a>
       </form>`;
 
@@ -292,7 +292,7 @@ async function cartPage() {
       } catch (exception) {
         error.textContent = exception.message;
         button.disabled = false;
-        button.textContent = `Pay ${money(subtotal)} with OxaPay`;
+        button.textContent = 'Complete Checkout';
       }
     });
   }

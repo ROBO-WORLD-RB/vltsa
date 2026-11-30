@@ -55,7 +55,10 @@ export function createApp(options = {}) {
       ...(body ? { body: JSON.stringify(body) } : {}), signal: AbortSignal.timeout(15000)
     });
     const result = await response.json();
-    if (!response.ok || result.error || result.status !== 200) {
+    const providerError = result?.error && typeof result.error === 'object'
+      ? Object.keys(result.error).length > 0
+      : Boolean(result?.error);
+    if (!response.ok || providerError || result.status !== 200) {
       const error = new Error('Payment provider rejected request');
       error.definitive = response.status >= 400 && response.status < 500;
       throw error;
