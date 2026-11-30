@@ -165,7 +165,6 @@ function landingPage() {
     <div class="sw-wrap">
       <div class="sw-section-head"><h2>Four package levels</h2><p>Higher tiers add more implementation, configuration and automation support. Prices are fixed in the central catalogue.</p></div>
       <div class="sw-tier-strip">${packages.map(pack => `<div class="sw-tier"><strong>${escape(pack.name)}</strong><span>${money(pack.priceCents)}</span><p>${escape(pack.target)}</p></div>`).join('')}</div>
-      <p class="sw-note">${escape(catalog.configNote)}</p>
     </div>
   </section>`;
   return layout({
@@ -214,7 +213,6 @@ function categoryPage(category) {
         const licence = category.licences?.[pack.id] ?? {};
         return `<div class="sw-compare-card"><h3>${escape(pack.name)}</h3><p class="sw-price">${money(pack.priceCents)}</p><p>${escape(licence.edition ?? 'Standard')} · ${licence.seats ?? 1} seat${(licence.seats ?? 1) === 1 ? '' : 's'} · ${licence.termMonths ?? 12} months</p><ul class="sw-benefits">${pack.benefits.slice(0, 4).map(benefit => `<li>${escape(benefit)}</li>`).join('')}</ul></div>`;
       }).join('')}</div>
-      <p class="sw-note">${escape(catalog.configNote)}</p>
     </div>
   </section>`;
   return layout({
@@ -254,7 +252,6 @@ function productPage(category, product) {
     <div class="sw-wrap">
       <div class="sw-section-head"><h2>Available packages</h2><p>Select a package to add it to your cart. The cart total is recalculated from this catalogue.</p></div>
       ${priceCards(category, product)}
-      <p class="sw-note">${escape(catalog.configNote)}</p>
     </div>
   </section>`;
   return layout({
