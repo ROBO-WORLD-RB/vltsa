@@ -3,6 +3,8 @@ import path from 'node:path';
 
 const root = process.cwd();
 const catalog = JSON.parse(readFileSync(path.join(root, 'data', 'software-catalog.json'), 'utf8'));
+mkdirSync(path.join(root, 'public', 'api'), { recursive: true });
+writeFileSync(path.join(root, 'public', 'api', 'software-catalog.json'), JSON.stringify(catalog));
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'

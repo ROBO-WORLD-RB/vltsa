@@ -16,6 +16,11 @@
   SECRETS_SCAN_OMIT_KEYS = "APPWRITE_ENDPOINT,APPWRITE_PROJECT_ID,APPWRITE_DATABASE_ID,APPWRITE_ORDERS_COLLECTION_ID,DATABASE_PATH,HOST,PORT,PUBLIC_BASE_URL"
 
 [[redirects]]
+  from = "/api/software-catalog"
+  to = "/api/software-catalog.json"
+  status = 200
+
+[[redirects]]
   from = "/api/*"
   to = "/.netlify/functions/api/:splat"
   status = 200
