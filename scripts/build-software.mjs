@@ -211,7 +211,7 @@ function categoryPage(category) {
       <div class="sw-compare">${packages.map(pack => {
         pack = { ...pack, priceCents: category.packagePrices?.[pack.id] ?? pack.priceCents };
         const licence = category.licences?.[pack.id] ?? {};
-        return `<div class="sw-compare-card"><h3>${escape(pack.name)}</h3><p class="sw-price">${money(pack.priceCents)}</p><p>${escape(licence.edition ?? 'Standard')} · ${licence.seats ?? 1} seat${(licence.seats ?? 1) === 1 ? '' : 's'} · ${licence.termMonths ?? 12} months</p><ul class="sw-benefits">${pack.benefits.slice(0, 4).map(benefit => `<li>${escape(benefit)}</li>`).join('')}</ul><button type="button" class="sw-button sw-add" data-sw-add data-product="${escape(product.id)}" data-category="${escape(category.id)}" data-package="${escape(pack.id)}">Add ${escape(pack.name)} to cart</button></div>`;
+        return `<div class="sw-compare-card"><h3>${escape(pack.name)}</h3><p class="sw-price">${money(pack.priceCents)}</p><p>${escape(licence.edition ?? 'Standard')} · ${licence.seats ?? 1} seat${(licence.seats ?? 1) === 1 ? '' : 's'} · ${licence.termMonths ?? 12} months</p><ul class="sw-benefits">${pack.benefits.slice(0, 4).map(benefit => `<li>${escape(benefit)}</li>`).join('')}</ul><a class="sw-button" href="/software/${escape(category.id)}/${escape(category.products[0].id)}#packages">Choose ${escape(pack.name)}</a></div>`;
       }).join('')}</div>
     </div>
   </section>`;
