@@ -52,6 +52,69 @@ export function appwriteStore(config={}) {
     health:()=>request(`/tablesdb/${database}/tables/${orders}`)};
 }
 
+// Accounts and deposits share the Appwrite Orders table via row-id prefixes
+// (u_ for users, d_ for deposits) and a JSON payload column, avoiding new
+// collection schemas.
+export function appwriteAccountStore(config={}) {
+  const base = appwriteStore(config);
+  const table = () => process.env.APPWRITE_ORDERS_COLLECTION_ID;
+  const userRowId = email => 'u_' + createHash('sha256').update(email.toLowerCase().trim()).digest('hex').slice(0, 33);
+  const depositRowId = id => 'd_' + String(id).replace(/-/g, '').slice(0, 33);
+  const unpack = row => row && row.payload ? JSON.parse(row.payload) : undefined;
+  return {
+    kind: 'appwrite-accounts',
+    async getUser(email) {
+      try { return unpack(await base.request(base.rows(table()) + '/' + userRowId(email))); }
+      catch (e) { if (e.status === 404) return undefined; throw e; }
+    },
+    async upsertUser(user) {
+      const rowId = userRowId(user.email);
+      const data = { productId: 'user', productName: user.email.slice(0, 128), amountCents: Math.max(0, user.balanceCents | 0),
+        status: 'paid', trackId: '', createdAt: user.joinedAt, updatedAt: Date.now(),
+        token: user.sessionHash ?? '', payload: JSON.stringify(user) };
+      try { await base.request(base.rows(table()) + '/' + rowId, 'PATCH', { data }); return user; }
+      catch (e) {
+        if (e.status !== 404) throw e;
+        await base.request(base.rows(table()), 'POST', { rowId, data });
+        return user;
+      }
+    },
+    async listUsers() {
+      const params = new URLSearchParams();
+      params.append('queries[]', JSON.stringify({ method: 'equal', attribute: 'productId', values: ['user'] }));
+      params.append('queries[]', JSON.stringify({ method: 'limit', values: [200] }));
+      const result = await base.request(base.rows(table()) + '?' + params);
+      return (result.rows || []).map(unpack).filter(Boolean);
+    },
+    async createDeposit(record) {
+      const rowId = depositRowId(record.id);
+      const data = { productId: 'deposit', productName: record.email.slice(0, 128), amountCents: Math.max(0, record.amountCents | 0),
+        status: record.status === 'credited' ? 'paid' : record.status === 'rejected' ? 'failed' : 'pending',
+        trackId: '', createdAt: record.createdAt, updatedAt: Date.now(), token: '', payload: JSON.stringify(record) };
+      await base.request(base.rows(table()), 'POST', { rowId, data });
+      return record;
+    },
+    async getDeposit(id) {
+      try { return unpack(await base.request(base.rows(table()) + '/' + depositRowId(id))); }
+      catch (e) { if (e.status === 404) return undefined; throw e; }
+    },
+    async setDeposit(id, next) {
+      const data = { status: next.status === 'credited' ? 'paid' : next.status === 'rejected' ? 'failed' : 'pending',
+        updatedAt: Date.now(), payload: JSON.stringify(next) };
+      await base.request(base.rows(table()) + '/' + depositRowId(id), 'PATCH', { data });
+      return next;
+    },
+    async listDeposits() {
+      const params = new URLSearchParams();
+      params.append('queries[]', JSON.stringify({ method: 'equal', attribute: 'productId', values: ['deposit'] }));
+      params.append('queries[]', JSON.stringify({ method: 'orderDesc', attribute: 'createdAt' }));
+      params.append('queries[]', JSON.stringify({ method: 'limit', values: [200] }));
+      const result = await base.request(base.rows(table()) + '?' + params);
+      return (result.rows || []).map(unpack).filter(Boolean);
+    }
+  };
+}
+
 // Software orders share the Appwrite Orders table on serverless deployments,
 // avoiding a local SQLite file in Netlify's read-only function bundle.
 export function appwriteSoftwareStore(config={}) {

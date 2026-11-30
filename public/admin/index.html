@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin — Vltstore</title>
+<link rel="icon" href="/assets/vltstore.svg">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body class="admin-page">
+<main id="app">
+  <section id="login-view" class="auth-card" hidden>
+    <a class="brand" href="/">
+      <img src="/assets/vltstore.svg" alt="" width="40" height="40">
+      <span class="brand-mark"><span class="brand-gold">Vlt</span><span>store</span></span>
+    </a>
+    <div class="auth-intro">
+      <h1>Admin sign-in</h1>
+      <p class="subtle">Restricted area. Staff only.</p>
+    </div>
+    <form id="admin-login" autocomplete="on">
+      <label>Admin email
+        <input type="email" name="email" required autocomplete="username">
+      </label>
+      <label>Admin password
+        <input type="password" name="password" required autocomplete="current-password">
+      </label>
+      <button type="submit">Sign in</button>
+      <p id="login-error" class="error" role="alert" hidden></p>
+    </form>
+  </section>
+
+  <section id="dashboard-view" hidden>
+    <nav class="brand-bar">
+      <a class="brand" href="/">
+        <img src="/assets/vltstore.svg" alt="" width="32" height="32">
+        <span class="brand-mark"><span class="brand-gold">Vlt</span><span>store</span></span>
+        <span class="admin-tag">Admin</span>
+      </a>
+      <div class="header-actions">
+        <span class="subtle small" id="admin-email">&nbsp;</span>
+        <button type="button" id="refresh" class="ghost">Refresh</button>
+        <button type="button" id="admin-signout" class="ghost">Sign out</button>
+      </div>
+    </nav>
+
+    <div class="dash-body">
+      <header class="dash-head">
+        <h1>Dashboard</h1>
+        <p class="subtle small">Overview of users, deposits and revenue.</p>
+      </header>
+
+      <section class="stats-grid" id="stats"></section>
+
+      <section class="panel">
+        <header class="panel-header">
+          <div>
+            <h2>Deposits</h2>
+            <p class="subtle small">Confirm or reject user deposit requests.</p>
+          </div>
+          <div class="panel-tools">
+            <input type="search" id="deposit-search" placeholder="Search email, status, method…">
+            <div class="filters">
+              <button type="button" data-filter="pending" class="chip chip-active">Pending</button>
+              <button type="button" data-filter="credited" class="chip">Credited</button>
+              <button type="button" data-filter="rejected" class="chip">Rejected</button>
+              <button type="button" data-filter="all" class="chip">All</button>
+            </div>
+          </div>
+        </header>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>When</th>
+                <th>User</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Method</th>
+                <th>IP</th>
+                <th>Country</th>
+                <th>Note</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="deposits-body">
+              <tr><td colspan="9" class="subtle">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <header class="panel-header">
+          <div>
+            <h2>Users</h2>
+            <p class="subtle small">Every account that has ever signed in.</p>
+          </div>
+          <div class="panel-tools">
+            <input type="search" id="user-search" placeholder="Search email, country, IP…">
+          </div>
+        </header>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Joined</th>
+                <th>Email</th>
+                <th>Balance</th>
+                <th>Last seen</th>
+                <th>IP</th>
+                <th>Country</th>
+              </tr>
+            </thead>
+            <tbody id="users-body">
+              <tr><td colspan="6" class="subtle">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <header class="panel-header">
+          <div>
+            <h2>Manual credit</h2>
+            <p class="subtle small">Add or subtract (negative amount) from a user's balance.</p>
+          </div>
+        </header>
+        <form id="credit-form" class="inline-form">
+          <input type="email" name="email" placeholder="user@email" required>
+          <input type="number" name="amount" placeholder="Amount USD" step="0.01" required>
+          <input type="text" name="note" placeholder="Note (optional)">
+          <button type="submit">Credit user</button>
+        </form>
+        <p id="credit-feedback" class="feedback" hidden></p>
+      </section>
+    </div>
+  </section>
+</main>
+<script src="/admin/admin.js" defer></script>
+</body>
+</html>

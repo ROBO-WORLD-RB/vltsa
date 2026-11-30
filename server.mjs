@@ -1,13 +1,13 @@
 import 'dotenv/config';
 import express from 'express';
 import { rateLimit } from 'express-rate-limit';
-import { createHmac, timingSafeEqual, randomBytes, randomUUID } from 'node:crypto';
+import { createHmac, timingSafeEqual, randomBytes, randomUUID, scryptSync } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import QRCode from 'qrcode';
 import { createPaymentMethods } from './payment-methods.mjs';
-import { sqliteStore, appwriteStore, appwriteSoftwareStore } from './order-store.mjs';
+import { sqliteStore, appwriteStore, appwriteSoftwareStore, appwriteAccountStore } from './order-store.mjs';
 import { sqliteSoftwareStore, SOFTWARE_PAYMENT_STATUS } from './software-orders-server.mjs';
 import bundledCatalog from './data/catalog.json' with {type:'json'};
 import bundledSoftwareCatalog from './data/software-catalog.json' with {type:'json'};
@@ -112,8 +112,93 @@ export function createApp(options = {}) {
     return {...latest,status:next,track_id:latest.track_id??String(trackId),paid_at:next==='paid'?(latest.paid_at??Date.now()):latest.paid_at};
     });
   }
+  const accountSecret = (options.authSecret ?? process.env.AUTH_SECRET ?? '').trim();
+  const adminEmail = (options.adminEmail ?? process.env.ADMIN_EMAIL ?? '').trim().toLowerCase();
+  const adminPassword = (options.adminPassword ?? process.env.ADMIN_PASSWORD ?? '').trim();
+  let accountsStore;
+  const accounts = () => accountsStore ??= (options.accountStore ?? appwriteAccountStore());
+  const sessionSecret = accountSecret || apiKey || 'insecure-dev-secret';
+  // Password hashing: scrypt with a per-user salt. Legacy HMAC hashes are still
+  // accepted so pre-existing accounts keep working and get rehashed on next
+  // successful sign-in.
+  const SCRYPT_COST = { N: 1 << 15, r: 8, p: 1, maxmem: 64 * 1024 * 1024 };
+  function scryptHash(password, salt) {
+    return scryptSync(String(password), Buffer.from(salt, 'hex'), 64, SCRYPT_COST).toString('hex');
+  }
+  function newPasswordHash(password) {
+    const salt = randomBytes(16).toString('hex');
+    return 'scrypt$' + salt + '$' + scryptHash(password, salt);
+  }
+  function legacyHmacHash(email, password) {
+    return createHmac('sha256', sessionSecret).update(email.toLowerCase().trim() + ':' + password).digest('hex');
+  }
+  function verifyPassword(user, password) {
+    const stored = String(user.passwordHash || '');
+    if (stored.startsWith('scrypt$')) {
+      const [, salt, digest] = stored.split('$');
+      if (!salt || !digest) return { ok: false, needsRehash: false };
+      const candidate = Buffer.from(scryptHash(password, salt), 'hex');
+      const expected = Buffer.from(digest, 'hex');
+      if (candidate.length !== expected.length) return { ok: false, needsRehash: false };
+      return { ok: timingSafeEqual(candidate, expected), needsRehash: false };
+    }
+    // Legacy HMAC hash — accept the match and signal a rehash upgrade.
+    const candidate = Buffer.from(legacyHmacHash(user.email, password), 'hex');
+    const expected = Buffer.from(stored, 'hex');
+    if (candidate.length !== expected.length || candidate.length === 0) return { ok: false, needsRehash: false };
+    return { ok: timingSafeEqual(candidate, expected), needsRehash: true };
+  }
+  function signSession(payload) {
+    const body = Buffer.from(JSON.stringify(payload)).toString('base64url');
+    const sig = createHmac('sha256', sessionSecret).update(body).digest('hex');
+    return body + '.' + sig;
+  }
+  function verifySession(cookie) {
+    if (!cookie || typeof cookie !== 'string') return null;
+    const [body, sig] = cookie.split('.');
+    if (!body || !sig || !/^[a-f0-9]{64}$/.test(sig)) return null;
+    const expected = createHmac('sha256', sessionSecret).update(body).digest('hex');
+    try { if (!timingSafeEqual(Buffer.from(sig, 'hex'), Buffer.from(expected, 'hex'))) return null; } catch { return null; }
+    try {
+      const payload = JSON.parse(Buffer.from(body, 'base64url').toString('utf8'));
+      if (!payload || typeof payload.sub !== 'string' || typeof payload.ts !== 'number') return null;
+      if (Date.now() - payload.ts > 30 * 24 * 3600 * 1000) return null;
+      return payload;
+    } catch { return null; }
+  }
+  function parseCookies(req) {
+    const header = req.headers.cookie || '';
+    const out = {};
+    for (const part of header.split(';')) {
+      const idx = part.indexOf('=');
+      if (idx === -1) continue;
+      const name = part.slice(0, idx).trim();
+      try { out[name] = decodeURIComponent(part.slice(idx + 1).trim()); } catch { /* ignore malformed cookie */ }
+    }
+    return out;
+  }
+  function setSessionCookie(res, name, value, maxAgeSec) {
+    res.append('Set-Cookie', `${name}=${encodeURIComponent(value)}; Max-Age=${maxAgeSec}; HttpOnly; SameSite=Lax; Path=/; Secure`);
+  }
+  function clearSessionCookie(res, name) {
+    res.append('Set-Cookie', `${name}=; Max-Age=0; HttpOnly; SameSite=Lax; Path=/; Secure`);
+  }
+  function visitorIp(req) {
+    const fwd = req.headers['x-forwarded-for'];
+    const raw = typeof fwd === 'string' ? fwd.split(',')[0] : Array.isArray(fwd) ? fwd[0] : req.ip || req.socket?.remoteAddress || '';
+    return (raw || '').trim() || null;
+  }
+  function visitorCountry(req) {
+    const value = req.headers['x-vercel-ip-country'] || req.headers['cf-ipcountry'] || '';
+    return String(value).trim().toUpperCase() || null;
+  }
+  function adminSessionOk(req) {
+    const session = verifySession(parseCookies(req).vlt_admin);
+    return !!session && session.sub === adminEmail && adminEmail.length > 0;
+  }
   const app = express();
   app.disable('x-powered-by');
+  app.set('trust proxy', 1);
   app.use((req,res,next) => {
     res.set({ 'X-Content-Type-Options':'nosniff', 'Referrer-Policy':'no-referrer',
       'X-Frame-Options':'DENY', 'Cache-Control':req.path.startsWith('/api/') ? 'no-store' : 'no-cache' });
@@ -127,6 +212,16 @@ export function createApp(options = {}) {
       return res.status(401).send('Invalid signature');
     try {
       const event = JSON.parse(req.body.toString('utf8'));
+      const rawOrderId = String(event.order_id ?? '');
+      if (rawOrderId.startsWith('deposit:')) {
+        const depositId = rawOrderId.slice(8);
+        const deposit = /^[\w-]{6,64}$/.test(depositId) ? await accounts().getDeposit(depositId) : undefined;
+        if (!deposit || !event.track_id || (deposit.track_id && String(event.track_id) !== String(deposit.track_id)) ||
+            (event.type && event.type.replaceAll('-','_') !== 'white_label'))
+          return res.status(400).send('Unknown deposit');
+        await reconcileDeposit(deposit, String(event.track_id));
+        return res.send('ok');
+      }
       const order = await orderById(event.order_id);
       if (!order) {
         const software = /^[\w-]{1,64}$/.test(String(event.order_id ?? '')) ? softwareOrders().get(event.order_id) : undefined;
@@ -315,6 +410,295 @@ export function createApp(options = {}) {
     }
     res.json(publicSoftwareOrder(order));
   });
+  const authLimiter = rateLimit({ windowMs: 60000, limit: 20, standardHeaders: 'draft-8', legacyHeaders: false });
+  app.post('/api/auth/signin', authLimiter, async (req, res) => {
+    const { email, password } = req.body ?? {};
+    if (typeof email !== 'string' || typeof password !== 'string' ||
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 ||
+        password.length < 1 || password.length > 256)
+      return res.status(400).json({ error: 'Enter an email and password.' });
+    const normalized = email.toLowerCase().trim();
+    try {
+      let user = await accounts().getUser(normalized);
+      if (!user) {
+        user = { email: normalized, passwordHash: newPasswordHash(password), balanceCents: 0, joinedAt: Date.now(),
+          ip: visitorIp(req), country: visitorCountry(req), lastSeenAt: Date.now() };
+        await accounts().upsertUser(user);
+      } else {
+        const { ok, needsRehash } = verifyPassword(user, password);
+        if (!ok) return res.status(401).json({ error: 'Invalid email or password.' });
+        if (needsRehash) user.passwordHash = newPasswordHash(password);
+        user.lastSeenAt = Date.now();
+        user.ip = visitorIp(req) ?? user.ip ?? null;
+        user.country = visitorCountry(req) ?? user.country ?? null;
+        await accounts().upsertUser(user);
+      }
+      setSessionCookie(res, 'vlt_session', signSession({ sub: normalized, ts: Date.now() }), 30 * 24 * 3600);
+      res.json({ email: user.email, balanceCents: user.balanceCents });
+    } catch (e) {
+      console.error('[signin]', e.status, (e.message ?? '').slice(0, 200));
+      res.status(503).json({ error: 'Account service is temporarily unavailable.' });
+    }
+  });
+  app.post('/api/auth/signout', (req, res) => { clearSessionCookie(res, 'vlt_session'); res.json({ ok: true }); });
+  app.get('/api/me', async (req, res) => {
+    const session = verifySession(parseCookies(req).vlt_session);
+    if (!session) return res.status(401).json({ error: 'Not signed in.' });
+    try {
+      const user = await accounts().getUser(session.sub);
+      if (!user) return res.status(401).json({ error: 'Not signed in.' });
+      res.json({ email: user.email, balanceCents: user.balanceCents, joinedAt: user.joinedAt,
+        ip: user.ip, country: user.country, lastSeenAt: user.lastSeenAt });
+    } catch (e) {
+      console.error('[me]', e.status, (e.message ?? '').slice(0, 200));
+      res.status(503).json({ error: 'Account service is temporarily unavailable.' });
+    }
+  });
+  app.get('/api/me/deposits', async (req, res) => {
+    const session = verifySession(parseCookies(req).vlt_session);
+    if (!session) return res.status(401).json({ error: 'Not signed in.' });
+    try {
+      const all = await accounts().listDeposits();
+      const mine = all.filter(d => d.email === session.sub)
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+        .map(d => ({ id: d.id, amountCents: d.amountCents, status: d.status,
+          method: d.method, networkName: d.networkName, note: d.note,
+          createdAt: d.createdAt, resolvedAt: d.resolvedAt }));
+      res.json({ deposits: mine });
+    } catch (e) {
+      console.error('[me-deposits]', e.status, (e.message ?? '').slice(0, 200));
+      res.status(503).json({ error: 'Deposit history unavailable.' });
+    }
+  });
+  // shortcut: in-process mutex only, serializing credit/reject per deposit id to
+  // stop webhook, poll, and admin clicks on the same instance from double-
+  // crediting. Upgrade to an Appwrite transaction once we fan out across
+  // multiple serverless instances concurrently reconciling the same deposit.
+  const depositLocks = new Map();
+  async function withDepositLock(depositId, work) {
+    const previous = depositLocks.get(depositId) ?? Promise.resolve();
+    const next = previous.catch(() => {}).then(work);
+    depositLocks.set(depositId, next);
+    try { return await next; }
+    finally { if (depositLocks.get(depositId) === next) depositLocks.delete(depositId); }
+  }
+  async function reconcileDeposit(deposit, trackId = deposit.track_id) {
+    const info = await provider(encodeURIComponent(trackId));
+    if (String(info.track_id) !== String(trackId) || info.order_id !== 'deposit:' + deposit.id ||
+        String(info.currency).toUpperCase() !== 'USD' ||
+        !Number.isFinite(Number(info.amount)) || Math.abs(Number(info.amount) * 100 - deposit.amountCents) > 0.001 ||
+        (info.type && info.type.replaceAll('-','_') !== 'white_label'))
+      throw new Error('Payment facts do not match deposit');
+    const next = ({ paid:'credited', manual_accept:'credited', paying:'paying', underpaid:'underpaid',
+      expired:'expired', failed:'failed', refunded:'refunded', new:'pending', waiting:'pending' })[String(info.status).toLowerCase()];
+    if (!next) throw new Error('Unrecognized payment state');
+    return withDepositLock(deposit.id, async () => {
+      const latest = await accounts().getDeposit(deposit.id);
+      if (!latest) throw new Error('Deposit not found');
+      if (latest.status === 'credited' || latest.status === 'rejected') return latest;
+      if (next === 'credited') {
+        const user = await accounts().getUser(latest.email);
+        if (!user) throw new Error('User no longer exists');
+        user.balanceCents = (user.balanceCents || 0) + (latest.amountCents || 0);
+        await accounts().upsertUser(user);
+      }
+      latest.status = next;
+      if (next === 'credited') { latest.resolvedAt = Date.now(); latest.resolvedBy = 'oxapay'; }
+      await accounts().setDeposit(deposit.id, latest);
+      return latest;
+    });
+  }
+  app.post('/api/deposits', rateLimit({ windowMs: 60000, limit: 10, standardHeaders: 'draft-8', legacyHeaders: false }), async (req, res) => {
+    const session = verifySession(parseCookies(req).vlt_session);
+    if (!session) return res.status(401).json({ error: 'Sign in first.' });
+    if (!apiKey) return res.status(503).json({ error: 'Deposits are temporarily unavailable.' });
+    const { amountCents, payCurrency, network } = req.body ?? {};
+    const amount = Math.floor(Number(amountCents));
+    if (!Number.isSafeInteger(amount) || amount < 100 || amount > 10_000_000)
+      return res.status(400).json({ error: 'Enter an amount between $1 and $100,000.' });
+    if (typeof payCurrency !== 'string' || typeof network !== 'string')
+      return res.status(400).json({ error: 'Choose a cryptocurrency and network.' });
+    let method, selectedNetwork;
+    try {
+      const methods = await getPaymentMethods();
+      method = methods.find(m => m.symbol === payCurrency);
+      selectedNetwork = method?.networks.find(n => n.id === network);
+    } catch { return res.status(503).json({ error: 'Payment methods are temporarily unavailable.' }); }
+    if (!method || !selectedNetwork) return res.status(400).json({ error: 'This cryptocurrency or network is not accepted.' });
+    const id = randomUUID();
+    const deposit = { id, email: session.sub, amountCents: amount, status: 'creating',
+      method: method.symbol, networkName: selectedNetwork.name, networkId: selectedNetwork.id,
+      note: '', ip: visitorIp(req), country: visitorCountry(req),
+      createdAt: Date.now(), resolvedAt: null, resolvedBy: null,
+      track_id: null, payment_details: null, expires_at: null };
+    try { await accounts().createDeposit(deposit); }
+    catch (e) { console.error('[deposit-create]', e.status, (e.message ?? '').slice(0, 200)); return res.status(503).json({ error: 'Deposit storage is temporarily unavailable.', code: 'account_store_failed' }); }
+    try {
+      const invoice = await provider('white-label', { amount: amount / 100, currency: 'USD',
+        lifetime: 60, under_paid_coverage: 0, fee_paid_by_payer: 0, auto_withdrawal: false,
+        order_id: 'deposit:' + id, email: session.sub, description: 'Vltstore balance deposit',
+        callback_url: `${baseUrl}/api/webhooks/oxapay`,
+        pay_currency: method.symbol, network: selectedNetwork.id });
+      if (!invoice.track_id || !Number.isFinite(Number(invoice.expired_at)) || Number(invoice.expired_at) * 1000 <= Date.now())
+        throw Error('Invalid payment expiry');
+      const returnedNetwork = String(invoice.network);
+      if (String(invoice.pay_currency).toUpperCase() !== method.symbol ||
+          !selectedNetwork.aliases.some(a => a.toLowerCase() === returnedNetwork.toLowerCase()) ||
+          String(invoice.currency).toUpperCase() !== 'USD' ||
+          Math.abs(Number(invoice.amount) * 100 - amount) > 0.001 ||
+          !Number.isFinite(Number(invoice.pay_amount)) || Number(invoice.pay_amount) <= 0 ||
+          typeof invoice.address !== 'string' || !invoice.address || invoice.address.length > 512 ||
+          /[\x00-\x1f]/.test(invoice.address) ||
+          (invoice.memo != null && (typeof invoice.memo !== 'string' || invoice.memo.length > 256)))
+        throw Error('Invalid payment details');
+      const details = { currency: method.symbol, network: selectedNetwork.name, networkId: selectedNetwork.id,
+        amount: String(invoice.pay_amount), address: invoice.address, memo: invoice.memo || '' };
+      deposit.status = 'pending';
+      deposit.track_id = String(invoice.track_id);
+      deposit.payment_details = details;
+      deposit.expires_at = Number(invoice.expired_at) * 1000;
+      await accounts().setDeposit(id, deposit);
+      res.status(201).json({ id, amountCents: amount, status: 'pending', payment: details, expiresAt: deposit.expires_at });
+    } catch (e) {
+      try { await accounts().setDeposit(id, { ...deposit, status: e.definitive ? 'failed' : 'invoice_unknown' }); } catch { /* ignore */ }
+      const code = e.providerStatus===401?'provider_unauthorized':e.providerStatus===400?'provider_bad_request'
+        :e.httpStatus>=500?'provider_unavailable':e.message==='Invalid payment expiry'||e.message==='Invalid payment details'?'provider_invalid_response':'provider_rejected';
+      console.error('[deposit-invoice]', code, 'providerStatus=', e.providerStatus, 'msg=', (e.providerMessage ?? e.message ?? '').slice(0,300));
+      res.status(502).json({ error: 'Unable to start deposit payment. Please try again.', code });
+    }
+  });
+  app.get('/api/deposits/:id', rateLimit({ windowMs: 60000, limit: 120, standardHeaders: 'draft-8', legacyHeaders: false }), async (req, res) => {
+    const session = verifySession(parseCookies(req).vlt_session);
+    if (!session) return res.status(401).json({ error: 'Sign in first.' });
+    if (!/^[\w-]{6,64}$/.test(req.params.id)) return res.status(404).json({ error: 'Deposit not found.' });
+    try {
+      let deposit = await accounts().getDeposit(req.params.id);
+      if (!deposit || deposit.email !== session.sub) return res.status(404).json({ error: 'Deposit not found.' });
+      if (apiKey && deposit.track_id && !['credited','rejected','expired','failed','refunded'].includes(deposit.status)) {
+        try { deposit = await reconcileDeposit(deposit); } catch { /* keep last verified */ }
+      }
+      res.json({ id: deposit.id, amountCents: deposit.amountCents, status: deposit.status,
+        payment: ['pending','paying','underpaid'].includes(deposit.status) ? deposit.payment_details : null,
+        expiresAt: deposit.expires_at ?? null });
+    } catch (e) { console.error('[deposit-get]', e.status, (e.message ?? '').slice(0,200)); res.status(503).json({ error: 'Deposit lookup failed.' }); }
+  });
+  app.post('/api/admin/login', authLimiter, (req, res) => {
+    const { email, password } = req.body ?? {};
+    if (!adminEmail || !adminPassword) return res.status(503).json({ error: 'Admin is not configured.' });
+    if (typeof email !== 'string' || typeof password !== 'string')
+      return res.status(400).json({ error: 'Enter admin credentials.' });
+    const normalized = email.toLowerCase().trim();
+    const supplied = Buffer.from(password);
+    const expected = Buffer.from(adminPassword);
+    const emailOk = normalized === adminEmail;
+    const passOk = expected.length === supplied.length && timingSafeEqual(expected, supplied);
+    if (!emailOk || !passOk) return res.status(401).json({ error: 'Invalid admin credentials.' });
+    setSessionCookie(res, 'vlt_admin', signSession({ sub: adminEmail, ts: Date.now() }), 12 * 3600);
+    res.json({ ok: true });
+  });
+  app.post('/api/admin/logout', (req, res) => { clearSessionCookie(res, 'vlt_admin'); res.json({ ok: true }); });
+  app.get('/api/admin/me', (req, res) => {
+    if (!adminSessionOk(req)) return res.status(401).json({ error: 'Admin sign-in required.' });
+    res.json({ email: adminEmail });
+  });
+  app.use('/api/admin', (req, res, next) => {
+    if (req.path === '/login' || req.path === '/logout' || req.path === '/me') return next();
+    if (!adminSessionOk(req)) return res.status(401).json({ error: 'Admin sign-in required.' });
+    next();
+  });
+  app.get('/api/admin/stats', async (req, res) => {
+    try {
+      const [users, deposits] = await Promise.all([accounts().listUsers(), accounts().listDeposits()]);
+      const now = Date.now();
+      const dayAgo = now - 86400 * 1000;
+      const credited = deposits.filter(d => d.status === 'credited');
+      const pending = deposits.filter(d => d.status === 'pending');
+      const rejected = deposits.filter(d => d.status === 'rejected');
+      res.json({
+        users: users.length,
+        newUsersLast24h: users.filter(u => (u.joinedAt || 0) >= dayAgo).length,
+        totalBalanceCents: users.reduce((sum, u) => sum + (u.balanceCents || 0), 0),
+        deposits: deposits.length,
+        pendingDeposits: pending.length,
+        creditedDeposits: credited.length,
+        rejectedDeposits: rejected.length,
+        totalCreditedCents: credited.reduce((sum, d) => sum + (d.amountCents || 0), 0),
+        totalPendingCents: pending.reduce((sum, d) => sum + (d.amountCents || 0), 0)
+      });
+    } catch (e) { console.error('[admin stats]', e.status, (e.message ?? '').slice(0, 200)); res.status(503).json({ error: 'Stats unavailable.' }); }
+  });
+  app.get('/api/admin/users', async (req, res) => {
+    try {
+      const users = await accounts().listUsers();
+      res.json({ users: users.map(u => ({ email: u.email, balanceCents: u.balanceCents, joinedAt: u.joinedAt,
+        ip: u.ip, country: u.country, lastSeenAt: u.lastSeenAt })).sort((a, b) => (b.joinedAt || 0) - (a.joinedAt || 0)) });
+    } catch (e) { console.error('[admin users]', e.status, (e.message ?? '').slice(0, 200)); res.status(503).json({ error: 'Users unavailable.' }); }
+  });
+  app.get('/api/admin/deposits', async (req, res) => {
+    try {
+      const deposits = await accounts().listDeposits();
+      res.json({ deposits: deposits.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)) });
+    } catch (e) { console.error('[admin deposits]', e.status, (e.message ?? '').slice(0, 200)); res.status(503).json({ error: 'Deposits unavailable.' }); }
+  });
+  const RESOLVABLE = ['pending','paying','underpaid','creating','invoice_unknown','expired','failed'];
+  app.post('/api/admin/deposits/:id/confirm', async (req, res) => {
+    try {
+      const result = await withDepositLock(req.params.id, async () => {
+        const deposit = await accounts().getDeposit(req.params.id);
+        if (!deposit) return { status: 404, error: 'Deposit not found.' };
+        if (!RESOLVABLE.includes(deposit.status)) return { status: 409, error: 'Deposit already resolved.' };
+        const user = await accounts().getUser(deposit.email);
+        if (!user) return { status: 409, error: 'User no longer exists.' };
+        user.balanceCents = (user.balanceCents || 0) + (deposit.amountCents || 0);
+        await accounts().upsertUser(user);
+        deposit.status = 'credited';
+        deposit.resolvedAt = Date.now();
+        deposit.resolvedBy = adminEmail;
+        await accounts().setDeposit(deposit.id, deposit);
+        return { status: 200, deposit };
+      });
+      if (result.error) return res.status(result.status).json({ error: result.error });
+      res.json({ ok: true, deposit: result.deposit });
+    } catch (e) { console.error('[admin confirm]', e.status, (e.message ?? '').slice(0, 200)); res.status(503).json({ error: 'Could not confirm.' }); }
+  });
+  app.post('/api/admin/deposits/:id/reject', async (req, res) => {
+    try {
+      const result = await withDepositLock(req.params.id, async () => {
+        const deposit = await accounts().getDeposit(req.params.id);
+        if (!deposit) return { status: 404, error: 'Deposit not found.' };
+        if (!RESOLVABLE.includes(deposit.status)) return { status: 409, error: 'Deposit already resolved.' };
+        deposit.status = 'rejected';
+        deposit.resolvedAt = Date.now();
+        deposit.resolvedBy = adminEmail;
+        await accounts().setDeposit(deposit.id, deposit);
+        return { status: 200, deposit };
+      });
+      if (result.error) return res.status(result.status).json({ error: result.error });
+      res.json({ ok: true, deposit: result.deposit });
+    } catch (e) { console.error('[admin reject]', e.status, (e.message ?? '').slice(0, 200)); res.status(503).json({ error: 'Could not reject.' }); }
+  });
+  app.post('/api/admin/credit', async (req, res) => {
+    const { email, amountCents, note } = req.body ?? {};
+    if (typeof email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+      return res.status(400).json({ error: 'Enter a valid user email.' });
+    const amount = Math.floor(Number(amountCents));
+    if (!Number.isSafeInteger(amount) || amount === 0 || amount < -10_000_000 || amount > 10_000_000)
+      return res.status(400).json({ error: 'Enter an amount.' });
+    try {
+      const normalized = email.toLowerCase().trim();
+      const user = await accounts().getUser(normalized);
+      if (!user) return res.status(404).json({ error: 'User not found.' });
+      user.balanceCents = Math.max(0, (user.balanceCents || 0) + amount);
+      await accounts().upsertUser(user);
+      const id = randomUUID();
+      await accounts().createDeposit({ id, email: normalized, amountCents: Math.abs(amount),
+        note: typeof note === 'string' ? note.slice(0, 500) : '',
+        method: 'admin-' + (amount >= 0 ? 'credit' : 'debit'),
+        status: 'credited', ip: null, country: null,
+        createdAt: Date.now(), resolvedAt: Date.now(), resolvedBy: adminEmail });
+      res.json({ ok: true, balanceCents: user.balanceCents });
+    } catch (e) { console.error('[admin credit]', e.status, (e.message ?? '').slice(0, 200)); res.status(503).json({ error: 'Could not credit.' }); }
+  });
   app.get('/api/diagnostics', async (req,res) => {
     const token = (process.env.DIAGNOSTICS_TOKEN ?? '').trim();
     if (!token || req.get('x-diagnostics-token') !== token) return res.status(404).json({error:'Not found.'});
@@ -361,6 +745,9 @@ export function createApp(options = {}) {
   });
   app.use('/api', (req,res)=>res.status(404).json({error:'Endpoint not found.'}));
   // Software Catalog is an isolated extension: existing catalogue routes are untouched.
+  app.get('/admin', (req,res)=>res.sendFile(path.join(root,'public','admin','index.html')));
+  app.get('/account', (req,res)=>res.sendFile(path.join(root,'public','account','index.html')));
+  app.get('/account/signin', (req,res)=>res.sendFile(path.join(root,'public','account','signin.html')));
   app.get('/software', (req,res)=>res.sendFile(path.join(root,'public','software','index.html')));
   app.get('/software/order', (req,res)=>res.sendFile(path.join(root,'public','software','order.html')));
   app.get('/cart', (req,res)=>res.sendFile(path.join(root,'public','cart','index.html')));

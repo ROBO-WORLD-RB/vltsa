@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Account — Vltstore</title>
+<link rel="icon" href="/assets/vltstore.svg">
+<link rel="stylesheet" href="/payments.css">
+<link rel="stylesheet" href="/account/account.css">
+</head>
+<body class="account-page">
+<nav class="brand-bar">
+  <a class="brand" href="/">
+    <img src="/assets/vltstore.svg" alt="" width="32" height="32">
+    <span class="brand-mark"><span class="brand-gold">Vlt</span><span>store</span></span>
+  </a>
+  <div class="nav-links">
+    <a href="/">Store</a>
+    <button type="button" id="signout" class="ghost">Sign out</button>
+  </div>
+</nav>
+<main class="account-shell">
+  <header class="account-header">
+    <div class="avatar" id="avatar">?</div>
+    <div class="account-ident">
+      <h1 id="account-email">&nbsp;</h1>
+      <p class="subtle small" id="joined">&nbsp;</p>
+    </div>
+  </header>
+
+  <section class="balance-card">
+    <p class="label">Available balance</p>
+    <p class="balance" id="balance">$0.00</p>
+    <div class="balance-meta">
+      <span class="chip chip-soft" id="deposit-count">0 deposits</span>
+      <span class="chip chip-soft" id="country-chip" hidden></span>
+    </div>
+  </section>
+
+  <nav class="tabs" id="tabs">
+    <button type="button" class="tab tab-active" data-tab="deposit">Add balance</button>
+    <button type="button" class="tab" data-tab="history">History</button>
+    <button type="button" class="tab" data-tab="profile">Profile</button>
+  </nav>
+
+  <section class="deposit-card tab-panel" data-panel="deposit" id="deposit-form-card">
+    <h2>Add balance</h2>
+    <p class="subtle small">
+      Pay with cryptocurrency through OxaPay. Your balance credits automatically once the network confirms.
+    </p>
+    <form id="deposit-form">
+      <label>Amount (USD)
+        <input type="number" name="amount" min="1" max="100000" step="1" required inputmode="decimal" placeholder="50">
+      </label>
+      <label>Cryptocurrency
+        <select name="payCurrency" id="pay-currency" required>
+          <option value="">Loading…</option>
+        </select>
+      </label>
+      <label>Network
+        <select name="network" id="pay-network" required>
+          <option value="">Select a cryptocurrency first</option>
+        </select>
+      </label>
+      <button type="submit">Create payment address</button>
+      <p id="deposit-feedback" class="feedback" role="status" hidden></p>
+    </form>
+  </section>
+
+  <section class="deposit-card tab-panel" data-panel="deposit" id="payment-panel" hidden>
+    <div class="pay-head">
+      <div>
+        <p class="label">Send exactly</p>
+        <p class="pay-amount"><strong id="pay-amount">—</strong> <span id="pay-currency-label">—</span></p>
+        <p class="chip" id="pay-network-label">—</p>
+      </div>
+      <p class="pay-countdown-chip" id="pay-countdown">&nbsp;</p>
+    </div>
+    <div class="payment-address-box">
+      <img id="pay-qr" class="payment-qr" alt="Payment QR" src="" hidden>
+      <div class="payment-address-fields">
+        <p class="label">Wallet address</p>
+        <code id="pay-address" class="address">—</code>
+        <div class="pay-actions">
+          <button type="button" class="copy-btn" data-copy="address">Copy address</button>
+          <button type="button" class="copy-btn" data-copy="amount">Copy amount</button>
+        </div>
+        <p class="label" style="margin-top:14px" id="pay-memo-label" hidden>Required memo / destination tag</p>
+        <code id="pay-memo" class="address" hidden>—</code>
+        <button type="button" class="copy-btn" id="pay-memo-copy" data-copy="memo" hidden>Copy memo</button>
+      </div>
+    </div>
+    <p class="pay-status-line" id="pay-status">Awaiting payment. This page updates automatically.</p>
+    <p id="pay-feedback" class="feedback" hidden></p>
+    <button type="button" class="ghost" id="pay-cancel">Create a different payment</button>
+  </section>
+
+  <section class="deposit-card tab-panel" data-panel="history" hidden>
+    <h2>Deposit history</h2>
+    <div class="history-list" id="history-list">
+      <p class="subtle small">Loading…</p>
+    </div>
+  </section>
+
+  <section class="deposit-card tab-panel" data-panel="profile" hidden>
+    <h2>Profile</h2>
+    <dl class="profile-grid">
+      <dt>Email</dt><dd id="profile-email">—</dd>
+      <dt>Joined</dt><dd id="profile-joined">—</dd>
+      <dt>Last seen</dt><dd id="profile-last-seen">—</dd>
+      <dt>Country</dt><dd id="profile-country">—</dd>
+      <dt>IP</dt><dd id="profile-ip">—</dd>
+    </dl>
+    <p class="subtle small">Need to change your email? Contact support from the <a href="/#contact">store footer</a>.</p>
+  </section>
+</main>
+<script src="/account/account.js" defer></script>
+</body>
+</html>

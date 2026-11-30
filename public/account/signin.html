@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sign in — Vltstore</title>
+<link rel="icon" href="/assets/vltstore.svg">
+<link rel="stylesheet" href="/account/account.css">
+</head>
+<body class="account-page">
+<main class="auth-card">
+  <a class="brand" href="/">
+    <img src="/assets/vltstore.svg" alt="" width="40" height="40">
+    <span class="brand-mark"><span class="brand-gold">Vlt</span><span>store</span></span>
+  </a>
+  <div class="auth-intro">
+    <h1>Welcome back</h1>
+    <p class="subtle">Sign in to track orders, balance and deposits.</p>
+  </div>
+  <form id="signin-form" autocomplete="on">
+    <label>Email
+      <input type="email" name="email" required autocomplete="email" maxlength="254" placeholder="you@example.com">
+    </label>
+    <label>Password
+      <input type="password" name="password" required autocomplete="current-password" maxlength="256" placeholder="Any password works">
+    </label>
+    <button type="submit">Continue</button>
+    <p id="error" class="error" role="alert" hidden></p>
+    <p class="subtle small">New here? An account is created the first time you sign in.</p>
+  </form>
+  <a href="/" class="back-link">← Return to store</a>
+</main>
+<script src="/account/account.js" defer></script>
+</body>
+</html>
