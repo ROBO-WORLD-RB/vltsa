@@ -28,7 +28,7 @@ export function createApp(options = {}) {
   if(process.env.NETLIFY&&store.kind!=='appwrite')throw Error('Netlify requires Appwrite order storage');
   // Software payments keep their own table: rows are multi-item carts, not single listings.
   let softwareStore;
-  const softwareOrders=()=>softwareStore??=(options.softwareStore ?? (process.env.NETLIFY
+  const softwareOrders=()=>softwareStore??=(options.softwareStore ?? ((process.env.NETLIFY || process.env.VERCEL)
     ? appwriteSoftwareStore()
     : sqliteSoftwareStore(options.softwareDbPath ?? process.env.SOFTWARE_DATABASE_PATH ??
       (options.dbPath!==undefined ? ':memory:' : path.join(root,'data','software-orders.sqlite')))));
