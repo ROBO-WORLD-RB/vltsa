@@ -29,7 +29,7 @@ export function createApp(options = {}) {
   // Software payments keep their own table: rows are multi-item carts, not single listings.
   let softwareStore;
   const softwareOrders=()=>softwareStore??=(options.softwareStore??sqliteSoftwareStore(
-    options.softwareDbPath??process.env.SOFTWARE_DATABASE_PATH??(options.dbPath!==undefined?':memory:':path.join(root,'data','software-orders.sqlite'))));
+    options.softwareDbPath??process.env.SOFTWARE_DATABASE_PATH??(options.dbPath!==undefined?':memory:':(process.env.NETLIFY?path.join('/tmp','vltstore-software-orders.sqlite'):path.join(root,'data','software-orders.sqlite')))));
   function catalog() {
     const entries = options.catalog ?? (process.env.LAMBDA_TASK_ROOT ? bundledCatalog : JSON.parse(readFileSync(path.join(root, 'data', 'catalog.json'), 'utf8')));
     if (!Array.isArray(entries)) throw new Error('Catalog must be an array');
