@@ -173,7 +173,7 @@ async function cartPage() {
           <span>Payment <strong>${escape(STATUS_LABELS[order.paymentStatus] ?? order.paymentStatus)}</strong></span>
         </div>
         <div class="sw-actions-row">
-          ${failed ? '' : `<a class="sw-button" href="${escape(order.paymentUrl)}" target="_blank" rel="noopener">Open OxaPay payment page</a>
+          ${failed ? '' : `<a class="sw-button" href="${escape(order.paymentUrl)}" target="_blank" rel="noopener">Finish payment</a>
           <button class="sw-button sw-button-quiet" type="button" id="sw-check-payment">Check payment status</button>`}
           <a class="sw-button sw-button-quiet" href="/software">Continue browsing</a>
         </div>
