@@ -103,6 +103,7 @@ function breadcrumb(items) {
 
 function priceCards(category, product) {
   return `<div class="sw-price-grid">${packages.map(pack => {
+    pack = { ...pack, priceCents: category.packagePrices?.[pack.id] ?? pack.priceCents };
     const licence = category.licences?.[pack.id] ?? {};
     return `<article class="sw-price-card${pack.id === 'business-plus' ? ' sw-price-featured' : ''}" data-tier="${pack.id}">
       <div class="sw-price-head">
@@ -121,7 +122,7 @@ function priceCards(category, product) {
 }
 
 function categoryCard(category) {
-  const from = Math.min(...packages.map(pack => pack.priceCents));
+  const from = Math.min(...packages.map(pack => category.packagePrices?.[pack.id] ?? pack.priceCents));
   return `<a class="sw-category-card" href="/software/${escape(category.id)}">
     <span class="sw-category-icon">${icon(category.icon)}</span>
     <h3>${escape(category.name)}</h3>
@@ -133,7 +134,7 @@ function categoryCard(category) {
 }
 
 function productCard(category, product) {
-  const from = Math.min(...packages.map(pack => pack.priceCents));
+  const from = Math.min(...packages.map(pack => category.packagePrices?.[pack.id] ?? pack.priceCents));
   return `<a class="sw-product-card" href="/software/${escape(category.id)}/${escape(product.id)}">
     <span class="sw-product-tag">${escape(category.name)}</span>
     <h3>${escape(product.name)}</h3>
@@ -209,6 +210,7 @@ function categoryPage(category) {
     <div class="sw-wrap">
       <div class="sw-section-head"><h2>Package comparison</h2><p>Every solution in this category uses the same four package levels.</p></div>
       <div class="sw-compare">${packages.map(pack => {
+        pack = { ...pack, priceCents: category.packagePrices?.[pack.id] ?? pack.priceCents };
         const licence = category.licences?.[pack.id] ?? {};
         return `<div class="sw-compare-card"><h3>${escape(pack.name)}</h3><p class="sw-price">${money(pack.priceCents)}</p><p>${escape(licence.edition ?? 'Standard')} · ${licence.seats ?? 1} seat${(licence.seats ?? 1) === 1 ? '' : 's'} · ${licence.termMonths ?? 12} months</p><ul class="sw-benefits">${pack.benefits.slice(0, 4).map(benefit => `<li>${escape(benefit)}</li>`).join('')}</ul></div>`;
       }).join('')}</div>

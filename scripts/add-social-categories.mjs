@@ -20,13 +20,19 @@ const socialStats = {
   }
 };
 function socialPrice(platform, stats, fallback) {
-  const followers = Number((stats.find(value=>value.includes('followers'))||'0').replace(/[^0-9.]/g,''));
-  const likes = Number((stats.find(value=>value.includes('likes'))||'0').replace(/[^0-9.]/g,''));
-  const followerValue = (stats.find(value=>value.includes('followers'))||'').includes('M') ? followers*1000 : followers;
-  const likeValue = (stats.find(value=>value.includes('likes'))||'').includes('M') ? likes : likes/1000;
-  if(!followerValue)return fallback*100;
-  const dollars = platform==='tiktok' ? 5000 + followerValue*35 + likeValue*500 : 4000 + followerValue*40;
-  return Math.round(dollars*100);
+  const followersText = stats.find(value=>value.includes('followers'))||'';
+  const likesText = stats.find(value=>value.includes('likes'))||'';
+  const viewsText = stats.find(value=>value.includes('profile views'))||'';
+  const followersK = Number(followersText.replace(/[^0-9.]/g,'')) * (followersText.includes('M') ? 1000 : 1);
+  const likesM = Number(likesText.replace(/[^0-9.]/g,'')) || 0;
+  const viewsM = Number(viewsText.replace(/[^0-9.]/g,'')) || 0;
+  if(!followersK) return Math.round(Math.max(400, Math.min(3000, fallback)) * 100);
+  const dollars = platform==='tiktok'
+    ? 400 + followersK*2 + likesM*40
+    : platform==='instagram'
+      ? 400 + followersK*3 + viewsM*35
+      : 400 + followersK*5;
+  return Math.round(Math.max(400, Math.min(3000, dollars)) * 100);
 }
 
 function rounded(w,h,r=0.2) {

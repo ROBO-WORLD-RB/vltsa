@@ -78,13 +78,13 @@ test('orders resolve prices and licence terms from the catalogue, not the client
       { productId: 'enterprise-automation-platform', categoryId: 'enterprise-solutions', packageId: 'enterprise', quantity: 2, priceCents: 1 }
     ]
   });
-  assert.equal(order.subtotalCents, 30000 + 200000);
+  assert.equal(order.subtotalCents, 80000 + 600000);
   assert.equal(order.paymentStatus, 'confirmed');
   assert.equal(order.procurementStatus, 'awaiting_procurement');
   assert.equal(order.provisioningStatus, 'pending');
   assert.equal(order.deliveryStatus, 'pending');
-  assert.equal(order.items[0].priceCents, 30000);
-  assert.equal(order.items[1].priceCents, 100000);
+  assert.equal(order.items[0].priceCents, 80000);
+  assert.equal(order.items[1].priceCents, 300000);
   assert.deepEqual(order.items[1].licence, { edition: 'Enterprise Plus', seats: 30, termMonths: 12 });
   assert.equal(order.email, 'buyer@example.com');
   assert.ok(order.history.some(step => step.status === 'payment_confirmed'));
@@ -176,7 +176,9 @@ test('software routes serve generated pages and keep existing API routes intact'
       const html = await detail.text();
       assert.match(html, new RegExp(product.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
       assert.match(html, /Add .* to cart/);
-      for (const price of ['$300', '$500', '$750', '$1,000']) assert.ok(html.includes(price), `${product.id} missing ${price}`);
+      const expectedPrices = catalog.packages.map(pack => category.packagePrices?.[pack.id] ?? pack.priceCents)
+        .map(price => `$${(price / 100).toLocaleString('en-US')}`);
+      for (const price of expectedPrices) assert.ok(html.includes(price), `${product.id} missing ${price}`);
     }
   }
 
@@ -234,11 +236,11 @@ test('software checkout creates a sandbox OxaPay invoice priced by the server an
   });
   assert.equal(response.status, 201);
   const created = await response.json();
-  assert.equal(created.amountCents, 150000, 'client prices are ignored');
+  assert.equal(created.amountCents, 360000, 'client prices are ignored');
   assert.match(created.token, /^[a-f0-9]{64}$/);
   assert.equal(created.paymentUrl, 'https://pay.oxapay.com/sw-checkout-1');
   assert.equal(created.status, 'payment_pending');
-  assert.equal(invoice.amount, 1500);
+  assert.equal(invoice.amount, 3600);
   assert.equal(invoice.currency, 'USD');
   assert.equal(invoice.sandbox, true);
   assert.equal(invoice.order_id, created.id);

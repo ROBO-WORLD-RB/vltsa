@@ -263,7 +263,7 @@ export function createApp(options = {}) {
       if (!product || !pack) return res.status(409).json({error:'A cart item is no longer available.'});
       const quantity = Math.min(10, Math.max(1, Math.floor(Number(item.quantity)||1)));
       // Prices always come from the server catalogue, never from the request body.
-      lines.push({productName:product.name,packageName:pack.name,priceCents:pack.priceCents,quantity});
+      lines.push({productName:product.name,packageName:pack.name,priceCents:category.packagePrices?.[pack.id] ?? pack.priceCents,quantity});
     }
     const amountCents = lines.reduce((total,line)=>total+line.priceCents*line.quantity,0);
     if (!Number.isSafeInteger(amountCents) || amountCents<100) return res.status(409).json({error:'This order cannot be priced right now.'});

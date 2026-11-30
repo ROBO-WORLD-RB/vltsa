@@ -67,6 +67,7 @@
     {
       "id": "microsoft-365",
       "name": "Microsoft 365",
+      "packagePrices": { "starter": 80000, "professional": 120000, "business-plus": 180000, "enterprise": 300000 },
       "short": "Productivity and collaboration",
       "icon": "grid",
       "summary": "Familiar productivity tools with guided setup, business configuration and optional AI workflow integration.",
@@ -146,6 +147,7 @@
     {
       "id": "screenconnect",
       "name": "ScreenConnect",
+      "packagePrices": { "starter": 76000, "professional": 110000, "business-plus": 170000, "enterprise": 280000 },
       "short": "Remote access and IT support",
       "icon": "monitor",
       "summary": "Secure remote access and IT support tooling with deployment and workflow assistance.",
@@ -304,6 +306,7 @@
     {
       "id": "enterprise-solutions",
       "name": "Enterprise Solutions",
+      "packagePrices": { "starter": 80000, "professional": 120000, "business-plus": 180000, "enterprise": 300000 },
       "short": "Automation, integration and AI",
       "icon": "layers",
       "summary": "Advanced software, systems integration and AI-assisted business solutions with structured implementation.",

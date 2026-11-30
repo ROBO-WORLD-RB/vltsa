@@ -27,6 +27,10 @@ function catalogue() {
   return catalogPromise;
 }
 
+function pricedPack(category, pack) {
+  return { ...pack, priceCents: category.packagePrices?.[pack.id] ?? pack.priceCents };
+}
+
 function updateCartBadge() {
   const count = cartCount(loadCart());
   document.querySelectorAll('#nav-cart-count').forEach(element => {
@@ -136,7 +140,8 @@ async function cartPage() {
   function resolve(cart) {
     return cart.map(item => {
       const found = findProduct(catalog, item.productId);
-      const pack = catalog.packages.find(candidate => candidate.id === item.packageId);
+      const basePack = catalog.packages.find(candidate => candidate.id === item.packageId);
+      const pack = basePack ? pricedPack(category, basePack) : null;
       if (!found || !pack || found.category.id !== item.categoryId) return null;
       return { item, category: found.category, product: found.product, pack };
     }).filter(Boolean);

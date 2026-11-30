@@ -57,7 +57,7 @@ export function createOrder({ items, catalog, email, now = Date.now(), id, payme
       categoryName: found.category.name,
       packageId: pack.id,
       packageName: pack.name,
-      priceCents: pack.priceCents,
+      priceCents: found.category.packagePrices?.[pack.id] ?? pack.priceCents,
       quantity,
       licence: {
         edition: licence.edition ?? 'Standard',
