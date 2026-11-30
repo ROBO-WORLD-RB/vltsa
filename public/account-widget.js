@@ -82,10 +82,33 @@
   }
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSide(); });
 
+  function injectNavLinks(user) {
+    const label = user ? 'Account (' + money(user.balanceCents) + ')' : 'Sign in';
+    const href = user ? '/account' : '/account/signin';
+    // Mobile hamburger dropdown
+    const mobile = document.getElementById('mobile-menu');
+    if (mobile && !mobile.querySelector('[data-vlt-acc]')) {
+      const a = document.createElement('a');
+      a.href = href; a.textContent = label; a.setAttribute('data-vlt-acc','1');
+      a.style.cssText = 'color:#f5b942;font-weight:700';
+      mobile.appendChild(a);
+    }
+    // Desktop nav row (first md:flex group of links)
+    const desktop = document.querySelector('nav .hidden.md\\:flex');
+    if (desktop && !desktop.querySelector('[data-vlt-acc]')) {
+      const a = document.createElement('a');
+      a.href = href; a.textContent = label; a.setAttribute('data-vlt-acc','1');
+      a.className = 'transition-colors';
+      a.style.cssText = 'color:#f5b942;font-weight:700;margin-left:auto';
+      desktop.appendChild(a);
+    }
+  }
+
   async function init() {
     if (location.pathname.startsWith('/account') || location.pathname.startsWith('/admin')) return;
     const { ok, body } = await api('/api/me');
     const user = ok ? body : null;
+    injectNavLinks(user);
     document.body.append(buildFab(user));
     if (user) buildSide(user);
   }
