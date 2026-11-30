@@ -115,6 +115,7 @@
 .sw-empty{padding:44px 24px;text-align:center;border:1px dashed #ffffff20;border-radius:12px;color:#9ca3af}
 .sw-empty h2{color:#f3f4f6;font-size:22px;margin-bottom:8px}
 .sw-muted{color:#8f9bb0}
+.social-availability-note{max-width:720px;margin:12px auto 0;padding:10px 14px;color:#9ca3af;font-size:12px;line-height:1.55;text-align:center;border:1px solid #ffffff14;border-radius:8px;background:#ffffff04}
 /* Order */
 .sw-order-root{display:grid;gap:20px}
 .sw-order-card{padding:26px;border:1px solid #ffffff16;border-radius:12px;background:#0b1424}
@@ -141,4 +142,5 @@
 @media(max-width:1080px){.sw-category-grid,.sw-tier-strip,.sw-price-grid,.sw-compare{grid-template-columns:repeat(2,minmax(0,1fr))}.sw-use-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.sw-category-hero-grid,.sw-product-hero-grid{grid-template-columns:1fr;gap:26px}.sw-product-grid{grid-template-columns:1fr}.sw-hero{padding:56px 0 48px}.sw-section{padding:48px 0}.sw-nav-cart{margin-left:auto;margin-right:10px;padding:7px 11px;font-size:13px}}
 @media(max-width:620px){.sw-category-grid,.sw-tier-strip,.sw-price-grid,.sw-compare,.sw-use-grid{grid-template-columns:1fr}.sw-cart-item{grid-template-columns:1fr}.sw-cart-side{justify-content:space-between;flex-wrap:wrap;gap:12px}.sw-order-meta{grid-template-columns:1fr}.sw-wrap{padding:0 16px}.sw-breadcrumb{padding:0 16px}.sw-footer-inner{padding:0 16px}}
+@media(max-width:620px){.sw-hero{padding:34px 0 30px}.sw-category-hero,.sw-product-hero{padding:30px 0 34px}.sw-section{padding:32px 0}.sw-section-head{margin-bottom:22px}.sw-lede{font-size:15px;line-height:1.55;margin-top:14px}.sw-category-card,.sw-product-card,.sw-price-card,.sw-compare-card{padding:18px}.sw-price-card{gap:10px}.sw-price{font-size:26px!important}.sw-benefits{gap:7px}.sw-hero-panel{padding:18px}.sw-actions-row,.sw-hero-actions{gap:8px}.sw-button{min-height:44px;padding:10px 14px}}
 @media(prefers-reduced-motion:reduce){.sw-category-card,.sw-product-card,.sw-button{transition:none}.sw-category-card:hover,.sw-product-card:hover,.sw-button:hover{transform:none}}

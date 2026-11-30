@@ -12,6 +12,7 @@ function navigation($,current='/'){
 mkdirSync('public/pages',{recursive:true});
 for(const [id,label] of categories){
   const $=load(source),section=$(`#${id}`).clone();
+  if(['twitter','instagram','tiktok'].includes(id)) section.find('h2').first().after('<p class="social-availability-note">Some purchased accounts may be temporarily hidden from public search while access is being secured. After payment, your private delivery instructions explain how to sign in and restore normal access.</p>');
   const available=new Map(catalogue.filter(p=>p.category===id).map(p=>[p.id,p.active===true]));
   section.find('[data-product]').each((_,el)=>{const card=$(el), productId=card.attr('data-product'), button=card.find('[data-buy]'), active=available.get(productId)===true;if(button.length){button.text(active?'Buy now':'Unavailable').attr('aria-disabled',String(!active));if(active)button.removeAttr('disabled');else button.attr('disabled','disabled');}});
   const heading=section.find('h2').first();
@@ -24,6 +25,7 @@ for(const [id,label] of categories){
 }
 const $=load(source);
 $('.text-xl.md\\:text-2xl.text-gray-300.mb-8').html('Discover rare digital identities, premium accounts and software solutions with secure checkout.<br>Explore everything available in the Vltstore catalogue below.');
+for(const id of ['twitter','instagram','tiktok']) $(`#${id} h2`).first().after('<p class="social-availability-note">Some purchased accounts may be temporarily hidden from public search while access is being secured. After payment, your private delivery instructions explain how to sign in and restore normal access.</p>');
 const cards=categories.map(([id,label])=>{
   const items=catalogue.filter(p=>p.category===id),first=items[0];
   return `<a href="/${id}" class="collection-link"><div class="collection-art" ${first.modelUrl?`data-badge-model="${escape(first.modelUrl)}" data-badge-tag="OG"`:''}><img src="${escape(first.image)}" alt="${escape(label)} collection" loading="lazy"></div><div class="collection-copy"><h3>${escape(label)}</h3><p>${items.length} usernames · Explore the collection</p><span>Browse ${escape(label)} →</span></div></a>`;
