@@ -2,7 +2,7 @@
 // delivery stay simulated in the browser.
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
-const { DatabaseSync } = process.getBuiltinModule('node:sqlite');
+const { DatabaseSync } = await import('node:sqlite');
 
 // OxaPay payment states translated to the customer-facing payment status.
 export const SOFTWARE_PAYMENT_STATUS = {
