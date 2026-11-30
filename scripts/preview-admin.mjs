@@ -19,15 +19,6 @@ const memory = {
   async listDeposits() { return [...deposits.values()]; }
 };
 
-// Seed data.
-memory.upsertUser({ email: 'alice@example.com', passwordHash: '', balanceCents: 15000, joinedAt: now - 6 * 86400000, ip: '83.12.45.9', country: 'DE', lastSeenAt: now - 3600000 });
-memory.upsertUser({ email: 'bob@example.com', passwordHash: '', balanceCents: 200, joinedAt: now - 2 * 3600000, ip: '41.223.7.18', country: 'GH', lastSeenAt: now - 60000 });
-memory.upsertUser({ email: 'carol@example.com', passwordHash: '', balanceCents: 0, joinedAt: now - 20 * 60000, ip: '162.158.1.1', country: 'US', lastSeenAt: now - 300000 });
-memory.createDeposit({ id: 'd-1', email: 'alice@example.com', amountCents: 5000, note: 'USDT TRC20 txid 0xabcd…', method: 'USDT', networkName: 'Tron (TRC20)', status: 'pending', ip: '83.12.45.9', country: 'DE', createdAt: now - 1800000, resolvedAt: null, resolvedBy: null });
-memory.createDeposit({ id: 'd-2', email: 'bob@example.com', amountCents: 2000, note: 'Bob did not finish paying', method: 'BTC', networkName: 'Bitcoin', status: 'expired', ip: '41.223.7.18', country: 'GH', createdAt: now - 900000, resolvedAt: null, resolvedBy: null });
-memory.createDeposit({ id: 'd-3', email: 'alice@example.com', amountCents: 10000, note: 'auto-credited via OxaPay', method: 'ETH', networkName: 'Ethereum', status: 'credited', ip: '83.12.45.9', country: 'DE', createdAt: now - 3 * 86400000, resolvedAt: now - 3 * 86400000 + 3600000, resolvedBy: 'oxapay' });
-memory.createDeposit({ id: 'd-4', email: 'carol@example.com', amountCents: 500, note: 'wrong reference', method: 'SOL', networkName: 'Solana', status: 'rejected', ip: '162.158.1.1', country: 'US', createdAt: now - 86400000, resolvedAt: now - 70000000, resolvedBy: 'admin@test.local' });
-
 // Stub payment-methods list. Format matches normalizeMethods().
 const paymentMethods = [
   { symbol: 'BTC', name: 'Bitcoin', networks: [{ id: 'BTC', name: 'Bitcoin', aliases: ['BTC','Bitcoin'] }] },
