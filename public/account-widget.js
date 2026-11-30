@@ -109,6 +109,8 @@
     const { ok, body } = await api('/api/me');
     const user = ok ? body : null;
     injectNavLinks(user);
+    // React rehydrates the mobile menu, wiping appended links. Reinject on DOM change.
+    new MutationObserver(() => injectNavLinks(user)).observe(document.body, { childList: true, subtree: true });
     document.body.append(buildFab(user));
     if (user) buildSide(user);
   }
