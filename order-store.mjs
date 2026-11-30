@@ -58,7 +58,7 @@ export function appwriteSoftwareStore(config={}) {
   const base=appwriteStore(config), prefix='sw_';
   const cache=new Map();
   const unpack=row=>row?.payload?JSON.parse(row.payload):undefined;
-  const rowId=id=>prefix+id;
+  const rowId=id=>prefix+id.replace(/-/g,'').slice(0,33);
   return {kind:'appwrite-software',
     async get(id){if(cache.has(id))return cache.get(id);const value=unpack(await base.request(base.rows(process.env.APPWRITE_ORDERS_COLLECTION_ID)+'/'+rowId(id)).catch(e=>e.status===404?undefined:Promise.reject(e)));if(value)cache.set(id,value);return value;},
     async byToken(token){const result=await base.request(base.rows(process.env.APPWRITE_ORDERS_COLLECTION_ID)+'?queries[]='+encodeURIComponent(JSON.stringify({method:'equal',attribute:'token',values:[token]})));return unpack(result.rows.find(row=>row.payload));},
