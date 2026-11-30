@@ -166,7 +166,7 @@ async function cartPage() {
         <h2 style="font-family:var(--font-exo-2),sans-serif;font-size:28px;font-weight:700;color:#f8fafc">${failed ? 'Payment was not completed' : 'Complete payment with OxaPay'}</h2>
         <p class="sw-lede" style="font-size:15px;margin-top:12px">Order <strong>${escape(order.id)}</strong> for <strong>${money(order.subtotalCents)}</strong> is saved. ${failed
           ? 'OxaPay did not confirm this payment. Start a new checkout if you were charged in error.'
-          : 'Pay on the secure OxaPay page, then return here — the payment status updates automatically.'}</p>
+          : 'Your payment status updates automatically.'}</p>
         <div class="sw-order-meta">
           <span>Order reference <strong>${escape(order.id)}</strong></span>
           <span>Total <strong>${money(order.subtotalCents)}</strong></span>
@@ -387,7 +387,7 @@ function orderPage() {
       </div>
       ${pending ? `<div class="sw-order-card">
         <h2>Complete payment <span class="sw-status-pill">Payment Pending</span></h2>
-        <p>Total due: <strong>${money(order.subtotalCents)}</strong>. Pay on the secure OxaPay page, then return to this page — the status updates automatically.</p>
+        <p>Total due: <strong>${money(order.subtotalCents)}</strong>. Your payment status updates automatically.</p>
         <div class="sw-actions-row">
           <a class="sw-button" href="${escape(order.paymentUrl ?? '')}" target="_blank" rel="noopener">Open OxaPay payment page</a>
           <button class="sw-button sw-button-quiet" type="button" id="sw-check-payment">Check payment status</button>
