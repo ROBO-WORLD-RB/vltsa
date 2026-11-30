@@ -285,8 +285,8 @@ export function createApp(options = {}) {
       const url = new URL(invoice.payment_url);
       if (url.protocol!=='https:' || (url.hostname!=='oxapay.com' && !url.hostname.endsWith('.oxapay.com')) || url.username || url.password)
         throw Error('Invalid payment invoice');
-      const saved = software.setInvoice(id,{trackId:String(invoice.track_id),paymentUrl:url.href,expiresAt:Number(invoice.expired_at)*1000});
-      res.status(201).json({...publicSoftwareOrder(saved),token});
+      await software.setInvoice(id,{trackId:String(invoice.track_id),paymentUrl:url.href,expiresAt:Number(invoice.expired_at)*1000});
+      res.status(201).json({id,amountCents,currency:'USD',status:'payment_pending',providerStatus:'pending',expiresAt:Number(invoice.expired_at)*1000,paidAt:null,paymentUrl:url.href,token});
     } catch(e) {
       software.setStatus(id,e.definitive?'failed':'invoice_unknown');
       res.status(502).json({error:'Unable to start payment. Please contact support before retrying.'});
