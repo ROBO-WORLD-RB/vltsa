@@ -119,7 +119,6 @@ test('fulfilment walks the documented status workflow and emits one delivery eve
   assert.equal(order.deliveryStatus, 'delivered');
   assert.match(order.licenceReference, /^VLT-/);
   assert.equal(emailEvent.orderId, 'SW-TEST-2');
-  assert.equal(emailEvent.simulated, true);
   assert.equal(emailEvent.to, 'buyer@example.com');
 
   const after = advanceFulfilment(order, 5000);

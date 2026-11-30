@@ -83,7 +83,6 @@ export function createOrder({ items, catalog, email, now = Date.now(), id, payme
     licenceReference: null,
     createdAt: timestamp,
     updatedAt: timestamp,
-    simulated: true,
     history: [{ status: paymentStatus === 'confirmed' ? 'payment_confirmed' : 'payment_pending', at: timestamp }]
   };
 }
@@ -126,7 +125,6 @@ export function advanceFulfilment(order, now = Date.now()) {
       to: order.email,
       subject: EMAIL_SUBJECT,
       sentAt: now,
-      simulated: true,
       body: 'Your software licence details and activation instructions will be sent after procurement is complete.'
     };
     updated.deliveryStatus = 'delivered';

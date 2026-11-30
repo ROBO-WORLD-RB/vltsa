@@ -141,7 +141,7 @@ async function cartPage() {
     return cart.map(item => {
       const found = findProduct(catalog, item.productId);
       const basePack = catalog.packages.find(candidate => candidate.id === item.packageId);
-      const pack = basePack ? pricedPack(category, basePack) : null;
+      const pack = basePack ? pricedPack(found.category, basePack) : null;
       if (!found || !pack || found.category.id !== item.categoryId) return null;
       return { item, category: found.category, product: found.product, pack };
     }).filter(Boolean);
@@ -288,7 +288,6 @@ async function cartPage() {
           paymentToken: payment.token,
           paymentUrl: payment.paymentUrl,
           expiresAt: payment.expiresAt ?? null,
-          simulated: false
         };
         saveOrder(pendingOrder);
         saveCart(clearCart());
