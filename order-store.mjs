@@ -1,9 +1,9 @@
 import { createHash } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
-import { DatabaseSync } from 'node:sqlite';
 
 export function sqliteStore(dbPath) {
+  const { DatabaseSync } = process.getBuiltinModule('node:sqlite');
   if(dbPath!==':memory:')mkdirSync(path.dirname(dbPath),{recursive:true});
   const db=new DatabaseSync(dbPath);
   db.exec(`PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000;

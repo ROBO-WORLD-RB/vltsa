@@ -2,7 +2,6 @@
 // delivery stay simulated in the browser.
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
-import { DatabaseSync } from 'node:sqlite';
 
 // OxaPay payment states translated to the customer-facing payment status.
 export const SOFTWARE_PAYMENT_STATUS = {
@@ -18,6 +17,7 @@ export const SOFTWARE_PAYMENT_STATUS = {
 };
 
 export function sqliteSoftwareStore(dbPath) {
+  const { DatabaseSync } = process.getBuiltinModule('node:sqlite');
   if (dbPath !== ':memory:') mkdirSync(path.dirname(dbPath), { recursive: true });
   const db = new DatabaseSync(dbPath);
   db.exec(`PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000;
