@@ -23,6 +23,7 @@ for(const [id,label] of categories){
   writeFileSync(`public/pages/${id}.html`,$.html());
 }
 const $=load(source);
+$('.text-xl.md\\:text-2xl.text-gray-300.mb-8').html('Discover rare digital identities, premium accounts and software solutions with secure checkout.<br>Explore everything available in the Vltstore catalogue below.');
 const cards=categories.map(([id,label])=>{
   const items=catalogue.filter(p=>p.category===id),first=items[0];
   return `<a href="/${id}" class="collection-link"><div class="collection-art" ${first.modelUrl?`data-badge-model="${escape(first.modelUrl)}" data-badge-tag="OG"`:''}><img src="${escape(first.image)}" alt="${escape(label)} collection" loading="lazy"></div><div class="collection-copy"><h3>${escape(label)}</h3><p>${items.length} usernames · Explore the collection</p><span>Browse ${escape(label)} →</span></div></a>`;
