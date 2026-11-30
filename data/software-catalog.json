@@ -1,0 +1,384 @@
+{
+  "version": 1,
+  "currency": "USD",
+  "configNote": "Package prices are fixed in this file. Licence editions, seat allowances and subscription terms are administrator-configurable; final entitlements are confirmed during procurement and may be adjusted to vendor availability.",
+  "packages": [
+    {
+      "id": "starter",
+      "name": "Starter",
+      "priceCents": 30000,
+      "target": "Individuals and small businesses",
+      "summary": "Core procurement and a clean, guided start.",
+      "benefits": [
+        "Core software procurement",
+        "Standard licence provisioning",
+        "Basic configuration assistance",
+        "Standard onboarding instructions",
+        "Basic customer support"
+      ]
+    },
+    {
+      "id": "professional",
+      "name": "Professional",
+      "priceCents": 50000,
+      "target": "Professionals and growing businesses",
+      "summary": "Everything in Starter, with hands-on setup and onboarding.",
+      "benefits": [
+        "Everything in Starter",
+        "Enhanced configuration assistance",
+        "Business or personal workflow setup where applicable",
+        "Account setup guidance",
+        "Additional onboarding support",
+        "Improved implementation assistance"
+      ]
+    },
+    {
+      "id": "business-plus",
+      "name": "Business Plus",
+      "priceCents": 75000,
+      "target": "Established businesses and teams",
+      "summary": "Everything in Professional, plus workflow and integration work.",
+      "benefits": [
+        "Everything in Professional",
+        "Advanced setup and configuration",
+        "Productivity workflow optimisation",
+        "Business process automation consultation",
+        "Integration assistance where technically supported",
+        "Extended implementation support"
+      ]
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "priceCents": 100000,
+      "target": "Organisations requiring advanced solutions",
+      "summary": "Everything in Business Plus, with tailored implementation and priority support.",
+      "benefits": [
+        "Everything in Business Plus",
+        "Advanced implementation assistance",
+        "Custom AI integration service where applicable",
+        "Tailored business workflow solutions",
+        "Advanced automation and integration consultation",
+        "Priority technical support"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "microsoft-365",
+      "name": "Microsoft 365",
+      "short": "Productivity and collaboration",
+      "icon": "grid",
+      "summary": "Familiar productivity tools with guided setup, business configuration and optional AI workflow integration.",
+      "introduction": "Microsoft 365 brings Word, Excel, PowerPoint, Outlook, OneDrive and Teams together in one subscription. Our packages pair the licence with practical implementation, so your team moves from setup to productive work quickly.",
+      "benefits": [
+        "Professional email and shared calendars on your own domain",
+        "Word, Excel and PowerPoint across desktop, web and mobile",
+        "OneDrive cloud document storage with version history",
+        "Teams meetings, chat and day-to-day business communication",
+        "Guided tenant, user and security configuration"
+      ],
+      "useCases": [
+        {
+          "audience": "Individuals",
+          "description": "A professional identity with email, Office apps and cloud storage configured on your own devices."
+        },
+        {
+          "audience": "Small businesses",
+          "description": "Shared mailboxes, calendars and documents without standing up your own IT function."
+        },
+        {
+          "audience": "Growing teams",
+          "description": "Teams-based collaboration, consistent document management and onboarding guidance for new staff."
+        },
+        {
+          "audience": "Enterprises",
+          "description": "Advanced implementation, workflow automation and AI-assisted document processes across departments."
+        }
+      ],
+      "licences": {
+        "starter": { "edition": "Business Standard", "seats": 1, "termMonths": 12 },
+        "professional": { "edition": "Business Standard", "seats": 5, "termMonths": 12 },
+        "business-plus": { "edition": "Business Premium", "seats": 15, "termMonths": 12 },
+        "enterprise": { "edition": "Enterprise E3", "seats": 30, "termMonths": 12 }
+      },
+      "products": [
+        {
+          "id": "microsoft-365-business",
+          "name": "Microsoft 365 for Business",
+          "tagline": "Productivity and collaboration for small and growing teams",
+          "summary": "Email, Office apps, cloud storage and Teams in one managed rollout.",
+          "introduction": "Microsoft 365 for Business solves the everyday problem of scattered tools: documents in one place, email elsewhere and meetings on a third service. We provision the subscription and configure the core services so your team works from one consistent environment.",
+          "benefits": [
+            "Business email on your own domain with shared calendars",
+            "Desktop and web versions of Word, Excel and PowerPoint",
+            "OneDrive storage with document versioning and recovery",
+            "Teams chat, meetings and calls for internal collaboration"
+          ],
+          "tierValue": {
+            "starter": "Core tenant setup with one licensed user and standard onboarding.",
+            "professional": "Expanded configuration for a small team, including mailboxes and shared workflows.",
+            "business-plus": "Advanced tenant configuration, productivity workflow optimisation and integration assistance.",
+            "enterprise": "Tailored rollout, automation consultation and optional custom AI workflow integration."
+          }
+        },
+        {
+          "id": "microsoft-365-enterprise",
+          "name": "Microsoft 365 for Enterprise",
+          "tagline": "Advanced collaboration, compliance and implementation support",
+          "summary": "A managed enterprise rollout covering identity, governance and collaboration.",
+          "introduction": "Larger organisations need more than mailboxes. This package covers enterprise collaboration, governance settings and a structured implementation plan, with progressively deeper configuration and automation at each tier.",
+          "benefits": [
+            "Enterprise collaboration with Teams and SharePoint workflows",
+            "Identity, access and security configuration guidance",
+            "Document lifecycle and retention configuration assistance",
+            "Structured rollout planning for multiple departments"
+          ],
+          "tierValue": {
+            "starter": "Enterprise tenant setup and standard licence provisioning.",
+            "professional": "Department onboarding, account setup guidance and improved implementation support.",
+            "business-plus": "Advanced configuration, process automation consultation and integration assistance.",
+            "enterprise": "Advanced implementation, tailored workflows, custom AI integration and priority support."
+          }
+        }
+      ]
+    },
+    {
+      "id": "screenconnect",
+      "name": "ScreenConnect",
+      "short": "Remote access and IT support",
+      "icon": "monitor",
+      "summary": "Secure remote access and IT support tooling with deployment and workflow assistance.",
+      "introduction": "ScreenConnect gives support teams a dependable way to reach and troubleshoot remote computers. Our packages cover provisioning, agent deployment, support-session configuration and progressively advanced workflow integration.",
+      "benefits": [
+        "Attended and unattended remote computer access",
+        "Remote troubleshooting and technical assistance sessions",
+        "File transfer, session notes and support workflow tooling",
+        "Agent deployment guidance across supported operating systems",
+        "Session organisation for multi-technician support teams"
+      ],
+      "useCases": [
+        {
+          "audience": "Individuals",
+          "description": "Secure remote access to your own computers for administration and technical help."
+        },
+        {
+          "audience": "IT support teams",
+          "description": "A structured way to accept, organise and resolve remote support requests."
+        },
+        {
+          "audience": "Managed service providers",
+          "description": "Repeatable deployment and support workflows across multiple client environments."
+        },
+        {
+          "audience": "Enterprises",
+          "description": "Advanced configuration, support process optimisation and integration with existing tooling."
+        }
+      ],
+      "licences": {
+        "starter": { "edition": "Access", "seats": 1, "termMonths": 12 },
+        "professional": { "edition": "Access", "seats": 3, "termMonths": 12 },
+        "business-plus": { "edition": "Automation", "seats": 10, "termMonths": 12 },
+        "enterprise": { "edition": "Enterprise", "seats": 25, "termMonths": 12 }
+      },
+      "products": [
+        {
+          "id": "screenconnect-remote-support",
+          "name": "ScreenConnect Remote Support",
+          "tagline": "Reliable remote troubleshooting for support teams",
+          "summary": "Remote sessions, unattended access and guided agent deployment.",
+          "introduction": "ScreenConnect Remote Support replaces ad-hoc screen sharing with a purpose-built support channel. Customers receive a provisioned instance with deployment guidance, session configuration and onboarding for their technicians.",
+          "benefits": [
+            "Unattended access to managed computers",
+            "Attended support sessions with file transfer",
+            "Technician accounts and session organisation",
+            "Deployment guidance for supported operating systems"
+          ],
+          "tierValue": {
+            "starter": "Core instance provisioning and standard deployment instructions.",
+            "professional": "Expanded configuration for a small support team and account setup guidance.",
+            "business-plus": "Advanced support workflow configuration, automation consultation and integration assistance.",
+            "enterprise": "Advanced implementation, tailored support processes and priority technical support."
+          }
+        },
+        {
+          "id": "screenconnect-access",
+          "name": "ScreenConnect Access",
+          "tagline": "Managed remote access for your own devices",
+          "summary": "Unattended remote access with a managed, secure rollout.",
+          "introduction": "ScreenConnect Access is for organisations that mainly need to reach their own machines rather than run a public support desk. We configure access, organise devices and document the operating process for your team.",
+          "benefits": [
+            "Unattended access to your organisation's computers",
+            "Device groups and technician permissions",
+            "Remote file transfer and session controls",
+            "Operating documentation for internal staff"
+          ],
+          "tierValue": {
+            "starter": "Single-user provisioning with basic access configuration.",
+            "professional": "Multi-user access configuration and onboarding support.",
+            "business-plus": "Advanced device organisation, workflow optimisation and integration assistance.",
+            "enterprise": "Tailored access architecture, automation consultation and priority support."
+          }
+        }
+      ]
+    },
+    {
+      "id": "productivity-software",
+      "name": "Productivity Software",
+      "short": "Documents, collaboration and workflow",
+      "icon": "spark",
+      "summary": "Document, collaboration and workflow software with implementation support that removes repetitive work.",
+      "introduction": "Productivity software only pays off when it fits how a team already works. We provide the tooling, then configure documents, collaboration spaces and workflows around your actual processes.",
+      "benefits": [
+        "Central document management and collaboration",
+        "Reusable templates and approval workflows",
+        "Task and project tracking without spreadsheet sprawl",
+        "Process automation for repetitive administrative work",
+        "Onboarding and adoption guidance for staff"
+      ],
+      "useCases": [
+        {
+          "audience": "Individuals",
+          "description": "A personal document and task system that stays organised across devices."
+        },
+        {
+          "audience": "Professionals",
+          "description": "Client documents, templates and repeatable workflows configured for your practice."
+        },
+        {
+          "audience": "Small businesses",
+          "description": "Shared processes and document standards that do not depend on one person's memory."
+        },
+        {
+          "audience": "Enterprises",
+          "description": "Workflow automation, systems integration and AI-assisted document processing."
+        }
+      ],
+      "licences": {
+        "starter": { "edition": "Standard", "seats": 1, "termMonths": 12 },
+        "professional": { "edition": "Professional", "seats": 5, "termMonths": 12 },
+        "business-plus": { "edition": "Business", "seats": 15, "termMonths": 12 },
+        "enterprise": { "edition": "Enterprise", "seats": 30, "termMonths": 12 }
+      },
+      "products": [
+        {
+          "id": "workflow-productivity-suite",
+          "name": "Workflow Productivity Suite",
+          "tagline": "Turn recurring admin into repeatable workflows",
+          "summary": "Templates, approvals and task automation configured around your process.",
+          "introduction": "Workflow Productivity Suite addresses the hidden cost of repeated manual admin. We map a small number of high-value processes, configure them in the tooling and document how your team should use them.",
+          "benefits": [
+            "Documented and repeatable business workflows",
+            "Task assignment, status tracking and approvals",
+            "Template library for recurring documents",
+            "Automation for routine hand-offs and reminders"
+          ],
+          "tierValue": {
+            "starter": "Core setup with a standard template pack and onboarding instructions.",
+            "professional": "Workflow setup for your team plus account guidance and additional onboarding.",
+            "business-plus": "Advanced workflow optimisation, automation consultation and integration assistance.",
+            "enterprise": "Tailored automation, custom AI workflow integration and priority support."
+          }
+        },
+        {
+          "id": "document-collaboration-suite",
+          "name": "Document Collaboration Suite",
+          "tagline": "One managed home for shared documents",
+          "summary": "Structured document storage, collaboration and version control.",
+          "introduction": "Document Collaboration Suite replaces scattered folders and email attachments with a managed structure. We configure libraries, permissions and templates so the right people can find and edit the right documents.",
+          "benefits": [
+            "Structured document libraries and naming conventions",
+            "Permission-aware sharing for internal and external collaborators",
+            "Version history and recovery guidance",
+            "Reusable document templates and review steps"
+          ],
+          "tierValue": {
+            "starter": "Standard library setup and onboarding instructions.",
+            "professional": "Team structure, permissions and workflow configuration.",
+            "business-plus": "Advanced information architecture, automation consultation and integration assistance.",
+            "enterprise": "Enterprise-scale implementation, AI-assisted document processes and priority support."
+          }
+        }
+      ]
+    },
+    {
+      "id": "enterprise-solutions",
+      "name": "Enterprise Solutions",
+      "short": "Automation, integration and AI",
+      "icon": "layers",
+      "summary": "Advanced software, systems integration and AI-assisted business solutions with structured implementation.",
+      "introduction": "Enterprise Solutions is for organisations that need software to connect rather than add another silo. Packages cover implementation planning, integration work, workflow automation and, at the higher tiers, custom AI integration.",
+      "benefits": [
+        "Enterprise software selection and implementation planning",
+        "Systems integration across existing business tools",
+        "Business workflow automation and process design",
+        "AI-assisted document and decision workflows where appropriate",
+        "Structured handover, documentation and support"
+      ],
+      "useCases": [
+        {
+          "audience": "Individuals",
+          "description": "A structured starting point for automating a solo professional workflow."
+        },
+        {
+          "audience": "Growing businesses",
+          "description": "Connect the tools already in use and remove manual data movement between them."
+        },
+        {
+          "audience": "Established teams",
+          "description": "Documented integration architecture with automation and clear ownership."
+        },
+        {
+          "audience": "Enterprises",
+          "description": "Advanced implementation, custom AI integration and priority technical support."
+        }
+      ],
+      "licences": {
+        "starter": { "edition": "Standard", "seats": 1, "termMonths": 12 },
+        "professional": { "edition": "Professional", "seats": 5, "termMonths": 12 },
+        "business-plus": { "edition": "Business", "seats": 15, "termMonths": 12 },
+        "enterprise": { "edition": "Enterprise Plus", "seats": 30, "termMonths": 12 }
+      },
+      "products": [
+        {
+          "id": "enterprise-automation-platform",
+          "name": "Enterprise Automation Platform",
+          "tagline": "Connect systems and automate business processes",
+          "summary": "Implementation, integration and automation for established operations.",
+          "introduction": "Enterprise Automation Platform addresses fragmented operations where staff copy data between systems. We plan the implementation, connect supported tools and automate the highest-value processes first.",
+          "benefits": [
+            "Implementation plan tied to a prioritised process list",
+            "Integration between supported business systems",
+            "Automated hand-offs with monitoring and fallback steps",
+            "Documentation and handover for internal owners"
+          ],
+          "tierValue": {
+            "starter": "Core platform setup and standard implementation guidance.",
+            "professional": "Workflow setup, account guidance and improved implementation assistance.",
+            "business-plus": "Advanced setup, automation consultation, integration assistance and extended support.",
+            "enterprise": "Advanced implementation, tailored workflows, custom AI integration and priority support."
+          }
+        },
+        {
+          "id": "enterprise-ai-integration",
+          "name": "AI Integration Service",
+          "tagline": "Apply AI where it measurably helps",
+          "summary": "A scoped AI integration service around a real business workflow.",
+          "introduction": "AI Integration Service starts with a narrow, measurable use case rather than a broad platform swap. We assess the workflow, design the integration and implement it within the software you already use where technically supported.",
+          "benefits": [
+            "Scoped use-case assessment and success criteria",
+            "AI-assisted document or support workflow implementation",
+            "Human review steps and failure handling",
+            "Documentation, handover and usage guidance"
+          ],
+          "tierValue": {
+            "starter": "Standard assessment and core setup guidance.",
+            "professional": "Workflow setup and onboarding for one team.",
+            "business-plus": "Advanced integration work, automation consultation and extended implementation support.",
+            "enterprise": "Custom AI integration, tailored workflows and priority technical support."
+          }
+        }
+      ]
+    }
+  ]
+}

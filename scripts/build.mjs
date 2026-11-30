@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, mkdirSync, copyFileSync } from 'node:fs';
 import path from 'node:path';
 import './build-pages.mjs';
+import './build-software.mjs';
 
 const root = process.cwd();
 mkdirSync(path.join(root, 'dist'), { recursive: true });
@@ -13,7 +14,7 @@ for (const product of catalog) {
   }
 }
 const publicDir = path.join(root, 'public');
-const required = ['index.html', 'store.js', 'store.css', 'checkout-ui.mjs', 'payments.css'];
+const required = ['index.html', 'store.js', 'store.css', 'checkout-ui.mjs', 'payments.css', 'software.mjs', 'software.css'];
 for (const file of required) readFileSync(path.join(publicDir, file));
 const assetCount = readdirSync(path.join(publicDir, 'assets'), { recursive: true }).length;
 if (assetCount < 1) throw new Error('Public assets are missing');
