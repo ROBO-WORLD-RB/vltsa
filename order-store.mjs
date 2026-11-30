@@ -70,8 +70,8 @@ export function appwriteAccountStore(config={}) {
     async upsertUser(user) {
       const rowId = userRowId(user.email);
       const data = { productId: 'user', productName: user.email.slice(0, 128), amountCents: Math.max(0, user.balanceCents | 0),
-        status: 'paid', trackId: '', createdAt: user.joinedAt, updatedAt: Date.now(),
-        token: user.sessionHash ?? '', payload: JSON.stringify(user) };
+        status: 'paid', trackId: rowId, createdAt: user.joinedAt, updatedAt: Date.now(),
+        token: rowId, payload: JSON.stringify(user) };
       try { await base.request(base.rows(table()) + '/' + rowId, 'PATCH', { data }); return user; }
       catch (e) {
         if (e.status !== 404) throw e;
@@ -90,7 +90,7 @@ export function appwriteAccountStore(config={}) {
       const rowId = depositRowId(record.id);
       const data = { productId: 'deposit', productName: record.email.slice(0, 128), amountCents: Math.max(0, record.amountCents | 0),
         status: record.status === 'credited' ? 'paid' : record.status === 'rejected' ? 'failed' : 'pending',
-        trackId: '', createdAt: record.createdAt, updatedAt: Date.now(), token: '', payload: JSON.stringify(record) };
+        trackId: rowId, createdAt: record.createdAt, updatedAt: Date.now(), token: rowId, payload: JSON.stringify(record) };
       await base.request(base.rows(table()), 'POST', { rowId, data });
       return record;
     },
