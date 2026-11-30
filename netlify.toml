@@ -1,4 +1,5 @@
 [build]
+  # Keep the API function aligned with the current Node runtime on every deploy.
   command = "npm run build"
   publish = "public"
   functions = "netlify/functions"
