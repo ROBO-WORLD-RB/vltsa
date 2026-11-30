@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
-const { DatabaseSync } = await import('node:sqlite');
+import { DatabaseSync } from 'node:sqlite';
 
 export function sqliteStore(dbPath) {
   if(dbPath!==':memory:')mkdirSync(path.dirname(dbPath),{recursive:true});
