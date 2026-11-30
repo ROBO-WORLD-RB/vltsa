@@ -4,6 +4,12 @@
   "outputDirectory": "public",
   "rewrites": [
     { "source": "/api/:path*", "destination": "/api" },
+    { "source": "/discord", "destination": "/pages/discord.html" },
+    { "source": "/minecraft", "destination": "/pages/minecraft.html" },
+    { "source": "/hytale", "destination": "/pages/hytale.html" },
+    { "source": "/twitter", "destination": "/pages/twitter.html" },
+    { "source": "/instagram", "destination": "/pages/instagram.html" },
+    { "source": "/tiktok", "destination": "/pages/tiktok.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
