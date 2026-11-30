@@ -345,7 +345,19 @@ export function createApp(options = {}) {
         oxapay = {ok: r.ok && body?.status===200, httpStatus:r.status, providerStatus: body?.status ?? null, message: typeof body?.message==='string'?body.message.slice(0,200):null};
       } catch(e) { oxapay = {ok:false, message:(e.message??'').slice(0,200), name:e.name}; }
     }
-    res.json({env, appwrite, oxapay, sandbox, publicBaseUrl: baseUrl});
+    let softwareWrite = {ok:false, skipped:true};
+    if (req.query.probe === 'software-write') {
+      softwareWrite = {ok:false, skipped:false};
+      const probeId = randomUUID();
+      try {
+        const sw = softwareOrders();
+        await sw.create({id:probeId, token:randomBytes(32).toString('hex'), email:'probe@example.com', amount_cents:100, items:[{productName:'probe', packageName:'probe', priceCents:100, quantity:1}], status:'creating', created_at:Date.now()});
+        softwareWrite = {ok:true};
+      } catch(e) {
+        softwareWrite = {ok:false, skipped:false, status:e.status ?? null, name:e.name, message:(e.message??'').slice(0,300)};
+      }
+    }
+    res.json({env, appwrite, oxapay, softwareWrite, sandbox, publicBaseUrl: baseUrl});
   });
   app.use('/api', (req,res)=>res.status(404).json({error:'Endpoint not found.'}));
   // Software Catalog is an isolated extension: existing catalogue routes are untouched.
