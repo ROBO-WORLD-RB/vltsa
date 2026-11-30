@@ -97,6 +97,5 @@
 #vlt-acc-side .foot { margin-top: auto; padding: 16px 20px; color: #8794b6; font-size: 12px; border-top: 1px solid rgba(255,255,255,0.06); }
 
 @media (max-width: 640px) {
-  #vlt-acc-fab { top: 10px; right: 10px; }
-  #vlt-acc-fab .label { display: none; }
+  #vlt-acc-fab { top: 10px; right: 10px; padding: 6px 12px 6px 6px; }
 }
