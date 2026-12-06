@@ -48,16 +48,30 @@ export function createApp(options = {}) {
   const cardsDbPath = options.dbPath!==undefined ? ':memory:'
     : serverless ? (cardsBackup ? path.join(os.tmpdir(),'cards.sqlite') : ':memory:')
     : (process.env.CARDS_DATABASE_PATH ?? path.join(root,'data','cards.sqlite'));
-  const cardsReady = (serverless && cardsBackup)
-    ? downloadCardsSnapshot(cardsDbPath).catch(e=>{console.error('[cards-backup] restore failed',e.message);return false;})
-    : Promise.resolve(false);
+  // Left unconverted to .catch(): a real restore failure (network/auth/Appwrite outage) must
+  // NOT be treated the same as "no snapshot yet" — that would silently serve an empty
+  // catalogue over a perfectly good snapshot that was just temporarily unreachable. The gate
+  // middleware below distinguishes the two by letting failures reject this promise.
+  const cardsReady = (serverless && cardsBackup) ? downloadCardsSnapshot(cardsDbPath) : Promise.resolve(false);
   let cardsDb;
+  // Serializes uploads (never two in flight at once) and is awaited by every wrapped write
+  // below, so the upload actually runs before the admin response is sent — a fire-and-forget
+  // call here could simply never execute, since serverless functions may freeze immediately
+  // after the response flushes.
+  let backupChain = Promise.resolve();
   function withBackup(store){
     if(!(serverless && cardsBackup)) return store;
-    const sync=()=>uploadCardsSnapshot(cardsDbPath).catch(e=>console.error('[cards-backup] upload failed',e.message));
+    const sync=()=>{
+      backupChain = backupChain.then(async()=>{
+        try { store.db.exec('PRAGMA wal_checkpoint(TRUNCATE);'); } // flush WAL so the snapshot includes the write that just happened
+        catch(e){ console.error('[cards-backup] checkpoint failed',e.message); }
+        await uploadCardsSnapshot(cardsDbPath);
+      }).catch(e=>console.error('[cards-backup] upload failed',e.message));
+      return backupChain;
+    };
     for(const m of ['adminSave','adminState','linkTier','addMedia']){
       const orig=store[m];
-      store[m]=(...args)=>{const r=orig(...args);sync();return r;};
+      store[m]=async(...args)=>{const r=orig(...args);await sync();return r;};
     }
     return store;
   }
@@ -308,7 +322,12 @@ export function createApp(options = {}) {
   // snapshot restore finishes — otherwise the first request could open a fresh empty file
   // before the downloaded bytes land. Only matters once per cold start; warm requests see
   // an already-resolved promise.
-  app.use(['/api/cards', '/api/admin/cards'], (req, res, next) => { cardsReady.then(() => next()); });
+  app.use(['/api/cards', '/api/admin/cards'], (req, res, next) => {
+    cardsReady.then(() => next()).catch(e => {
+      console.error('[cards-backup] restore failed, refusing cards access:', e.message);
+      res.status(503).json({ error: 'Cards catalogue temporarily unavailable. Please try again shortly.' });
+    });
+  });
   mountCards(app,{getStore:cards,express,rateLimit,
     userOf:req=>verifySession(parseCookies(req).vlt_session)?.sub??null,
     isAdmin:adminSessionOk,adminActor:()=>adminEmail});

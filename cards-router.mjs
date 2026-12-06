@@ -69,13 +69,16 @@ export function mountCards(app, { getStore, express, rateLimit, userOf, isAdmin,
   app.get(`${adm}/schema`, needAdmin, wrap((req, res) => res.json(S().schema())));
   app.get(`${adm}/audit`, needAdmin, wrap((req, res) => res.json(S().auditLogs())));
   app.get(`${adm}/network-tiers`, needAdmin, wrap((req, res) => res.json(S().networkTierLinks())));
-  app.post(`${adm}/network-tiers`, writeLimit, needAdmin, json, wrap((req, res) => { S().linkTier(req.body ?? {}, adminActor(req)); res.json({ ok: true }); }));
-  app.delete(`${adm}/network-tiers`, writeLimit, needAdmin, json, wrap((req, res) => { S().linkTier(req.body ?? {}, adminActor(req), true); res.json({ ok: true }); }));
+  // Admin writes may be wrapped to also persist a backup snapshot (cards-backup.mjs on
+  // serverless), in which case the store method returns a promise; awaiting a plain
+  // synchronous return value is also safe, so this works identically either way.
+  app.post(`${adm}/network-tiers`, writeLimit, needAdmin, json, wrap(async (req, res) => { await S().linkTier(req.body ?? {}, adminActor(req)); res.json({ ok: true }); }));
+  app.delete(`${adm}/network-tiers`, writeLimit, needAdmin, json, wrap(async (req, res) => { await S().linkTier(req.body ?? {}, adminActor(req), true); res.json({ ok: true }); }));
   app.post(`${adm}/media/upload`, writeLimit, needAdmin,
     express.raw({ type: ['image/png', 'image/jpeg', 'image/webp'], limit: '512kb' }),
-    wrap((req, res) => res.json(S().addMedia(req.query, req.headers['content-type']?.split(';')[0], req.body, adminActor(req)))));
+    wrap(async (req, res) => res.json(await S().addMedia(req.query, req.headers['content-type']?.split(';')[0], req.body, adminActor(req)))));
   app.get(`${adm}/:entity`, needAdmin, wrap((req, res) => res.json(S().adminList(req.params.entity, req.query))));
-  app.post(`${adm}/:entity`, writeLimit, needAdmin, json, wrap((req, res) => res.status(201).json(S().adminSave(req.params.entity, null, req.body, adminActor(req)))));
-  app.put(`${adm}/:entity/:id`, writeLimit, needAdmin, json, wrap((req, res) => res.json(S().adminSave(req.params.entity, Number(req.params.id), req.body, adminActor(req)))));
-  app.post(`${adm}/:entity/:id/:action`, writeLimit, needAdmin, wrap((req, res) => res.json(S().adminState(req.params.entity, Number(req.params.id), req.params.action, adminActor(req)))));
+  app.post(`${adm}/:entity`, writeLimit, needAdmin, json, wrap(async (req, res) => res.status(201).json(await S().adminSave(req.params.entity, null, req.body, adminActor(req)))));
+  app.put(`${adm}/:entity/:id`, writeLimit, needAdmin, json, wrap(async (req, res) => res.json(await S().adminSave(req.params.entity, Number(req.params.id), req.body, adminActor(req)))));
+  app.post(`${adm}/:entity/:id/:action`, writeLimit, needAdmin, wrap(async (req, res) => res.json(await S().adminState(req.params.entity, Number(req.params.id), req.params.action, adminActor(req)))));
 }
