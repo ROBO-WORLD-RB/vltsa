@@ -1,0 +1,118 @@
+# Docker Compose configuration for Cards Directory Tor hidden service
+# Run with: docker-compose -f docker-compose.tor.yml up -d
+#
+# This orchestrates:
+# 1. Tor daemon (generates .onion address)
+# 2. nginx reverse proxy (handles HTTP)
+# 3. Express.js app (Cards Directory service)
+
+version: '3.8'
+
+services:
+  # nginx reverse proxy (owns the shared network namespace; Tor attaches to it below
+  # because Tor's HiddenServicePort target must be an IP literal, not a DNS name —
+  # 127.0.0.1 only reaches nginx if they share a network namespace)
+  reverse-proxy:
+    image: nginx:alpine
+    container_name: cards-proxy
+    restart: unless-stopped
+    networks:
+      - cards-network
+    volumes:
+      # Rendered via nginx's built-in envsubst templating (official image feature):
+      # ${CARDS_ONION_PROXY_SECRET} is substituted at container start, nginx's own
+      # $variables (like $host) are left untouched since they aren't process env vars.
+      - ./tor/nginx.conf:/etc/nginx/templates/nginx.conf.template:ro
+      - nginx-logs:/var/log/nginx
+    environment:
+      NGINX_ENVSUBST_TEMPLATE_DIR: /etc/nginx/templates
+      NGINX_ENVSUBST_OUTPUT_DIR: /etc/nginx
+      NGINX_ENVSUBST_TEMPLATE_SUFFIX: .template
+      CARDS_ONION_PROXY_SECRET: ${CARDS_ONION_PROXY_SECRET:?set CARDS_ONION_PROXY_SECRET in .env}
+    ports:
+      - "127.0.0.1:80:80"
+      - "127.0.0.1:9050:9050"  # Tor SOCKS port (localhost only)
+      - "127.0.0.1:9051:9051"  # Tor control port (localhost only)
+    expose:
+      - "80"
+
+  # Tor daemon — shares reverse-proxy's network namespace so its
+  # HiddenServicePort target (127.0.0.1:80) actually reaches nginx
+  tor:
+    image: tor:latest
+    container_name: cards-tor
+    restart: unless-stopped
+    network_mode: "service:reverse-proxy"
+    depends_on:
+      - reverse-proxy
+    volumes:
+      - ./tor/torrc:/etc/tor/torrc:ro
+      - tor-data:/var/lib/tor
+      - tor-logs:/var/log/tor
+    environment:
+      - TOR_LOG_LEVEL=notice
+
+  # Express.js application
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cards-app
+    restart: unless-stopped
+    networks:
+      - cards-network
+    volumes:
+      - ./data:/app/storage
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+      DATABASE_PATH: /app/storage/orders.sqlite
+      SOFTWARE_DATABASE_PATH: /app/storage/software-orders.sqlite
+      CARDS_DATABASE_PATH: /app/storage/cards.sqlite
+      PUBLIC_BASE_URL: http://localhost:3000
+      OXAPAY_SANDBOX: "true"
+      ORDER_STORE: sqlite
+      # Tor configuration - CARDS_ONION_HOST is populated into .env by deploy-tor.sh
+      # after the address is generated; CARDS_ONION_PROXY_SECRET must match nginx's.
+      CARDS_ONION_HOST: ${CARDS_ONION_HOST:-}
+      CARDS_ONION_PROXY_SECRET: ${CARDS_ONION_PROXY_SECRET:?set CARDS_ONION_PROXY_SECRET in .env}
+    expose:
+      - "3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/api/health',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Optional: utility service to fetch the .onion address
+  config-retriever:
+    image: alpine:latest
+    container_name: cards-config
+    networks:
+      - cards-network
+    volumes:
+      - tor-data:/tor-data:ro
+      - ./tor-config:/output
+    command: |
+      sh -c "
+      echo 'Waiting for Tor hidden service to generate...'
+      while [ ! -f /tor-data/cards-hidden-service/hostname ]; do
+        sleep 2
+      done
+      cp /tor-data/cards-hidden-service/hostname /output/hostname
+      chmod 644 /output/hostname
+      echo 'Onion address saved to /output/hostname'
+      tail -f /dev/null
+      "
+    depends_on:
+      - tor
+
+networks:
+  cards-network:
+    driver: bridge
+
+volumes:
+  tor-data:
+  tor-logs:
+  nginx-logs:

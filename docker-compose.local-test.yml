@@ -1,0 +1,48 @@
+# Local testing override for docker-compose.tor.yml
+# Usage: docker-compose -f docker-compose.tor.yml -f docker-compose.local-test.yml up -d
+
+# Use this to override the Tor production setup for local development
+
+version: '3.8'
+
+services:
+  app:
+    # Build from local Dockerfile instead of using existing image
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      # Merge with defaults from docker-compose.tor.yml
+      DEBUG: "1"
+      LOG_LEVEL: "debug"
+    # For development, you may want:
+    # volumes:
+    #   - ./server.mjs:/app/server.mjs
+    #   - ./public:/app/public
+    #   - ./cards-*.mjs:/app/cards-*.mjs
+
+  # Optional: test-runner service for automated tests
+  tests:
+    image: alpine:latest
+    networks:
+      - cards-network
+    depends_on:
+      - app
+      - reverse-proxy
+    volumes:
+      - ./TOR_TESTING.md:/tests/readme
+    command: >
+      sh -c "
+      echo 'Waiting for services to be ready...'
+      sleep 10
+      echo 'Testing API health endpoint...'
+      wget -qO- http://app:3000/api/health || echo 'App health check failed'
+      echo 'Testing reverse proxy...'
+      wget -qO- http://reverse-proxy/api/health || echo 'Proxy check failed'
+      echo 'Tests complete'
+      tail -f /dev/null
+      "
+
+networks:
+  cards-network:
+    driver: bridge

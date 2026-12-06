@@ -1,0 +1,18 @@
+# Tor configuration for Cards Directory hidden service
+
+# Network settings
+ControlPort 9051
+CookieAuthentication 1
+SocksPort 9050
+
+# Logging
+Log notice file /var/log/tor/notice.log
+
+# Hidden service for Cards Directory
+# v3 service (recommended)
+HiddenServiceDir /var/lib/tor/cards-hidden-service
+HiddenServiceVersion 3
+HiddenServicePort 80 127.0.0.1:80
+
+# Performance tuning
+NumEntryGuards 3

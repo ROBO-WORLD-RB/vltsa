@@ -9,6 +9,8 @@ import QRCode from 'qrcode';
 import { createPaymentMethods } from './payment-methods.mjs';
 import { sqliteStore, appwriteStore, appwriteSoftwareStore, appwriteAccountStore } from './order-store.mjs';
 import { sqliteSoftwareStore, SOFTWARE_PAYMENT_STATUS } from './software-orders-server.mjs';
+import { cardsStore } from './cards-store.mjs';
+import { mountCards } from './cards-router.mjs';
 import bundledCatalog from './data/catalog.json' with {type:'json'};
 import bundledSoftwareCatalog from './data/software-catalog.json' with {type:'json'};
 
@@ -22,6 +24,8 @@ export function createApp(options = {}) {
     throw new Error('PUBLIC_BASE_URL must be an HTTP(S) origin without a path or credentials');
   const sandbox = options.sandbox ?? process.env.OXAPAY_SANDBOX === 'true';
   const fetcher = options.fetcher ?? fetch;
+  const cardsOnionHost = (options.cardsOnionHost ?? process.env.CARDS_ONION_HOST ?? '').trim();
+  const isCardsOnionEnabled = cardsOnionHost && /^[a-z0-9]{56}\.onion(:[0-9]+)?$/i.test(cardsOnionHost);
   const getPaymentMethods=createPaymentMethods({apiKey,fetcher,methods:options.paymentMethods});
   const dbPath = options.dbPath ?? process.env.DATABASE_PATH ?? path.join(root, 'data', 'orders.sqlite');
   const store=options.store??(options.dbPath!==undefined||process.env.ORDER_STORE==='sqlite'?sqliteStore(dbPath):appwriteStore());
@@ -32,6 +36,11 @@ export function createApp(options = {}) {
     ? appwriteSoftwareStore()
     : sqliteSoftwareStore(options.softwareDbPath ?? process.env.SOFTWARE_DATABASE_PATH ??
       (options.dbPath!==undefined ? ':memory:' : path.join(root,'data','software-orders.sqlite')))));
+  // Cards Directory catalogue. Serverless hosts have no persistent disk, so they get an in-memory copy of the seed taxonomy.
+  let cardsDb;
+  const cards=()=>cardsDb??=options.cardsStore ?? cardsStore(
+    options.dbPath!==undefined||process.env.NETLIFY||process.env.VERCEL ? ':memory:' : (process.env.CARDS_DATABASE_PATH ?? path.join(root,'data','cards.sqlite')),
+    {demo:options.cardsDemo ?? process.env.CARDS_DEMO_SEED==='true'});
   function catalog() {
     const entries = options.catalog ?? (process.env.LAMBDA_TASK_ROOT ? bundledCatalog : JSON.parse(readFileSync(path.join(root, 'data', 'catalog.json'), 'utf8')));
     if (!Array.isArray(entries)) throw new Error('Catalog must be an array');
@@ -238,6 +247,90 @@ export function createApp(options = {}) {
       await store.event(digest,order.id,updated.status);
       return res.send('ok');
     } catch { return res.status(503).send('Payment verification pending'); }
+  });
+  // Tor hidden service host detection. Host header alone is client-controlled and
+  // forgeable on deployments without our nginx in front (e.g. Vercel/Netlify), so
+  // onion-mode also requires a secret only our trusted reverse proxy injects.
+  const onionProxySecret = (options.cardsOnionProxySecret ?? process.env.CARDS_ONION_PROXY_SECRET ?? '').trim();
+  function isFromOnion(req) {
+    const host = (req.get('host') || '').toLowerCase();
+    const hostMatches = isCardsOnionEnabled && host.startsWith(cardsOnionHost.split(':')[0]);
+    if (!hostMatches) return false;
+    if (!onionProxySecret) return true; // no secret configured: trust host alone (dev/local)
+    const given = req.get('x-tor-internal-secret') || '';
+    const a = Buffer.from(given), b = Buffer.from(onionProxySecret);
+    return a.length === b.length && timingSafeEqual(a, b);
+  }
+  // Tor configuration endpoint
+  app.get('/api/cards/tor-config', (req, res) => {
+    res.json({
+      enabled: isCardsOnionEnabled,
+      onionHost: isCardsOnionEnabled ? cardsOnionHost : null
+    });
+  });
+  // Cards routing: access page for normal website, full SPA for onion
+  app.get('/cards/order', (req, res) => {
+    res.sendFile(path.join(root, 'public', 'cards', 'index.html'));
+  });
+  app.get('/cards', (req, res, next) => {
+    if (isFromOnion(req)) return next();
+    res.sendFile(path.join(root, 'public', 'cards', 'access.html'));
+  });
+  app.get('/cards/*splat', (req, res, next) => {
+    if (isFromOnion(req)) return next();
+    res.sendFile(path.join(root, 'public', 'cards', 'access.html'));
+  });
+  mountCards(app,{getStore:cards,express,rateLimit,
+    userOf:req=>verifySession(parseCookies(req).vlt_session)?.sub??null,
+    isAdmin:adminSessionOk,adminActor:()=>adminEmail});
+  // Cards checkout — reuses the same OxaPay pipeline as the main storefront.
+  app.post('/api/cards/checkout', rateLimit({windowMs:60000,limit:8,standardHeaders:'draft-8',legacyHeaders:false}), express.json({limit:'4kb'}), async(req,res) => {
+    if (!apiKey) return res.status(503).json({error:'Payments are temporarily unavailable. Please try again later.'});
+    if (!sandbox && (publicUrl.protocol!=='https:' || /^(localhost|127\.|0\.|10\.|192\.168\.|\[::1\])|\.localhost$|\.local$/i.test(publicUrl.hostname)))
+      return res.status(503).json({error:'Live checkout requires a public HTTPS address.'});
+    if (req.get('origin') && req.get('origin') !== publicUrl.origin) return res.status(403).json({error:'Invalid checkout origin.'});
+    const {slug, email, payCurrency, network:netId} = req.body ?? {};
+    if (typeof slug!=='string' || typeof email!=='string' || email.length>254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+      return res.status(400).json({error:'Select a card and enter a valid email address.'});
+    const card = cards().productBySlug(slug);
+    if (!card) return res.status(404).json({error:'Card not found.'});
+    const amountCents = card.annual_fee_cents > 0 ? card.annual_fee_cents : 1000;
+    let method, selectedNetwork;
+    if (payCurrency!==undefined) {
+      if (typeof payCurrency!=='string'||typeof netId!=='string') return res.status(400).json({error:'Select a cryptocurrency and network.'});
+      if (sandbox) return res.status(409).json({error:'Cryptocurrency payments unavailable in sandbox.'});
+      try { const methods=await getPaymentMethods(); method=methods.find(m=>m.symbol===payCurrency); selectedNetwork=method?.networks.find(n=>n.id===netId); }
+      catch { return res.status(503).json({error:'Payment methods unavailable. Please try again.'}); }
+      if (!method||!selectedNetwork) return res.status(400).json({error:'This cryptocurrency or network is not accepted.'});
+    }
+    const id=randomUUID(), token=randomBytes(32).toString('hex');
+    const label=`${card.name} — Annual Fee`;
+    try {
+      await store.reserve({id,token,product_id:`card:${card.slug}`,name:label,amount_cents:amountCents,email,status:'creating',created_at:Date.now(),payment_type:method?'white_label':'invoice',track_id:null,payment_url:null,payment_details:null,expires_at:null,paid_at:null});
+    } catch(e) { return res.status(409).json({error:'Unable to reserve order. Please try again.'}); }
+    try {
+      const invoice=await provider(method?'white-label':'invoice',{amount:amountCents/100,currency:'USD',lifetime:60,
+        under_paid_coverage:0,fee_paid_by_payer:0,auto_withdrawal:false,
+        order_id:id,email,description:`Vltstore Cards — ${label}`,
+        callback_url:`${baseUrl}/api/webhooks/oxapay`,
+        ...(method?{pay_currency:method.symbol,network:selectedNetwork.id}:{mixed_payment:false,sandbox,return_url:`${baseUrl}/cards/order?token=${token}`})});
+      if(!invoice.track_id||!Number.isFinite(Number(invoice.expired_at))||Number(invoice.expired_at)*1000<=Date.now()) throw Error('Invalid payment expiry');
+      let paymentUrl=null, details=null;
+      if (method) {
+        const rn=String(invoice.network);
+        if(String(invoice.pay_currency).toUpperCase()!==method.symbol||!selectedNetwork.aliases.some(a=>a.toLowerCase()===rn.toLowerCase())) throw Error('Invalid payment details');
+        details=JSON.stringify({currency:method.symbol,network:selectedNetwork.name,networkId:selectedNetwork.id,amount:String(invoice.pay_amount),address:invoice.address,memo:invoice.memo||''});
+      } else {
+        const u=new URL(invoice.payment_url);
+        if(u.protocol!=='https:'||(u.hostname!=='oxapay.com'&&!u.hostname.endsWith('.oxapay.com'))) throw Error('Invalid payment URL');
+        paymentUrl=u.href;
+      }
+      const saved=await store.mutate(id,c=>({...c,track_id:String(invoice.track_id),payment_url:paymentUrl,payment_details:details,expires_at:Number(invoice.expired_at)*1000,status:c.status==='creating'?'pending':c.status}));
+      res.status(201).json(publicOrder(saved));
+    } catch(e) {
+      await store.mutate(id,c=>({...c,status:c.status==='creating'?(e.definitive?'failed':'invoice_unknown'):c.status})).catch(()=>{});
+      res.status(502).json({error:'Unable to start checkout. Please contact support before retrying.',orderToken:token});
+    }
   });
   app.use('/api', express.json({limit:'8kb'}));
   app.get('/api/health', async(req,res) => {try{if(store.health)await store.health();res.json({ok:true,paymentsConfigured:!!apiKey,orderStore:store.kind,sandbox});}catch{res.status(503).json({ok:false,orderStore:store.kind});}});
@@ -750,6 +843,7 @@ export function createApp(options = {}) {
   app.get('/account/signin', (req,res)=>res.sendFile(path.join(root,'public','account','signin.html')));
   app.get('/software', (req,res)=>res.sendFile(path.join(root,'public','software','index.html')));
   app.get('/software/order', (req,res)=>res.sendFile(path.join(root,'public','software','order.html')));
+  app.get(['/cards','/cards/*splat'], (req,res,next)=>/\.[a-z0-9]+$/i.test(req.path)?next():res.sendFile(path.join(root,'public','cards','index.html')));
   app.get('/cart', (req,res)=>res.sendFile(path.join(root,'public','cart','index.html')));
   app.get('/software/:category', (req,res,next) => {
     try {

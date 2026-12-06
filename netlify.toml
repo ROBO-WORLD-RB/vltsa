@@ -26,6 +26,11 @@
   status = 200
 
 [[redirects]]
+  from = "/cards/*"
+  to = "/cards/index.html"
+  status = 200
+
+[[redirects]]
   from = "/checkout/*"
   to = "/index.html"
   status = 200

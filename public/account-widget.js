@@ -85,8 +85,10 @@
   function injectNavLinks(user) {
     const label = user ? 'Account (' + money(user.balanceCents) + ')' : 'Sign in';
     const href = user ? '/account' : '/account/signin';
+    const cardsLink = () => { const c = document.createElement('a'); c.href = '/cards'; c.textContent = 'Cards'; c.setAttribute('data-vlt-cards', '1'); return c; };
     // Mobile hamburger dropdown
     const mobile = document.getElementById('mobile-menu');
+    if (mobile && !mobile.querySelector('[data-vlt-cards]')) mobile.appendChild(cardsLink());
     if (mobile && !mobile.querySelector('[data-vlt-acc]')) {
       const a = document.createElement('a');
       a.href = href; a.textContent = label; a.setAttribute('data-vlt-acc','1');
@@ -95,6 +97,7 @@
     }
     // Desktop nav row (first md:flex group of links)
     const desktop = document.querySelector('nav .hidden.md\\:flex');
+    if (desktop && !desktop.querySelector('[data-vlt-cards]')) { const c = cardsLink(); c.className = 'text-gray-300 hover:text-white transition-colors'; desktop.appendChild(c); }
     if (desktop && !desktop.querySelector('[data-vlt-acc]')) {
       const a = document.createElement('a');
       a.href = href; a.textContent = label; a.setAttribute('data-vlt-acc','1');

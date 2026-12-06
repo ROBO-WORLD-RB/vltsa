@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Cards Directory — Tor Access</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #1a1a1a; background: #f9f9f9; }
+    body { padding: 20px; }
+    .container { max-width: 600px; margin: 60px auto; }
+    .header { text-align: center; margin-bottom: 40px; }
+    .logo { font-size: 14px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #666; margin-bottom: 20px; }
+    h1 { font-size: 32px; font-weight: 700; margin-bottom: 20px; line-height: 1.2; }
+    .subtitle { font-size: 16px; color: #666; line-height: 1.6; }
+    .content { background: white; border-radius: 8px; padding: 40px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .section { margin-bottom: 30px; }
+    .section-title { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: #999; margin-bottom: 12px; }
+    .address-box { background: #f5f5f5; border: 1px solid #e0e0e0; border-radius: 6px; padding: 16px; font-family: 'Monaco', 'Courier New', monospace; font-size: 13px; word-break: break-all; color: #1a1a1a; line-height: 1.6; }
+    .address-box.pending { opacity: 0.6; }
+    .pending-text { color: #999; font-style: italic; }
+    .address-controls { display: flex; gap: 8px; margin-top: 12px; }
+    button { font-size: 14px; padding: 10px 16px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; transition: all 0.2s; }
+    .btn-primary { background: #0066cc; color: white; }
+    .btn-primary:hover:not(:disabled) { background: #0052a3; }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-secondary { background: #e8e8e8; color: #1a1a1a; }
+    .btn-secondary:hover { background: #d8d8d8; }
+    .feedback { font-size: 13px; padding: 8px 0; min-height: 20px; }
+    .feedback.ok { color: #2d7a1f; }
+    .feedback.error { color: #c41e3a; }
+    .instructions { background: #f9f9f9; border-left: 3px solid #0066cc; padding: 16px; border-radius: 4px; font-size: 14px; line-height: 1.6; color: #333; }
+    .instructions li { margin-left: 20px; margin-bottom: 8px; }
+    .instructions ol { list-style-position: inside; }
+    .link { color: #0066cc; text-decoration: none; cursor: pointer; }
+    .link:hover { text-decoration: underline; }
+    .tor-info { background: #fff4e6; border: 1px solid #ffd699; border-radius: 6px; padding: 12px; font-size: 13px; color: #333; margin-top: 20px; }
+    .tor-info strong { display: block; margin-bottom: 8px; }
+    .divider { height: 1px; background: #e0e0e0; margin: 30px 0; }
+    .footer { text-align: center; font-size: 12px; color: #999; margin-top: 30px; }
+    @media (max-width: 600px) {
+      .container { margin: 40px auto 20px; }
+      .content { padding: 24px; }
+      h1 { font-size: 24px; }
+      .address-controls { flex-direction: column; }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">🎴 Vltstore</div>
+      <h1>Global Cards Directory</h1>
+      <p class="subtitle">Private access via Tor</p>
+    </div>
+
+    <div class="content">
+      <div class="section">
+        <div class="section-title">Tor Hidden Service Address</div>
+        <div id="address-box" class="address-box pending">
+          <span class="pending-text">Loading configuration...</span>
+        </div>
+        <div class="address-controls">
+          <button id="copy-btn" class="btn-primary" disabled>Copy Address</button>
+          <button id="tor-link" class="btn-secondary" onclick="openInTor()">Open in Tor Browser</button>
+        </div>
+        <div id="feedback" class="feedback"></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="section">
+        <div class="section-title">How to Access</div>
+        <div class="instructions">
+          <ol>
+            <li>Download and install <span class="link" onclick="window.open('https://www.torproject.org/download/', '_blank')">Tor Browser</span> if you haven't already</li>
+            <li>Open Tor Browser and connect to the Tor network</li>
+            <li>Copy the .onion address above or click "Open in Tor Browser"</li>
+            <li>Paste the address into Tor Browser's address bar</li>
+            <li>Browse the Global Cards Directory anonymously</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="tor-info">
+        <strong>What is Tor?</strong>
+        <p>Tor is a free anonymity network that protects your privacy by routing your internet traffic through multiple servers. The Global Cards Directory is available through a dedicated Tor hidden service (.onion address) for users who prefer enhanced privacy.</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="section">
+        <p style="font-size: 13px; color: #666; line-height: 1.6;">
+          <strong>Note:</strong> The standard Cards Directory remains available on the main website. This Tor service provides an alternative access point with the same features and functionality, designed for privacy-conscious users.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>Global Cards Directory • Tor Hidden Service</p>
+    </div>
+  </div>
+
+  <script>
+    const addressBox = document.getElementById('address-box');
+    const copyBtn = document.getElementById('copy-btn');
+    const feedbackEl = document.getElementById('feedback');
+    let currentAddress = null;
+
+    async function loadConfiguration() {
+      try {
+        const response = await fetch('/api/cards/tor-config');
+        if (!response.ok) throw new Error('Failed to load configuration');
+        const config = await response.json();
+
+        if (config.onionHost) {
+          currentAddress = config.onionHost;
+          addressBox.textContent = currentAddress;
+          addressBox.classList.remove('pending');
+          copyBtn.disabled = false;
+          document.getElementById('tor-link').disabled = false;
+        } else {
+          showPendingState();
+        }
+      } catch (error) {
+        console.error('Configuration error:', error);
+        showPendingState();
+      }
+    }
+
+    function showPendingState() {
+      addressBox.innerHTML = '<span class="pending-text">Tor hidden service configuration pending. Check back soon.</span>';
+      addressBox.classList.add('pending');
+      copyBtn.disabled = true;
+      document.getElementById('tor-link').disabled = true;
+    }
+
+    copyBtn.addEventListener('click', async () => {
+      if (!currentAddress) return;
+      try {
+        await navigator.clipboard.writeText(currentAddress);
+        showFeedback('Address copied to clipboard!', true);
+        setTimeout(() => { feedbackEl.textContent = ''; }, 2000);
+      } catch (error) {
+        showFeedback('Failed to copy. Try manual selection.', false);
+      }
+    });
+
+    function showFeedback(message, ok) {
+      feedbackEl.textContent = message;
+      feedbackEl.classList.toggle('ok', ok);
+      feedbackEl.classList.toggle('error', !ok);
+    }
+
+    function openInTor() {
+      if (currentAddress) {
+        const onionUrl = currentAddress.startsWith('http') ? currentAddress : `http://${currentAddress}`;
+        window.location.href = onionUrl;
+      }
+    }
+
+    loadConfiguration();
+  </script>
+</body>
+</html>

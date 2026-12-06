@@ -57,3 +57,12 @@ Discord product cards and checkout now use the original local GLB tag models and
 REA runtime evidence `ev_238ffee45737c1f60c623b077fad79b65ed88dfb4e111c3a543d4f072fcd73fa` in `reference/badge-runtime-evidence.json` observed the reference checkout requesting its GLB models and renderer chunks. `scripts/inspect-badges.mjs` extracts public tag metadata and downloads those chunks; `scripts/add-badge-assets.mjs` vendors the models and adapts the self-contained rendering module's exports to ESM. The copied rendering module contains no original checkout, analytics or page bootstrap. The frontend integration in `public/badges.mjs` is new code. Screenshot checks confirm both badge types on checkout and catalogue, and the gold badge's change in pose and shimmer after hovering. The nine existing payment tests still pass.
 
 REA CLI inspected the 12 downloaded JavaScript chunks. Evidence ID: `ev_801ce0465b7aac54f7a34cb99b3e944cd028c8548a2036aa2b762d5e58e2f1cc`, saved in `reference/rea-analysis.json`. Static coverage is partial: one framework chunk exhausted the bounded analysis heap; dynamic behavior and the original private backend were not recovered. Reconstructed interactions and the OxaPay backend are new implementations. The captured initial catalogue contains 39 purchasable reference listings plus 3 sold sample cards; further live inventory was not imported.
+
+## Cards Directory
+
+`/cards` is a catalogue of card families, payment networks, tiers, issuers and products, with a personal collection, wishlist, comparison and dashboard. Code: `cards-store.mjs` (SQLite schema, queries, admin CRUD with validation and audit log), `cards-router.mjs` (`/api/cards/*`, `/api/admin/cards/*`), `cards-seed.mjs` (taxonomy only), `public/cards/` (client app and admin).
+
+- Storage: `CARDS_DATABASE_PATH` (default `data/cards.sqlite`). Netlify/Vercel have no persistent disk, so they use an in-memory copy of the seed taxonomy; admin edits and signed-in lists do not persist there until the store is moved to Appwrite.
+- Seed data is structure only (22 families, 26 networks, 25 tiers, network-to-tier links), all marked Unverified. No issuers, products, fees, rates or official artwork are seeded. `CARDS_DEMO_SEED=true` adds six labelled demo records.
+- Admin: sign in at `/admin`, then open `/cards/admin`. New records start unpublished. A product tier must first be linked to its network under Network tiers. Verified records require a source URL and date.
+- Guests keep lists in localStorage; signing in merges them into the account.
