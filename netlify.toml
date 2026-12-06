@@ -26,8 +26,13 @@
   status = 200
 
 [[redirects]]
+  from = "/cards"
+  to = "/cards/access.html"
+  status = 200
+
+[[redirects]]
   from = "/cards/*"
-  to = "/cards/index.html"
+  to = "/cards/app.html"
   status = 200
 
 [[redirects]]

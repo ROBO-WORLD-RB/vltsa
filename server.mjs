@@ -359,7 +359,7 @@ export function createApp(options = {}) {
   });
   // Cards routing: access page for normal website, full SPA for onion
   app.get('/cards/order', (req, res) => {
-    res.sendFile(path.join(root, 'public', 'cards', 'index.html'));
+    res.sendFile(path.join(root, 'public', 'cards', 'app.html'));
   });
   app.get('/cards', (req, res, next) => {
     if (isFromOnion(req)) return next();
@@ -936,7 +936,7 @@ export function createApp(options = {}) {
   app.get('/account/signin', (req,res)=>res.sendFile(path.join(root,'public','account','signin.html')));
   app.get('/software', (req,res)=>res.sendFile(path.join(root,'public','software','index.html')));
   app.get('/software/order', (req,res)=>res.sendFile(path.join(root,'public','software','order.html')));
-  app.get(['/cards','/cards/*splat'], (req,res,next)=>/\.[a-z0-9]+$/i.test(req.path)?next():res.sendFile(path.join(root,'public','cards','index.html')));
+  app.get(['/cards','/cards/*splat'], (req,res,next)=>/\.[a-z0-9]+$/i.test(req.path)?next():res.sendFile(path.join(root,'public','cards','app.html')));
   app.get('/cart', (req,res)=>res.sendFile(path.join(root,'public','cart','index.html')));
   app.get('/software/:category', (req,res,next) => {
     try {
