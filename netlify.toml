@@ -6,7 +6,7 @@
 
 [functions]
   node_bundler = "esbuild"
-  included_files = ["data/catalog.json", "data/software-catalog.json", "data/*currenc*.json"]
+  included_files = ["data/catalog.json", "data/software-catalog.json", "data/*currenc*.json", "data/cards-bundled.sqlite"]
 
 [build.environment]
   NODE_VERSION = "24"

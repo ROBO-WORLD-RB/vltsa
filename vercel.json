@@ -3,6 +3,11 @@
   "buildCommand": "npm run build",
   "outputDirectory": "public",
   "regions": ["fra1"],
+  "functions": {
+    "api/index.mjs": {
+      "includeFiles": "data/cards-bundled.sqlite"
+    }
+  },
   "rewrites": [
     { "source": "/api/:path*", "destination": "/api" },
     { "source": "/admin", "destination": "/admin/index.html" },

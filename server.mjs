@@ -2,7 +2,7 @@ import 'dotenv/config';
 import express from 'express';
 import { rateLimit } from 'express-rate-limit';
 import { createHmac, timingSafeEqual, randomBytes, randomUUID, scryptSync } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync, copyFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -38,23 +38,31 @@ export function createApp(options = {}) {
     ? appwriteSoftwareStore()
     : sqliteSoftwareStore(options.softwareDbPath ?? process.env.SOFTWARE_DATABASE_PATH ??
       (options.dbPath!==undefined ? ':memory:' : path.join(root,'data','software-orders.sqlite')))));
-  // Cards Directory catalogue. Serverless hosts have no persistent disk: without a configured
-  // Appwrite backup, each cold start gets an empty in-memory copy of the seed taxonomy, which
-  // silently loses every admin-published card on the next deploy or idle cold start. When a
-  // backup bucket is configured, cold starts restore the last snapshot into a real tmp file
-  // instead, and admin writes re-upload it so the catalogue survives.
+  // Cards Directory catalogue. Serverless hosts have no persistent disk, so a cold start
+  // needs data from somewhere before it can serve a single request. Earlier this fetched
+  // the latest snapshot from Appwrite and blocked every request behind that network call —
+  // correct in principle (never silently serve empty data over a real outage) but it made
+  // the whole catalogue's uptime depend on one network round trip succeeding within a
+  // timeout, for every single cold start. A slow region or a brief Appwrite hiccup meant a
+  // real, visible outage.
+  //
+  // Instead: a baseline snapshot (data/cards-bundled.sqlite) ships inside the deployment
+  // itself, so it's a local file read — no network, can't time out, can't 503. Every cold
+  // start copies it into place synchronously before the first request is ever handled.
+  // Restoring the *latest* Appwrite snapshot (which may include admin edits made after the
+  // last deploy) then happens in the background and swaps in once it succeeds; if it fails,
+  // the bundled baseline just keeps serving. The catalogue is only ever as stale as "since
+  // the last deploy", never empty or down.
   const serverless = !!(process.env.NETLIFY || process.env.VERCEL);
   const cardsBackup = options.cardsBackupEnabled ?? cardsBackupEnabled();
+  const BUNDLED_CARDS_PATH = path.join(root,'data','cards-bundled.sqlite');
   const cardsDbPath = options.dbPath!==undefined ? ':memory:'
-    : serverless ? (cardsBackup ? path.join(os.tmpdir(),'cards.sqlite') : ':memory:')
+    : serverless ? path.join(os.tmpdir(),'cards.sqlite')
     : (process.env.CARDS_DATABASE_PATH ?? path.join(root,'data','cards.sqlite'));
-  // Left unconverted to .catch(): a real restore failure (network/auth/Appwrite outage) must
-  // NOT be treated the same as "no snapshot yet" — that would silently serve an empty
-  // catalogue over a perfectly good snapshot that was just temporarily unreachable. The gate
-  // middleware below distinguishes the two by letting failures reject this promise.
-  const cardsReady = (serverless && cardsBackup) ? downloadCardsSnapshot(cardsDbPath) : Promise.resolve(false);
-  cardsReady.catch(() => {}); // separate observer: silences Node's unhandled-rejection warning
-  // when the restore fails before any request has attached the middleware's own .catch below.
+  if (serverless && options.dbPath===undefined && existsSync(BUNDLED_CARDS_PATH)) {
+    try { copyFileSync(BUNDLED_CARDS_PATH, cardsDbPath); }
+    catch(e){ console.error('[cards-backup] bundled baseline copy failed',e.message); }
+  }
   let cardsDb;
   // Serializes uploads (never two in flight at once) and is awaited by every wrapped write
   // below, so the upload actually runs before the admin response is sent — a fire-and-forget
@@ -79,6 +87,18 @@ export function createApp(options = {}) {
   }
   const cards=()=>cardsDb??=options.cardsStore ?? withBackup(cardsStore(cardsDbPath,
     {demo:options.cardsDemo ?? process.env.CARDS_DEMO_SEED==='true'}));
+  // Best-effort background upgrade: never blocks a request, never fails one either.
+  if (serverless && cardsBackup && options.dbPath===undefined) {
+    const candidatePath = path.join(os.tmpdir(),'cards-candidate.sqlite');
+    downloadCardsSnapshot(candidatePath).then(restored => {
+      if (!restored) return; // nothing newer than the bundled baseline — fine, keep serving it
+      try {
+        cardsDb?.close?.();
+        copyFileSync(candidatePath, cardsDbPath);
+        cardsDb = withBackup(cardsStore(cardsDbPath, {demo:options.cardsDemo ?? process.env.CARDS_DEMO_SEED==='true'}));
+      } catch(e){ console.error('[cards-backup] swap to restored snapshot failed',e.message); }
+    }).catch(e => console.error('[cards-backup] background restore failed, serving bundled baseline:',e.message));
+  }
   function catalog() {
     const entries = options.catalog ?? (process.env.LAMBDA_TASK_ROOT ? bundledCatalog : JSON.parse(readFileSync(path.join(root, 'data', 'catalog.json'), 'utf8')));
     if (!Array.isArray(entries)) throw new Error('Catalog must be an array');
@@ -319,16 +339,6 @@ export function createApp(options = {}) {
     // let a clearnet request for /cards/index.html serve the full SPA via express.static.
     if (/\.(css|m?js|png|jpe?g|gif|svg|webp|ico|woff2?|ttf|eot|map)$/i.test(req.path) || isFromOnion(req)) return next();
     res.sendFile(path.join(root, 'public', 'cards', 'access.html'));
-  });
-  // On a serverless cold start with backup enabled, hold any cards DB access until the
-  // snapshot restore finishes — otherwise the first request could open a fresh empty file
-  // before the downloaded bytes land. Only matters once per cold start; warm requests see
-  // an already-resolved promise.
-  app.use(['/api/cards', '/api/admin/cards'], (req, res, next) => {
-    cardsReady.then(() => next()).catch(e => {
-      console.error('[cards-backup] restore failed, refusing cards access:', e.message);
-      res.status(503).json({ error: 'Cards catalogue temporarily unavailable. Please try again shortly.' });
-    });
   });
   mountCards(app,{getStore:cards,express,rateLimit,
     userOf:req=>verifySession(parseCookies(req).vlt_session)?.sub??null,

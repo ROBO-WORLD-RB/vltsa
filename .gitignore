@@ -8,6 +8,9 @@ dist/
 /.alchemy/
 /.prisma-composer/
 data/*.sqlite*
+# Baseline cards snapshot bundled into serverless deployments so cold starts never depend
+# on a network call for data — see server.mjs's cards-backup integration.
+!data/cards-bundled.sqlite
 *.log
 
 .vercel
