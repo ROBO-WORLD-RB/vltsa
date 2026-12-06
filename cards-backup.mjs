@@ -27,7 +27,7 @@ async function request(cfg, fetcher, route, init = {}) {
   const response = await fetcher(`${cfg.endpoint}${route}`, {
     ...init,
     headers: { 'X-Appwrite-Project': cfg.project, 'X-Appwrite-Key': cfg.key, ...(init.headers || {}) },
-    signal: AbortSignal.timeout(init.timeout ?? 20000)
+    signal: AbortSignal.timeout(init.timeout ?? 45000)
   });
   return response;
 }
@@ -58,7 +58,7 @@ export async function downloadCardsSnapshot(destPath, options = {}) {
   const files = await listSnapshots(cfg, fetcher);
   if (files.length === 0) return false; // legitimately nothing backed up yet
   const latest = files[0];
-  const response = await request(cfg, fetcher, `/storage/buckets/${cfg.bucket}/files/${latest.$id}/view`, { timeout: 20000 });
+  const response = await request(cfg, fetcher, `/storage/buckets/${cfg.bucket}/files/${latest.$id}/view`, { timeout: 45000 });
   if (!response.ok) {
     const text = await response.text().catch(() => '');
     const error = new Error(`Appwrite file download failed (${response.status}): ${text.slice(0, 200)}`);
@@ -80,7 +80,7 @@ export async function uploadCardsSnapshot(srcPath, options = {}) {
   const form = new FormData();
   form.append('fileId', fileId);
   form.append('file', new Blob([bytes], { type: 'application/x-sqlite3' }), 'cards.sqlite');
-  const response = await request(cfg, fetcher, `/storage/buckets/${cfg.bucket}/files`, { method: 'POST', body: form, timeout: 30000 });
+  const response = await request(cfg, fetcher, `/storage/buckets/${cfg.bucket}/files`, { method: 'POST', body: form, timeout: 60000 });
   if (!response.ok) {
     const text = await response.text().catch(() => '');
     const error = new Error(`Appwrite upload failed (${response.status}): ${text.slice(0, 200)}`);

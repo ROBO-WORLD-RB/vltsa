@@ -53,6 +53,8 @@ export function createApp(options = {}) {
   // catalogue over a perfectly good snapshot that was just temporarily unreachable. The gate
   // middleware below distinguishes the two by letting failures reject this promise.
   const cardsReady = (serverless && cardsBackup) ? downloadCardsSnapshot(cardsDbPath) : Promise.resolve(false);
+  cardsReady.catch(() => {}); // separate observer: silences Node's unhandled-rejection warning
+  // when the restore fails before any request has attached the middleware's own .catch below.
   let cardsDb;
   // Serializes uploads (never two in flight at once) and is awaited by every wrapped write
   // below, so the upload actually runs before the admin response is sent — a fire-and-forget
