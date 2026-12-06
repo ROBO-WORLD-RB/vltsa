@@ -3,6 +3,7 @@ import express from 'express';
 import { rateLimit } from 'express-rate-limit';
 import { createHmac, timingSafeEqual, randomBytes, randomUUID, scryptSync } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import QRCode from 'qrcode';
@@ -10,6 +11,7 @@ import { createPaymentMethods } from './payment-methods.mjs';
 import { sqliteStore, appwriteStore, appwriteSoftwareStore, appwriteAccountStore } from './order-store.mjs';
 import { sqliteSoftwareStore, SOFTWARE_PAYMENT_STATUS } from './software-orders-server.mjs';
 import { cardsStore } from './cards-store.mjs';
+import { cardsBackupEnabled, downloadCardsSnapshot, uploadCardsSnapshot } from './cards-backup.mjs';
 import { mountCards } from './cards-router.mjs';
 import bundledCatalog from './data/catalog.json' with {type:'json'};
 import bundledSoftwareCatalog from './data/software-catalog.json' with {type:'json'};
@@ -36,11 +38,31 @@ export function createApp(options = {}) {
     ? appwriteSoftwareStore()
     : sqliteSoftwareStore(options.softwareDbPath ?? process.env.SOFTWARE_DATABASE_PATH ??
       (options.dbPath!==undefined ? ':memory:' : path.join(root,'data','software-orders.sqlite')))));
-  // Cards Directory catalogue. Serverless hosts have no persistent disk, so they get an in-memory copy of the seed taxonomy.
+  // Cards Directory catalogue. Serverless hosts have no persistent disk: without a configured
+  // Appwrite backup, each cold start gets an empty in-memory copy of the seed taxonomy, which
+  // silently loses every admin-published card on the next deploy or idle cold start. When a
+  // backup bucket is configured, cold starts restore the last snapshot into a real tmp file
+  // instead, and admin writes re-upload it so the catalogue survives.
+  const serverless = !!(process.env.NETLIFY || process.env.VERCEL);
+  const cardsBackup = options.cardsBackupEnabled ?? cardsBackupEnabled();
+  const cardsDbPath = options.dbPath!==undefined ? ':memory:'
+    : serverless ? (cardsBackup ? path.join(os.tmpdir(),'cards.sqlite') : ':memory:')
+    : (process.env.CARDS_DATABASE_PATH ?? path.join(root,'data','cards.sqlite'));
+  const cardsReady = (serverless && cardsBackup)
+    ? downloadCardsSnapshot(cardsDbPath).catch(e=>{console.error('[cards-backup] restore failed',e.message);return false;})
+    : Promise.resolve(false);
   let cardsDb;
-  const cards=()=>cardsDb??=options.cardsStore ?? cardsStore(
-    options.dbPath!==undefined||process.env.NETLIFY||process.env.VERCEL ? ':memory:' : (process.env.CARDS_DATABASE_PATH ?? path.join(root,'data','cards.sqlite')),
-    {demo:options.cardsDemo ?? process.env.CARDS_DEMO_SEED==='true'});
+  function withBackup(store){
+    if(!(serverless && cardsBackup)) return store;
+    const sync=()=>uploadCardsSnapshot(cardsDbPath).catch(e=>console.error('[cards-backup] upload failed',e.message));
+    for(const m of ['adminSave','adminState','linkTier','addMedia']){
+      const orig=store[m];
+      store[m]=(...args)=>{const r=orig(...args);sync();return r;};
+    }
+    return store;
+  }
+  const cards=()=>cardsDb??=options.cardsStore ?? withBackup(cardsStore(cardsDbPath,
+    {demo:options.cardsDemo ?? process.env.CARDS_DEMO_SEED==='true'}));
   function catalog() {
     const entries = options.catalog ?? (process.env.LAMBDA_TASK_ROOT ? bundledCatalog : JSON.parse(readFileSync(path.join(root, 'data', 'catalog.json'), 'utf8')));
     if (!Array.isArray(entries)) throw new Error('Catalog must be an array');
@@ -282,6 +304,11 @@ export function createApp(options = {}) {
     if (/\.(css|m?js|png|jpe?g|gif|svg|webp|ico|woff2?|ttf|eot|map)$/i.test(req.path) || isFromOnion(req)) return next();
     res.sendFile(path.join(root, 'public', 'cards', 'access.html'));
   });
+  // On a serverless cold start with backup enabled, hold any cards DB access until the
+  // snapshot restore finishes — otherwise the first request could open a fresh empty file
+  // before the downloaded bytes land. Only matters once per cold start; warm requests see
+  // an already-resolved promise.
+  app.use(['/api/cards', '/api/admin/cards'], (req, res, next) => { cardsReady.then(() => next()); });
   mountCards(app,{getStore:cards,express,rateLimit,
     userOf:req=>verifySession(parseCookies(req).vlt_session)?.sub??null,
     isAdmin:adminSessionOk,adminActor:()=>adminEmail});
