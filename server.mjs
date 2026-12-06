@@ -64,40 +64,66 @@ export function createApp(options = {}) {
     catch(e){ console.error('[cards-backup] bundled baseline copy failed',e.message); }
   }
   let cardsDb;
-  // Serializes uploads (never two in flight at once) and is awaited by every wrapped write
-  // below, so the upload actually runs before the admin response is sent — a fire-and-forget
-  // call here could simply never execute, since serverless functions may freeze immediately
-  // after the response flushes.
+  const openCardsStore = p => cardsStore(p, {demo:options.cardsDemo ?? process.env.CARDS_DEMO_SEED==='true'});
+  // Reads are always safe to serve from whatever's currently open (bundled baseline, or the
+  // restored snapshot once swapped in) — that's the whole point of this design: a cold start
+  // is never blocked on network. Writes are different: a write made against the bundled
+  // baseline before the background restore resolves would upload a stale-derived snapshot
+  // that could silently clobber a newer remote one (if another instance wrote something after
+  // the last deploy but before this cold start), and uploadCardsSnapshot's pruning would
+  // eventually lose that data for good. So writes wait for restoreSettled below, and refuse
+  // outright if the restore genuinely failed — read-path uptime doesn't need that guarantee,
+  // but write correctness does.
+  let restoreState = (serverless && cardsBackup) ? 'pending' : 'baseline-is-authoritative';
+  let restoreSettled = Promise.resolve();
+  // Serializes uploads AND the restore swap on the same queue, so a write's checkpoint+upload
+  // can never run concurrently with the swap replacing the active file.
   let backupChain = Promise.resolve();
-  function withBackup(store){
+  // withBackup closes over the exact path this specific store instance was opened at, so a
+  // sync triggered by an old (pre-swap) store instance never targets the new instance's file
+  // (and vice versa) — no shared mutable path the two could disagree about.
+  function withBackup(store, dbPath){
     if(!(serverless && cardsBackup)) return store;
     const sync=()=>{
       backupChain = backupChain.then(async()=>{
         try { store.db.exec('PRAGMA wal_checkpoint(TRUNCATE);'); } // flush WAL so the snapshot includes the write that just happened
         catch(e){ console.error('[cards-backup] checkpoint failed',e.message); }
-        await uploadCardsSnapshot(cardsDbPath);
+        await uploadCardsSnapshot(dbPath);
       }).catch(e=>console.error('[cards-backup] upload failed',e.message));
       return backupChain;
     };
     for(const m of ['adminSave','adminState','linkTier','addMedia']){
       const orig=store[m];
-      store[m]=async(...args)=>{const r=orig(...args);await sync();return r;};
+      store[m]=async(...args)=>{
+        await restoreSettled;
+        if (restoreState === 'failed') {
+          const err = new Error('Cards catalogue sync pending — please retry shortly.');
+          err.status = 503;
+          throw err;
+        }
+        const r=orig(...args);await sync();return r;
+      };
     }
     return store;
   }
-  const cards=()=>cardsDb??=options.cardsStore ?? withBackup(cardsStore(cardsDbPath,
-    {demo:options.cardsDemo ?? process.env.CARDS_DEMO_SEED==='true'}));
-  // Best-effort background upgrade: never blocks a request, never fails one either.
+  const cards=()=>cardsDb??=options.cardsStore ?? withBackup(openCardsStore(cardsDbPath), cardsDbPath);
+  // Best-effort background upgrade: never blocks a read, never fails one either.
   if (serverless && cardsBackup && options.dbPath===undefined) {
     const candidatePath = path.join(os.tmpdir(),'cards-candidate.sqlite');
-    downloadCardsSnapshot(candidatePath).then(restored => {
-      if (!restored) return; // nothing newer than the bundled baseline — fine, keep serving it
-      try {
-        cardsDb?.close?.();
-        copyFileSync(candidatePath, cardsDbPath);
-        cardsDb = withBackup(cardsStore(cardsDbPath, {demo:options.cardsDemo ?? process.env.CARDS_DEMO_SEED==='true'}));
-      } catch(e){ console.error('[cards-backup] swap to restored snapshot failed',e.message); }
-    }).catch(e => console.error('[cards-backup] background restore failed, serving bundled baseline:',e.message));
+    restoreSettled = downloadCardsSnapshot(candidatePath).then(restored => {
+      if (!restored) { restoreState = 'baseline-is-authoritative'; return; } // confirmed: no remote snapshot exists yet
+      // Queue the swap behind any write already in flight, so it never races a checkpoint/upload.
+      // The new store opens at a distinct path (never overwrites the file the old store still
+      // has open — copyFileSync truncates in place, which would corrupt a live handle on it),
+      // and the old handle is simply never force-closed: dropping the reference is enough,
+      // and the process is short-lived anyway, so the leaked handle is a non-issue in practice.
+      backupChain = backupChain.then(() => {
+        copyFileSync(candidatePath, candidatePath + '.active');
+        cardsDb = withBackup(openCardsStore(candidatePath + '.active'), candidatePath + '.active');
+        restoreState = 'restored';
+      });
+      return backupChain;
+    }).catch(e => { restoreState = 'failed'; console.error('[cards-backup] background restore failed, serving bundled baseline, writes blocked until next retry:',e.message); });
   }
   function catalog() {
     const entries = options.catalog ?? (process.env.LAMBDA_TASK_ROOT ? bundledCatalog : JSON.parse(readFileSync(path.join(root, 'data', 'catalog.json'), 'utf8')));
