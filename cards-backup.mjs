@@ -23,13 +23,26 @@ export function cardsBackupEnabled(options = {}) {
   return !!(c.endpoint && c.project && c.key && c.bucket);
 }
 
-async function request(cfg, fetcher, route, init = {}) {
-  const response = await fetcher(`${cfg.endpoint}${route}`, {
-    ...init,
-    headers: { 'X-Appwrite-Project': cfg.project, 'X-Appwrite-Key': cfg.key, ...(init.headers || {}) },
-    signal: AbortSignal.timeout(init.timeout ?? 45000)
-  });
-  return response;
+// Vercel's "regions" pin in vercel.json isn't honored on every plan tier — a cold
+// start can still land far from Appwrite's single-region endpoint (observed: Cape
+// Town, ~180ms+ round trips). One attempt at a fixed timeout means an unlucky region
+// or a brief network blip fails the whole request; retrying a couple of times is
+// cheap against Vercel's generous function duration budget and catches most of it.
+async function request(cfg, fetcher, route, init = {}, attempts = 3) {
+  let lastError;
+  for (let i = 0; i < attempts; i++) {
+    try {
+      return await fetcher(`${cfg.endpoint}${route}`, {
+        ...init,
+        headers: { 'X-Appwrite-Project': cfg.project, 'X-Appwrite-Key': cfg.key, ...(init.headers || {}) },
+        signal: AbortSignal.timeout(init.timeout ?? 30000)
+      });
+    } catch (e) {
+      lastError = e;
+      if (i < attempts - 1) await new Promise(r => setTimeout(r, 500 * (i + 1)));
+    }
+  }
+  throw lastError;
 }
 
 async function listSnapshots(cfg, fetcher) {
