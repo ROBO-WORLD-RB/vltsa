@@ -277,7 +277,7 @@ export function createApp(options = {}) {
     res.sendFile(path.join(root, 'public', 'cards', 'access.html'));
   });
   app.get('/cards/*splat', (req, res, next) => {
-    if (isFromOnion(req)) return next();
+    if (/\.[a-z0-9]+$/i.test(req.path) || isFromOnion(req)) return next(); // static asset: never gate
     res.sendFile(path.join(root, 'public', 'cards', 'access.html'));
   });
   mountCards(app,{getStore:cards,express,rateLimit,
@@ -306,7 +306,9 @@ export function createApp(options = {}) {
     const id=randomUUID(), token=randomBytes(32).toString('hex');
     const label=`${card.name} — Annual Fee`;
     try {
-      await store.reserve({id,token,product_id:`card:${card.slug}`,name:label,amount_cents:amountCents,email,status:'creating',created_at:Date.now(),payment_type:method?'white_label':'invoice',track_id:null,payment_url:null,payment_details:null,expires_at:null,paid_at:null});
+      // product_id includes the order id: cards aren't scarce single-unit inventory like the main
+      // storefront, so the one-active-order-per-product_id constraint must not apply across buyers.
+      await store.reserve({id,token,product_id:`card:${card.slug}:${id}`,name:label,amount_cents:amountCents,email,status:'creating',created_at:Date.now(),payment_type:method?'white_label':'invoice',track_id:null,payment_url:null,payment_details:null,expires_at:null,paid_at:null});
     } catch(e) { return res.status(409).json({error:'Unable to reserve order. Please try again.'}); }
     try {
       const invoice=await provider(method?'white-label':'invoice',{amount:amountCents/100,currency:'USD',lifetime:60,
