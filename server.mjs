@@ -96,6 +96,11 @@ export function createApp(options = {}) {
       const orig=store[m];
       store[m]=async(...args)=>{
         await restoreSettled;
+        // A write that started before the swap and was waiting on restoreSettled must not
+        // then run against this (now-stale) instance's handle/file — cardsDb may already
+        // point at the post-swap store by the time the await above resolves. Redirect to
+        // whichever store is actually current.
+        if (cardsDb !== store) return cardsDb[m](...args);
         if (restoreState === 'failed') {
           const err = new Error('Cards catalogue sync pending — please retry shortly.');
           err.status = 503;
