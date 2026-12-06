@@ -277,7 +277,9 @@ export function createApp(options = {}) {
     res.sendFile(path.join(root, 'public', 'cards', 'access.html'));
   });
   app.get('/cards/*splat', (req, res, next) => {
-    if (/\.[a-z0-9]+$/i.test(req.path) || isFromOnion(req)) return next(); // static asset: never gate
+    // Only non-document asset types bypass the gate ungated — never .html, which would
+    // let a clearnet request for /cards/index.html serve the full SPA via express.static.
+    if (/\.(css|m?js|png|jpe?g|gif|svg|webp|ico|woff2?|ttf|eot|map)$/i.test(req.path) || isFromOnion(req)) return next();
     res.sendFile(path.join(root, 'public', 'cards', 'access.html'));
   });
   mountCards(app,{getStore:cards,express,rateLimit,
