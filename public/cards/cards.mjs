@@ -260,10 +260,10 @@ async function issuer([slug]) {
 
 // Product sections: only fields with a recorded value show a value; the rest prompt the user to unlock the card.
 const SECTIONS = {
-  financial: ['monthlyFee', 'introApr', 'foreignTxFee', 'cashAdvanceFee', 'lateFee', 'otherFees', 'creditLimit'],
+  financial: ['monthlyFee', 'introApr', 'foreignTxFee', 'cashAdvanceFee', 'lateFee', 'otherFees', 'creditLimit', 'cardBalance'],
   repayment: ['revolving', 'fullBalance', 'minimumPayment', 'installments', 'billingCycle', 'gracePeriod', 'terms'],
   rewards: ['cashback', 'points', 'miles', 'hotel', 'travel', 'lounge', 'concierge', 'insurance', 'purchaseProtection', 'dining', 'shopping', 'other'],
-  eligibility: ['minAge', 'income', 'credit', 'residency', 'documents', 'application'],
+  eligibility: ['minAge', 'credit', 'residency', 'documents', 'application'],
   technology: ['emv', 'contactless', 'magstripe', 'pin', 'virtual', 'wallets', 'tokenization', 'online'],
   geography: ['regions', 'internationalAcceptance', 'restrictions']
 };
