@@ -302,6 +302,16 @@ export function createApp(options = {}) {
       'X-Frame-Options':'DENY', 'Cache-Control':req.path.startsWith('/api/') ? 'no-store' : 'no-cache' });
     next();
   });
+  // The onion hostname must only ever expose the Cards Directory — not the rest of the
+  // storefront (homepage, Discord/Minecraft pages, software catalog, account, admin).
+  // isFromOnion is a hoisted function declaration (defined further below), so it's safe
+  // to call here even though this middleware is registered first.
+  app.use((req, res, next) => {
+    if (!isFromOnion(req)) return next();
+    if (req.path === '/cards' || req.path.startsWith('/cards/') || req.path.startsWith('/api/cards') || req.path === '/api/health') return next();
+    if (req.method === 'GET') return res.redirect('/cards');
+    res.status(404).end();
+  });
   app.post('/api/webhooks/oxapay', express.raw({type:'application/json',limit:'64kb'}), async (req,res) => {
     if (!apiKey || !Buffer.isBuffer(req.body)) return res.status(400).send('Invalid callback');
     const signature = req.get('hmac') ?? '';
