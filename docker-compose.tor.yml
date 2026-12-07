@@ -77,6 +77,14 @@ services:
       # after the address is generated; CARDS_ONION_PROXY_SECRET must match nginx's.
       CARDS_ONION_HOST: ${CARDS_ONION_HOST:-}
       CARDS_ONION_PROXY_SECRET: ${CARDS_ONION_PROXY_SECRET:?set CARDS_ONION_PROXY_SECRET in .env}
+      # Accounts/balance (sign-in, balanceCents) always live in Appwrite regardless of
+      # ORDER_STORE — must point at the same project as the clearnet deployment so a
+      # balance deposited there can actually be spent from the onion Cards Directory.
+      APPWRITE_ENDPOINT: ${APPWRITE_ENDPOINT:-}
+      APPWRITE_PROJECT_ID: ${APPWRITE_PROJECT_ID:-}
+      APPWRITE_API_KEY: ${APPWRITE_API_KEY:-}
+      APPWRITE_DATABASE_ID: ${APPWRITE_DATABASE_ID:-}
+      APPWRITE_ORDERS_COLLECTION_ID: ${APPWRITE_ORDERS_COLLECTION_ID:-}
     expose:
       - "3000"
     healthcheck:
