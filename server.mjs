@@ -387,7 +387,10 @@ export function createApp(options = {}) {
   // Cards checkout — reuses the same OxaPay pipeline as the main storefront.
   app.post('/api/cards/checkout', rateLimit({windowMs:60000,limit:8,standardHeaders:'draft-8',legacyHeaders:false}), express.json({limit:'4kb'}), async(req,res) => {
     if (!apiKey) return res.status(503).json({error:'Payments are temporarily unavailable. Please try again later.'});
-    if (!sandbox && (publicUrl.protocol!=='https:' || /^(localhost|127\.|0\.|10\.|192\.168\.|\[::1\])|\.localhost$|\.local$/i.test(publicUrl.hostname)))
+    // A verified onion request already proved itself (host + nginx's trusted secret) — Tor's
+    // own encryption stands in for TLS there, so the https-only requirement doesn't apply.
+    const onionCheckout = isFromOnion(req);
+    if (!sandbox && !onionCheckout && (publicUrl.protocol!=='https:' || /^(localhost|127\.|0\.|10\.|192\.168\.|\[::1\])|\.localhost$|\.local$/i.test(publicUrl.hostname)))
       return res.status(503).json({error:'Live checkout requires a public HTTPS address.'});
     if (req.get('origin') && req.get('origin') !== publicUrl.origin) return res.status(403).json({error:'Invalid checkout origin.'});
     const {slug, email, payCurrency, network:netId} = req.body ?? {};

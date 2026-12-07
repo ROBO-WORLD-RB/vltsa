@@ -69,8 +69,9 @@ services:
       DATABASE_PATH: /app/storage/orders.sqlite
       SOFTWARE_DATABASE_PATH: /app/storage/software-orders.sqlite
       CARDS_DATABASE_PATH: /app/storage/cards.sqlite
-      PUBLIC_BASE_URL: http://localhost:3000
-      OXAPAY_SANDBOX: "true"
+      PUBLIC_BASE_URL: http://${CARDS_ONION_HOST:-localhost:3000}
+      OXAPAY_SANDBOX: ${OXAPAY_SANDBOX:-true}
+      OXAPAY_MERCHANT_API_KEY: ${OXAPAY_MERCHANT_API_KEY:-}
       ORDER_STORE: sqlite
       # Tor configuration - CARDS_ONION_HOST is populated into .env by deploy-tor.sh
       # after the address is generated; CARDS_ONION_PROXY_SECRET must match nginx's.
