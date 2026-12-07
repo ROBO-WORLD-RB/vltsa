@@ -26,17 +26,17 @@
         <span class="text-2xl mr-8 font-bold font-exo2 tracking-wide" style="text-shadow:0 2px 8px rgba(255, 215, 0, 0.15)"><span class="brand-gold">Vlt</span><span class="text-white">store</span></span>
       </a>
       <div class="hidden md:flex items-center space-x-6 flex-1">
-        <a class="text-gray-300 hover:text-white transition-colors" href="/">Home</a>
-        <a class="text-gray-300 hover:text-white transition-colors" href="/discord">Discord</a>
-        <a class="text-gray-300 hover:text-white transition-colors" href="/minecraft">Minecraft</a>
-        <a class="text-gray-300 hover:text-white transition-colors" href="/hytale">Hytale</a>
-        <a class="text-gray-300 hover:text-white transition-colors" href="/twitter">X / Twitter</a>
-        <a class="text-gray-300 hover:text-white transition-colors" href="/instagram">Instagram</a>
-        <a class="text-gray-300 hover:text-white transition-colors" href="/tiktok">TikTok</a>
-        <a class="text-gray-300 hover:text-white transition-colors" href="/software">Software Catalog</a>
+        <a data-clearnet-only class="text-gray-300 hover:text-white transition-colors" href="/">Home</a>
+        <a data-clearnet-only class="text-gray-300 hover:text-white transition-colors" href="/discord">Discord</a>
+        <a data-clearnet-only class="text-gray-300 hover:text-white transition-colors" href="/minecraft">Minecraft</a>
+        <a data-clearnet-only class="text-gray-300 hover:text-white transition-colors" href="/hytale">Hytale</a>
+        <a data-clearnet-only class="text-gray-300 hover:text-white transition-colors" href="/twitter">X / Twitter</a>
+        <a data-clearnet-only class="text-gray-300 hover:text-white transition-colors" href="/instagram">Instagram</a>
+        <a data-clearnet-only class="text-gray-300 hover:text-white transition-colors" href="/tiktok">TikTok</a>
+        <a data-clearnet-only class="text-gray-300 hover:text-white transition-colors" href="/software">Software Catalog</a>
         <a class="text-gray-300 hover:text-white transition-colors" href="/cards" aria-current="page">Cards</a>
-        <a class="text-gray-300 hover:text-white transition-colors" href="/#reviews">Reviews</a>
-        <a class="text-gray-300 hover:text-white transition-colors" href="/#faq">FAQ</a>
+        <a data-clearnet-only class="text-gray-300 hover:text-white transition-colors" href="/#reviews">Reviews</a>
+        <a data-clearnet-only class="text-gray-300 hover:text-white transition-colors" href="/#faq">FAQ</a>
       </div>
       <a class="sw-nav-cart" href="/cards/collection">Collection<span id="nav-cards-count" class="sw-cart-count" hidden></span></a>
       <div class="md:hidden ml-auto">
@@ -47,11 +47,21 @@
     </div>
   </div>
   <div id="mobile-menu" hidden>
-    <a href="/">Home</a><a href="/discord">Discord</a><a href="/minecraft">Minecraft</a><a href="/hytale">Hytale</a>
-    <a href="/twitter">X / Twitter</a><a href="/instagram">Instagram</a><a href="/tiktok">TikTok</a>
-    <a href="/software">Software Catalog</a><a href="/cards">Cards</a><a href="/cart">Cart</a><a href="/#reviews">Reviews</a><a href="/#faq">FAQ</a>
+    <a data-clearnet-only href="/">Home</a><a data-clearnet-only href="/discord">Discord</a><a data-clearnet-only href="/minecraft">Minecraft</a><a data-clearnet-only href="/hytale">Hytale</a>
+    <a data-clearnet-only href="/twitter">X / Twitter</a><a data-clearnet-only href="/instagram">Instagram</a><a data-clearnet-only href="/tiktok">TikTok</a>
+    <a data-clearnet-only href="/software">Software Catalog</a><a href="/cards">Cards</a><a data-clearnet-only href="/cart">Cart</a><a data-clearnet-only href="/#reviews">Reviews</a><a data-clearnet-only href="/#faq">FAQ</a>
   </div>
 </nav>
+<script>
+  // The onion hidden service must show only the Cards Directory — the rest of the
+  // storefront nav is dead weight there (those routes are gated server-side anyway).
+  // Hostname is the one thing this static page can check client-side with no server
+  // involvement, so it runs synchronously, before paint, to avoid a flash of full nav.
+  if (location.hostname.endsWith('.onion')) {
+    document.querySelectorAll('[data-clearnet-only]').forEach(function (el) { el.remove(); });
+    document.querySelectorAll('a[href="/"]').forEach(function (el) { el.setAttribute('href', '/cards'); });
+  }
+</script>
 <main id="main" class="sw-main">
   <nav class="cd-subnav" aria-label="Cards sections" id="cd-subnav"></nav>
   <div id="cd-app" class="sw-wrap cd-app" aria-live="polite"><div class="cd-skel" style="height:240px"></div></div>
