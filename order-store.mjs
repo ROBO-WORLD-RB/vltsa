@@ -84,16 +84,24 @@ export function appwriteAccountStore(config={}) {
     // the same accounts table — can otherwise both read the same stale balance and both
     // pass a sufficiency check before either writes). minResult guards against going
     // negative (a debit whose balance check raced and lost should fail, not overdraw).
+    // The transaction only staves off writing on top of a row another transaction already
+    // changed — Appwrite detects that at commit time (409) rather than preventing the
+    // concurrent read, so (like every other mutate() in this file) a losing transaction
+    // must retry against the now-current balance, not surface a conflict as "insufficient".
     async adjustBalance(email, deltaCents, { minResult = 0 } = {}) {
-      return base.transaction(async tx => {
-        const user = await this.getUser(email, tx);
-        if (!user) return { ok: false, reason: 'no-user' };
-        const next = (user.balanceCents || 0) + deltaCents;
-        if (next < minResult) return { ok: false, reason: 'insufficient', user };
-        const updated = { ...user, balanceCents: next };
-        await this.upsertUser(updated, tx);
-        return { ok: true, user: updated };
-      });
+      for (let attempt = 0; attempt < 4; attempt++) {
+        try {
+          return await base.transaction(async tx => {
+            const user = await this.getUser(email, tx);
+            if (!user) return { ok: false, reason: 'no-user' };
+            const next = (user.balanceCents || 0) + deltaCents;
+            if (next < minResult) return { ok: false, reason: 'insufficient', user };
+            const updated = { ...user, balanceCents: next };
+            await this.upsertUser(updated, tx);
+            return { ok: true, user: updated };
+          });
+        } catch (e) { if (e.status !== 409 || attempt === 3) throw e; }
+      }
     },
     async listUsers() {
       const params = new URLSearchParams();
