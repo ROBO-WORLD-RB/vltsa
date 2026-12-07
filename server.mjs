@@ -308,7 +308,12 @@ export function createApp(options = {}) {
   // to call here even though this middleware is registered first.
   app.use((req, res, next) => {
     if (!isFromOnion(req)) return next();
-    if (req.path === '/cards' || req.path.startsWith('/cards/') || req.path.startsWith('/api/cards') || req.path === '/api/health') return next();
+    // The Cards page pulls shared stylesheets/scripts that live outside /cards/ (store.css,
+    // payments.css, software.css, bundler-hashed /assets/*.css) — harmless to serve (static,
+    // no page content or data), so any static asset passes regardless of path; only actual
+    // page/API routes are restricted to the /cards and /api/cards prefixes.
+    const isStaticAsset = /\.(css|m?js|png|jpe?g|gif|svg|webp|ico|woff2?|ttf|eot|map)$/i.test(req.path);
+    if (isStaticAsset || req.path === '/cards' || req.path.startsWith('/cards/') || req.path.startsWith('/api/cards') || req.path === '/api/health') return next();
     if (req.method === 'GET') return res.redirect('/cards');
     res.status(404).end();
   });
