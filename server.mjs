@@ -425,20 +425,23 @@ export function createApp(options = {}) {
       try {
         await store.reserve({id,token,product_id:`card:${card.slug}:${id}`,name:label,amount_cents:amountCents,email,status:'creating',created_at:Date.now(),payment_type:'balance',track_id:'balance:'+id,payment_url:null,payment_details:null,expires_at:null,paid_at:null});
       } catch { return res.status(409).json({error:'Unable to reserve order. Please try again.'}); }
-      try {
-        const fresh = await accounts().getUser(session.sub);
-        if (!fresh || (fresh.balanceCents||0) < amountCents) {
-          await store.mutate(id,c=>({...c,status:'failed'})).catch(()=>{});
-          return res.status(409).json({error:'Insufficient balance.'});
-        }
-        fresh.balanceCents -= amountCents;
-        await accounts().upsertUser(fresh);
-        await accounts().createDeposit({id:randomUUID(),email:fresh.email,amountCents,
-          note:`Card purchase (balance): ${label}`, method:'cards-balance-debit', status:'credited',
-          ip:null,country:null,createdAt:Date.now(),resolvedAt:Date.now(),resolvedBy:'cards-checkout'});
-      } catch {
+      const debited = await withUserLock(session.sub, async () => {
+        try {
+          const fresh = await accounts().getUser(session.sub);
+          if (!fresh || (fresh.balanceCents||0) < amountCents) return false;
+          fresh.balanceCents -= amountCents;
+          await accounts().upsertUser(fresh);
+          await accounts().createDeposit({id:randomUUID(),email:fresh.email,amountCents,
+            note:`Card purchase (balance): ${label}`, method:'cards-balance-debit', status:'credited',
+            ip:null,country:null,createdAt:Date.now(),resolvedAt:Date.now(),resolvedBy:'cards-checkout'});
+          return true;
+        } catch { return 'error'; }
+      });
+      if (debited !== true) {
         await store.mutate(id,c=>({...c,status:'failed'})).catch(()=>{});
-        return res.status(503).json({error:'Could not charge balance. Please try again.'});
+        return debited === 'error'
+          ? res.status(503).json({error:'Could not charge balance. Please try again.'})
+          : res.status(409).json({error:'Insufficient balance.'});
       }
       const saved = await store.mutate(id,c=>({...c,status:'paid',paid_at:Date.now()}));
       return res.status(201).json(publicOrder(saved));
@@ -725,6 +728,18 @@ export function createApp(options = {}) {
     try { return await next; }
     finally { if (depositLocks.get(depositId) === next) depositLocks.delete(depositId); }
   }
+  // shortcut: same in-process-only caveat as withDepositLock, but keyed per user so every
+  // balance mutation for that user (card-balance debit, deposit credit, admin adjust) is
+  // serialized against the others, closing the read-check-write race between them.
+  const userLocks = new Map();
+  async function withUserLock(email, work) {
+    const key = email.toLowerCase().trim();
+    const previous = userLocks.get(key) ?? Promise.resolve();
+    const next = previous.catch(() => {}).then(work);
+    userLocks.set(key, next);
+    try { return await next; }
+    finally { if (userLocks.get(key) === next) userLocks.delete(key); }
+  }
   async function reconcileDeposit(deposit, trackId = deposit.track_id) {
     const info = await provider(encodeURIComponent(trackId));
     if (String(info.track_id) !== String(trackId) || info.order_id !== 'deposit:' + deposit.id ||
@@ -740,10 +755,12 @@ export function createApp(options = {}) {
       if (!latest) throw new Error('Deposit not found');
       if (latest.status === 'credited' || latest.status === 'rejected') return latest;
       if (next === 'credited') {
-        const user = await accounts().getUser(latest.email);
-        if (!user) throw new Error('User no longer exists');
-        user.balanceCents = (user.balanceCents || 0) + (latest.amountCents || 0);
-        await accounts().upsertUser(user);
+        await withUserLock(latest.email, async () => {
+          const user = await accounts().getUser(latest.email);
+          if (!user) throw new Error('User no longer exists');
+          user.balanceCents = (user.balanceCents || 0) + (latest.amountCents || 0);
+          await accounts().upsertUser(user);
+        });
       }
       latest.status = next;
       if (next === 'credited') { latest.resolvedAt = Date.now(); latest.resolvedBy = 'oxapay'; }
@@ -890,10 +907,14 @@ export function createApp(options = {}) {
         const deposit = await accounts().getDeposit(req.params.id);
         if (!deposit) return { status: 404, error: 'Deposit not found.' };
         if (!RESOLVABLE.includes(deposit.status)) return { status: 409, error: 'Deposit already resolved.' };
-        const user = await accounts().getUser(deposit.email);
-        if (!user) return { status: 409, error: 'User no longer exists.' };
-        user.balanceCents = (user.balanceCents || 0) + (deposit.amountCents || 0);
-        await accounts().upsertUser(user);
+        const credited = await withUserLock(deposit.email, async () => {
+          const user = await accounts().getUser(deposit.email);
+          if (!user) return false;
+          user.balanceCents = (user.balanceCents || 0) + (deposit.amountCents || 0);
+          await accounts().upsertUser(user);
+          return true;
+        });
+        if (!credited) return { status: 409, error: 'User no longer exists.' };
         deposit.status = 'credited';
         deposit.resolvedAt = Date.now();
         deposit.resolvedBy = adminEmail;
@@ -929,17 +950,21 @@ export function createApp(options = {}) {
       return res.status(400).json({ error: 'Enter an amount.' });
     try {
       const normalized = email.toLowerCase().trim();
-      const user = await accounts().getUser(normalized);
-      if (!user) return res.status(404).json({ error: 'User not found.' });
-      user.balanceCents = Math.max(0, (user.balanceCents || 0) + amount);
-      await accounts().upsertUser(user);
+      const newBalance = await withUserLock(normalized, async () => {
+        const user = await accounts().getUser(normalized);
+        if (!user) return undefined;
+        user.balanceCents = Math.max(0, (user.balanceCents || 0) + amount);
+        await accounts().upsertUser(user);
+        return user.balanceCents;
+      });
+      if (newBalance === undefined) return res.status(404).json({ error: 'User not found.' });
       const id = randomUUID();
       await accounts().createDeposit({ id, email: normalized, amountCents: Math.abs(amount),
         note: typeof note === 'string' ? note.slice(0, 500) : '',
         method: 'admin-' + (amount >= 0 ? 'credit' : 'debit'),
         status: 'credited', ip: null, country: null,
         createdAt: Date.now(), resolvedAt: Date.now(), resolvedBy: adminEmail });
-      res.json({ ok: true, balanceCents: user.balanceCents });
+      res.json({ ok: true, balanceCents: newBalance });
     } catch (e) { console.error('[admin credit]', e.status, (e.message ?? '').slice(0, 200)); res.status(503).json({ error: 'Could not credit.' }); }
   });
   app.get('/api/diagnostics', async (req,res) => {
