@@ -19,13 +19,13 @@ async function api(path, opt = {}) {
 const qstr = o => { const p = new URLSearchParams(); for (const [k, v] of Object.entries(o)) for (const x of [].concat(v)) if (x !== '' && x != null) p.append(k, x); return p.toString(); };
 
 // ---- state: guests persist in localStorage, signed-in users in the existing backend ----
-const S = { user: null, col: new Set(), wish: new Set(), compare: [], comparisons: [], meta: null };
+const S = { user: null, balanceCents: 0, col: new Set(), wish: new Set(), compare: [], comparisons: [], meta: null };
 const readLocal = () => { try { return { collection: [], wishlist: [], compare: [], recent: [], comparisons: [], ...JSON.parse(localStorage.getItem(KEY)) }; } catch { return { collection: [], wishlist: [], compare: [], recent: [], comparisons: [] }; } };
 function writeLocal(patch) { try { localStorage.setItem(KEY, JSON.stringify({ ...readLocal(), ...patch })); } catch { /* storage full or blocked */ } }
 const persistGuest = () => { if (!S.user) writeLocal({ collection: [...S.col], wishlist: [...S.wish], comparisons: S.comparisons }); };
 
 async function loadState() {
-  try { S.user = (await api('/api/me')).email; } catch { S.user = null; }
+  try { const me = await api('/api/me'); S.user = me.email; S.balanceCents = me.balanceCents ?? 0; } catch { S.user = null; S.balanceCents = 0; }
   const local = readLocal();
   S.compare = local.compare.slice(0, MAX_COMPARE);
   if (S.user) {
@@ -101,7 +101,16 @@ function ensureCheckoutModal() {
     <label>Your email address<input type="email" id="cd-checkout-email" name="email" required placeholder="you@example.com" autocomplete="email"></label>
     <div class="cd-actions" style="margin-top:16px">
       <button class="cd-btn cd-btn-primary" type="submit" id="cd-checkout-submit">Pay Now</button>
+      <button class="cd-btn" type="button" id="cd-checkout-balance" hidden>Pay with balance</button>
       <button class="cd-btn cd-btn-quiet" type="button" id="cd-checkout-cancel">Cancel</button>
+    </div>
+    <div id="cd-checkout-signin" hidden style="margin-top:12px;padding-top:12px;border-top:1px solid var(--cd-border,#2a2a3a)">
+      <p class="cd-muted" style="margin-bottom:8px">Already have a Vltstore balance? Sign in to pay with it.</p>
+      <label>Email<input type="email" id="cd-si-email" autocomplete="email"></label>
+      <label>Password<input type="password" id="cd-si-password" autocomplete="current-password"></label>
+      <div class="cd-actions" style="margin-top:8px">
+        <button class="cd-btn" type="button" id="cd-si-submit">Sign in</button>
+      </div>
     </div>
     <p id="cd-checkout-err" class="cd-error" hidden></p>
   </form>`;
@@ -118,27 +127,72 @@ function ensureCheckoutModal() {
       const res = await api('/api/cards/checkout', { method: 'POST', body: JSON.stringify({ slug, email }) });
       d.close();
       if (res.paymentUrl) { location.href = res.paymentUrl; }
-      else { toast('Order placed.', '/cards/order?token=' + res.token, 'View order'); }
+      else { location.href = '/cards/order?token=' + res.token; }
     } catch (ex) {
       err.textContent = ex.message || 'Checkout failed. Please try again.';
       err.hidden = false;
       btn.disabled = false; btn.textContent = 'Pay Now';
     }
   });
+  document.getElementById('cd-checkout-balance').addEventListener('click', async () => {
+    const balBtn = document.getElementById('cd-checkout-balance');
+    const err = document.getElementById('cd-checkout-err');
+    const slug = d.dataset.slug;
+    balBtn.disabled = true; balBtn.textContent = 'Processing…'; err.hidden = true;
+    try {
+      const res = await api('/api/cards/checkout', { method: 'POST', body: JSON.stringify({ slug, email: S.user, useBalance: true }) });
+      d.close();
+      location.href = '/cards/order?token=' + res.token;
+    } catch (ex) {
+      err.textContent = ex.message || 'Could not pay with balance. Please try again.';
+      err.hidden = false;
+      balBtn.disabled = false; balBtn.textContent = 'Pay with balance';
+    }
+  });
+  document.getElementById('cd-si-submit').addEventListener('click', async () => {
+    const siBtn = document.getElementById('cd-si-submit');
+    const err = document.getElementById('cd-checkout-err');
+    const email = document.getElementById('cd-si-email').value.trim();
+    const password = document.getElementById('cd-si-password').value;
+    siBtn.disabled = true; siBtn.textContent = 'Signing in…'; err.hidden = true;
+    try {
+      const res = await api('/api/auth/signin', { method: 'POST', body: JSON.stringify({ email, password }) });
+      S.user = res.email; S.balanceCents = res.balanceCents ?? 0;
+      document.getElementById('cd-checkout-email').value = S.user;
+      updateCheckoutBalanceOption(d);
+    } catch (ex) {
+      err.textContent = ex.message || 'Sign-in failed. Please try again.';
+      err.hidden = false;
+    } finally {
+      siBtn.disabled = false; siBtn.textContent = 'Sign in';
+    }
+  });
+}
+
+function updateCheckoutBalanceOption(d) {
+  const feeCents = Number(d.dataset.fee || 0);
+  const balBtn = document.getElementById('cd-checkout-balance');
+  const signinBox = document.getElementById('cd-checkout-signin');
+  const canUseBalance = feeCents > 0 && S.user && S.balanceCents >= feeCents;
+  balBtn.hidden = !canUseBalance;
+  signinBox.hidden = !(feeCents > 0 && !S.user);
+  if (canUseBalance) { balBtn.disabled = false; balBtn.textContent = `Pay with balance ($${(S.balanceCents / 100).toLocaleString(undefined, { minimumFractionDigits: 2 })} available)`; }
 }
 
 function openCheckoutModal(slug, name, feeCents) {
   ensureCheckoutModal();
   const d = document.getElementById('cd-checkout-modal');
   d.dataset.slug = slug;
+  d.dataset.fee = feeCents;
   document.getElementById('cd-checkout-title').textContent = name;
   document.getElementById('cd-checkout-desc').textContent = feeCents > 0
     ? `Annual fee: $${(feeCents / 100).toLocaleString(undefined, { minimumFractionDigits: feeCents % 100 ? 2 : 0 })} · You will be redirected to complete payment.`
     : 'No annual fee — confirm your email to proceed.';
   const btn = document.getElementById('cd-checkout-submit');
   btn.disabled = false; btn.textContent = feeCents > 0 ? 'Pay Now' : 'Apply Free';
-  document.getElementById('cd-checkout-email').value = '';
+  document.getElementById('cd-checkout-email').value = S.user || '';
   document.getElementById('cd-checkout-err').hidden = true;
+  updateCheckoutBalanceOption(d);
   d.showModal();
 }
 function productCard(p, extra) {

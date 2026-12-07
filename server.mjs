@@ -315,7 +315,12 @@ export function createApp(options = {}) {
     const SHARED_ASSETS = new Set(['/store.css', '/payments.css', '/software.css']);
     const isSharedAsset = (req.method === 'GET' || req.method === 'HEAD') && !req.path.includes('..')
       && (SHARED_ASSETS.has(req.path) || /^\/assets\//.test(req.path));
-    if (isSharedAsset || req.path === '/cards' || req.path.startsWith('/cards/') || req.path.startsWith('/api/cards') || req.path === '/api/health') return next();
+    // A visitor who deposited balance on the clearnet site needs some way to spend it here —
+    // without sign-in the onion Cards Directory could never offer a "pay with balance" option.
+    // Only sign-in/out and the identity check pass; account management (deposits, profile)
+    // stays blocked since OxaPay's webhook can't reach this host anyway.
+    const AUTH_PATHS = new Set(['/api/me', '/api/auth/signin', '/api/auth/signout']);
+    if (isSharedAsset || req.path === '/cards' || req.path.startsWith('/cards/') || req.path.startsWith('/api/cards') || req.path === '/api/health' || AUTH_PATHS.has(req.path)) return next();
     if (req.method === 'GET') return res.redirect('/cards');
     res.status(404).end();
   });
@@ -400,12 +405,44 @@ export function createApp(options = {}) {
     if (!sandbox && !onionCheckout && (publicUrl.protocol!=='https:' || /^(localhost|127\.|0\.|10\.|192\.168\.|\[::1\])|\.localhost$|\.local$/i.test(publicUrl.hostname)))
       return res.status(503).json({error:'Live checkout requires a public HTTPS address.'});
     if (req.get('origin') && req.get('origin') !== publicUrl.origin) return res.status(403).json({error:'Invalid checkout origin.'});
-    const {slug, email, payCurrency, network:netId} = req.body ?? {};
+    const {slug, email, payCurrency, network:netId, useBalance} = req.body ?? {};
     if (typeof slug!=='string' || typeof email!=='string' || email.length>254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
       return res.status(400).json({error:'Select a card and enter a valid email address.'});
     const card = cards().productBySlug(slug);
     if (!card) return res.status(404).json({error:'Card not found.'});
     const amountCents = card.annual_fee_cents > 0 ? card.annual_fee_cents : 1000;
+    // Paying from the site's own account balance needs no OxaPay round-trip at all — it's an
+    // internal transfer, settled the instant the debit succeeds, which also makes it the only
+    // checkout path that works from the onion address (OxaPay's redirect/webhook can't reach it).
+    if (useBalance === true) {
+      const session = verifySession(parseCookies(req).vlt_session);
+      if (!session || session.sub !== email.toLowerCase().trim())
+        return res.status(401).json({error:'Sign in to pay with your balance.'});
+      const user = await accounts().getUser(session.sub);
+      if (!user || (user.balanceCents||0) < amountCents) return res.status(409).json({error:'Insufficient balance.'});
+      const id=randomUUID(), token=randomBytes(32).toString('hex');
+      const label=`${card.name} — Annual Fee`;
+      try {
+        await store.reserve({id,token,product_id:`card:${card.slug}:${id}`,name:label,amount_cents:amountCents,email,status:'creating',created_at:Date.now(),payment_type:'balance',track_id:'balance:'+id,payment_url:null,payment_details:null,expires_at:null,paid_at:null});
+      } catch { return res.status(409).json({error:'Unable to reserve order. Please try again.'}); }
+      try {
+        const fresh = await accounts().getUser(session.sub);
+        if (!fresh || (fresh.balanceCents||0) < amountCents) {
+          await store.mutate(id,c=>({...c,status:'failed'})).catch(()=>{});
+          return res.status(409).json({error:'Insufficient balance.'});
+        }
+        fresh.balanceCents -= amountCents;
+        await accounts().upsertUser(fresh);
+        await accounts().createDeposit({id:randomUUID(),email:fresh.email,amountCents,
+          note:`Card purchase (balance): ${label}`, method:'cards-balance-debit', status:'credited',
+          ip:null,country:null,createdAt:Date.now(),resolvedAt:Date.now(),resolvedBy:'cards-checkout'});
+      } catch {
+        await store.mutate(id,c=>({...c,status:'failed'})).catch(()=>{});
+        return res.status(503).json({error:'Could not charge balance. Please try again.'});
+      }
+      const saved = await store.mutate(id,c=>({...c,status:'paid',paid_at:Date.now()}));
+      return res.status(201).json(publicOrder(saved));
+    }
     let method, selectedNetwork;
     if (payCurrency!==undefined) {
       if (typeof payCurrency!=='string'||typeof netId!=='string') return res.status(400).json({error:'Select a cryptocurrency and network.'});
