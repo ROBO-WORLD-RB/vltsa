@@ -312,8 +312,10 @@ export function createApp(options = {}) {
     // payments.css, software.css, bundler-hashed /assets/*.css) — harmless to serve (static,
     // no page content or data), so any static asset passes regardless of path; only actual
     // page/API routes are restricted to the /cards and /api/cards prefixes.
-    const isStaticAsset = /\.(css|m?js|png|jpe?g|gif|svg|webp|ico|woff2?|ttf|eot|map)$/i.test(req.path);
-    if (isStaticAsset || req.path === '/cards' || req.path.startsWith('/cards/') || req.path.startsWith('/api/cards') || req.path === '/api/health') return next();
+    const SHARED_ASSETS = new Set(['/store.css', '/payments.css', '/software.css']);
+    const isSharedAsset = (req.method === 'GET' || req.method === 'HEAD') && !req.path.includes('..')
+      && (SHARED_ASSETS.has(req.path) || /^\/assets\//.test(req.path));
+    if (isSharedAsset || req.path === '/cards' || req.path.startsWith('/cards/') || req.path.startsWith('/api/cards') || req.path === '/api/health') return next();
     if (req.method === 'GET') return res.redirect('/cards');
     res.status(404).end();
   });
