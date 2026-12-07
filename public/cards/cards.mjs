@@ -12,8 +12,12 @@ const NA = '<span class="cd-undisclosed">🔒 Unlock card to view full details</
 
 async function api(path, opt = {}) {
   const r = await fetch(path, { credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, ...opt });
-  const body = await r.json().catch(() => ({}));
-  if (!r.ok) throw Object.assign(new Error(body.error || 'Request failed.'), { status: r.status });
+  // A gate/redirect upstream (e.g. the onion host's path allowlist) can land on an HTML
+  // page with a 200 status; parsing that as JSON silently yields {} instead of throwing,
+  // which then renders as bogus blank/undefined fields rather than a visible error.
+  const isJson = (r.headers.get('content-type') || '').includes('application/json');
+  const body = isJson ? await r.json().catch(() => ({})) : {};
+  if (!r.ok || !isJson) throw Object.assign(new Error(body.error || 'Request failed.'), { status: r.ok ? 502 : r.status });
   return body;
 }
 const qstr = o => { const p = new URLSearchParams(); for (const [k, v] of Object.entries(o)) for (const x of [].concat(v)) if (x !== '' && x != null) p.append(k, x); return p.toString(); };

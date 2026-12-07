@@ -325,7 +325,13 @@ export function createApp(options = {}) {
     // Only sign-in/out and the identity check pass; account management (deposits, profile)
     // stays blocked since OxaPay's webhook can't reach this host anyway.
     const AUTH_PATHS = new Set(['/api/me', '/api/auth/signin', '/api/auth/signout']);
-    if (isSharedAsset || req.path === '/cards' || req.path.startsWith('/cards/') || req.path.startsWith('/api/cards') || req.path === '/api/health' || AUTH_PATHS.has(req.path)) return next();
+    // /api/orders/:token is a separate top-level route (shared with the main storefront),
+    // not under /api/cards, but /cards/order?token=... (allowed above) polls it for status —
+    // without this, that fetch gets redirected to /cards, fetch follows it, and the resulting
+    // HTML silently parses as "{}" (order.status undefined) instead of throwing, rendering a
+    // bogus "Order undefined" for what was actually a successfully paid order. Tokens are
+    // opaque random bytes, so allowing lookups by token here doesn't expose anything else.
+    if (isSharedAsset || req.path === '/cards' || req.path.startsWith('/cards/') || req.path.startsWith('/api/cards') || req.path === '/api/health' || AUTH_PATHS.has(req.path) || /^\/api\/orders\/[a-f0-9]{64}(\/qr\.svg)?$/.test(req.path)) return next();
     if (req.method === 'GET') return res.redirect('/cards');
     res.status(404).end();
   });
