@@ -419,14 +419,7 @@ async function dashboard() {
 
 async function admin() { return (await import('/cards/cards-admin.mjs')).render(app, { api, esc }); }
 
-async function orderPage() {
-  const token = new URLSearchParams(location.search).get('token');
-  if (!token) return empty('No order', 'No order token supplied.', '/cards', 'Browse cards');
-  let order;
-  try { order = await api('/api/orders/' + encodeURIComponent(token)); } catch (e) {
-    return e.status === 404 ? empty('Order not found', 'That order could not be found. It may have expired.', '/cards', 'Browse cards')
-      : `<div class="cd-error">Could not load order. ${esc(e.message)}</div>`;
-  }
+function renderOrder(order) {
   const paid = order.status === 'paid' || order.status === 'complete';
   const pending = order.status === 'pending' || order.status === 'waiting';
   const icon = paid ? '✓' : pending ? '⏳' : '✗';
@@ -437,10 +430,42 @@ async function orderPage() {
     <p class="cd-lede">${paid ? 'Your card application has been received.' : pending ? 'Complete payment to confirm your application.' : 'Something went wrong with this order.'}</p>
     ${order.name ? `<p><strong>${esc(order.name)}</strong></p>` : ''}
     ${order.amountCents ? `<p class="cd-muted">Amount: ${(order.amountCents / 100).toLocaleString(undefined, { style: 'currency', currency: order.currency || 'USD' })}</p>` : ''}
+    ${pending ? `<p class="cd-muted" style="margin-top:4px">Checking for payment confirmation...</p>` : ''}
     ${pending && order.paymentUrl ? `<p style="margin-top:16px"><a class="cd-btn cd-btn-primary" href="${esc(order.paymentUrl)}">Complete payment</a></p>` : ''}
     ${paid ? fulfillmentProgress(order.paidAt) : ''}
     <p style="margin-top:20px"><a class="cd-btn cd-btn-quiet" href="/cards">Back to Cards</a></p>
   </div>`;
+}
+
+// Payment confirmation can take a while (crypto confirmations, and the onion address
+// can't receive OxaPay's webhook at all — see /api/webhooks/oxapay — so the order page is
+// the only thing actively re-checking). Without this, a paying customer would be stuck on
+// "Awaiting payment" forever unless they manually reload. orderPollGen invalidates any poll
+// left over from a previous visit to this page once the router navigates elsewhere.
+let orderPollGen = 0;
+async function orderPage() {
+  const token = new URLSearchParams(location.search).get('token');
+  if (!token) return empty('No order', 'No order token supplied.', '/cards', 'Browse cards');
+  let order;
+  try { order = await api('/api/orders/' + encodeURIComponent(token)); } catch (e) {
+    return e.status === 404 ? empty('Order not found', 'That order could not be found. It may have expired.', '/cards', 'Browse cards')
+      : `<div class="cd-error">Could not load order. ${esc(e.message)}</div>`;
+  }
+  const myGen = ++orderPollGen;
+  const settled = s => ['paid', 'complete', 'expired', 'failed', 'refunded'].includes(s);
+  if (!settled(order.status)) {
+    const poll = () => setTimeout(async () => {
+      if (orderPollGen !== myGen) return; // navigated away, stop
+      let fresh;
+      try { fresh = await api('/api/orders/' + encodeURIComponent(token)); } catch { return poll(); }
+      if (orderPollGen !== myGen) return;
+      const container = app.querySelector('.cd-panel')?.parentElement ?? app;
+      container.innerHTML = renderOrder(fresh);
+      if (!settled(fresh.status)) poll();
+    }, 5000);
+    poll();
+  }
+  return renderOrder(order);
 }
 
 // Cosmetic time-based progress, not backed by a real fulfilment status machine (unlike

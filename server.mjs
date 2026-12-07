@@ -388,11 +388,11 @@ export function createApp(options = {}) {
     if (/\.(css|m?js|png|jpe?g|gif|svg|webp|ico|woff2?|ttf|eot|map)$/i.test(req.path) || isFromOnion(req)) return next();
     res.sendFile(path.join(root, 'public', 'cards', 'access.html'));
   });
-  mountCards(app,{getStore:cards,express,rateLimit,
+  mountCards(app,{getStore:cards,express,rateLimit,isFromOnion,
     userOf:req=>verifySession(parseCookies(req).vlt_session)?.sub??null,
     isAdmin:adminSessionOk,adminActor:()=>adminEmail});
   // Cards checkout — reuses the same OxaPay pipeline as the main storefront.
-  app.post('/api/cards/checkout', rateLimit({windowMs:60000,limit:8,standardHeaders:'draft-8',legacyHeaders:false}), express.json({limit:'4kb'}), async(req,res) => {
+  app.post('/api/cards/checkout', rateLimit({windowMs:60000,limit:req=>isFromOnion(req)?64:8,standardHeaders:'draft-8',legacyHeaders:false}), express.json({limit:'4kb'}), async(req,res) => {
     if (!apiKey) return res.status(503).json({error:'Payments are temporarily unavailable. Please try again later.'});
     // A verified onion request already proved itself (host + nginx's trusted secret) — Tor's
     // own encryption stands in for TLS there, so the https-only requirement doesn't apply.
@@ -532,7 +532,7 @@ export function createApp(options = {}) {
     try{res.type('svg').send(await QRCode.toString(JSON.parse(order.payment_details).address,{type:'svg',margin:2,width:240,errorCorrectionLevel:'M'}));}
     catch{res.status(503).end();}
   });
-  app.get('/api/orders/:token', rateLimit({windowMs:60000,limit:90,standardHeaders:'draft-8',legacyHeaders:false}), async(req,res) => {
+  app.get('/api/orders/:token', rateLimit({windowMs:60000,limit:req=>isFromOnion(req)?900:90,standardHeaders:'draft-8',legacyHeaders:false}), async(req,res) => {
     if (!/^[a-f0-9]{64}$/.test(req.params.token)) return res.status(404).json({error:'Order not found.'});
     let order = await store.byToken(req.params.token);
     if (!order) return res.status(404).json({error:'Order not found.'});

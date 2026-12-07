@@ -1,8 +1,13 @@
 // Express routes for the Cards Directory. Mounted by createApp before the global 8 KB JSON parser
 // because admin product bodies carry JSON sections and need their own limit.
-export function mountCards(app, { getStore, express, rateLimit, userOf, isAdmin, adminActor }) {
+export function mountCards(app, { getStore, express, rateLimit, userOf, isAdmin, adminActor, isFromOnion = () => false }) {
   const json = express.json({ limit: '64kb' });
-  const limiter = (limit) => rateLimit({ windowMs: 60000, limit, standardHeaders: 'draft-8', legacyHeaders: false });
+  // Every visitor to a Tor hidden service arrives through Tor's own local process, so they
+  // all share one apparent source IP — an IP-keyed limit that's reasonable per real-world
+  // visitor on the clearnet becomes a limit shared by every concurrent onion visitor
+  // combined. Scale it up well above what one legitimate user needs there, since it can no
+  // longer tell users apart; clearnet traffic keeps the original, meaningful limit.
+  const limiter = (limit, onionLimit = limit * 20) => rateLimit({ windowMs: 60000, limit: req => isFromOnion(req) ? onionLimit : limit, standardHeaders: 'draft-8', legacyHeaders: false });
   const readLimit = limiter(240), writeLimit = limiter(60);
   const wrap = fn => async (req, res) => {
     try { await fn(req, res); } catch (e) {
