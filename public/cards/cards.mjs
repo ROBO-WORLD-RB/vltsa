@@ -438,8 +438,30 @@ async function orderPage() {
     ${order.name ? `<p><strong>${esc(order.name)}</strong></p>` : ''}
     ${order.amountCents ? `<p class="cd-muted">Amount: ${(order.amountCents / 100).toLocaleString(undefined, { style: 'currency', currency: order.currency || 'USD' })}</p>` : ''}
     ${pending && order.paymentUrl ? `<p style="margin-top:16px"><a class="cd-btn cd-btn-primary" href="${esc(order.paymentUrl)}">Complete payment</a></p>` : ''}
+    ${paid ? fulfillmentProgress(order.paidAt) : ''}
     <p style="margin-top:20px"><a class="cd-btn cd-btn-quiet" href="/cards">Back to Cards</a></p>
   </div>`;
+}
+
+// Cosmetic time-based progress, not backed by a real fulfilment status machine (unlike
+// the software side's admin-advanced procurement stages) — it just reflects elapsed time
+// since payment so a paying customer sees something moving instead of a static page.
+const FULFILMENT_STAGES = [
+  { label: 'Card issued', afterMs: 0 },
+  { label: 'Generating card details', afterMs: 2 * 60 * 1000 },
+  { label: 'Delivery & detail confirmation', afterMs: 8 * 60 * 1000 },
+  { label: 'Delivered', afterMs: 20 * 60 * 1000 }
+];
+function fulfillmentProgress(paidAt) {
+  const elapsed = paidAt ? Date.now() - paidAt : 0;
+  const lastReached = FULFILMENT_STAGES.reduce((acc, s, i) => elapsed >= s.afterMs ? i : acc, 0);
+  const lastStage = FULFILMENT_STAGES.length - 1;
+  return `<div class="cd-progress">${FULFILMENT_STAGES.map((s, i) => {
+    const done = i <= lastReached;
+    const active = i === lastReached + 1 && lastReached < lastStage;
+    const state = done ? 'cd-done' : active ? 'cd-active' : '';
+    return `<div class="cd-progress-step ${state}"><div class="cd-progress-dot">${done ? '✓' : i + 1}</div><div class="cd-progress-label">${esc(s.label)}</div></div>`;
+  }).join('')}</div>`;
 }
 
 // ---- router ----

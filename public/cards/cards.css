@@ -95,3 +95,13 @@ a.cd-panel{display:block;transition:border-color .2s,transform .2s}a.cd-panel:ho
 #cd-checkout-modal label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#aab4c5;margin-top:18px}
 #cd-checkout-modal input[type=email]{background:#081020;border:1px solid #ffffff26;border-radius:8px;padding:10px 12px;color:#e5e7eb;font-size:15px;width:100%;box-sizing:border-box}
 #cd-checkout-modal input[type=email]:focus{outline:2px solid #f59e0b;border-color:transparent}
+
+.cd-progress{display:flex;align-items:flex-start;gap:0;margin:24px 0}
+.cd-progress-step{flex:1;text-align:center;position:relative}
+.cd-progress-step:not(:last-child)::after{content:"";position:absolute;top:13px;left:50%;width:100%;height:2px;background:#ffffff1f;z-index:0}
+.cd-progress-step.cd-done:not(:last-child)::after{background:#fbbf24}
+.cd-progress-dot{width:26px;height:26px;border-radius:50%;background:#0d1628;border:2px solid #ffffff2a;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;position:relative;z-index:1;font-size:12px;font-weight:700;color:#8f9bb0}
+.cd-progress-step.cd-done .cd-progress-dot{background:#fbbf24;border-color:#fbbf24;color:#111827}
+.cd-progress-step.cd-active .cd-progress-dot{border-color:#fbbf24;color:#fbbf24}
+.cd-progress-label{font-size:12px;color:#8f9bb0;line-height:1.4;padding:0 4px}
+.cd-progress-step.cd-done .cd-progress-label,.cd-progress-step.cd-active .cd-progress-label{color:#e5e7eb}

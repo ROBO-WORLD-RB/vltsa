@@ -146,7 +146,7 @@ export function createApp(options = {}) {
     return { id: order.id, token: order.token, productId: order.product_id, name: order.name,
       amountCents: order.amount_cents, currency: 'USD', status: order.status,
       paymentUrl: ['pending','paying'].includes(order.status) ? order.payment_url : null,
-      expiresAt: order.expires_at, fulfillment: order.status === 'paid' ? 'awaiting_delivery' : null,
+      expiresAt: order.expires_at, paidAt: order.paid_at ?? null, fulfillment: order.status === 'paid' ? 'awaiting_delivery' : null,
       payment:order.payment_details&&['pending','paying'].includes(order.status)?JSON.parse(order.payment_details):null };
   }
   async function provider(endpoint, body) {
