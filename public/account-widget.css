@@ -96,6 +96,9 @@
 #vlt-acc-side .menu .sep { height: 1px; background: rgba(255,255,255,0.06); margin: 8px 6px; }
 #vlt-acc-side .foot { margin-top: auto; padding: 16px 20px; color: #8794b6; font-size: 12px; border-top: 1px solid rgba(255,255,255,0.06); }
 
-@media (max-width: 640px) {
-  #vlt-acc-fab { top: 10px; right: 10px; padding: 6px 12px 6px 6px; }
+@media (max-width: 767px) {
+  /* The native hamburger button sits in this same top-right corner on mobile
+     (md:hidden breakpoint is 768px) — shift the fab left to clear it instead
+     of covering it, which was blocking the menu from ever opening. */
+  #vlt-acc-fab { top: 10px; right: 58px; padding: 6px 12px 6px 6px; }
 }
