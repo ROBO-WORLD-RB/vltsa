@@ -3,7 +3,7 @@ import {createApp} from '../server.mjs';
 let paid=false,orderId;
 const methods=[{symbol:'BTC',name:'Bitcoin',networks:[{id:'Bitcoin',name:'Bitcoin Network',aliases:['Bitcoin']}]},
   {symbol:'USDT',name:'Tether',networks:[{id:'Tron',name:'Tron Network',aliases:['Tron']}]}];
-const app=createApp({apiKey:'local-fixture-key',baseUrl:'https://vltstore.example',sandbox:false,dbPath:':memory:',paymentMethods:methods,
+const app=createApp({apiKey:'local-fixture-key',authSecret:'test-secret',baseUrl:'https://vltstore.example',sandbox:false,dbPath:':memory:',paymentMethods:methods,
   catalog:[{id:'checkout-verification',name:'Checkout verification',category:'discord',priceCents:1250,active:true,image:'/assets/vltstore.svg',description:['Local browser verification'],tag:'OG'}],
   fetcher:async(url,options)=>{
     if(options.method==='POST'){

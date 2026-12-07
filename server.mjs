@@ -215,7 +215,12 @@ export function createApp(options = {}) {
   const adminPassword = (options.adminPassword ?? process.env.ADMIN_PASSWORD ?? '').trim();
   let accountsStore;
   const accounts = () => accountsStore ??= (options.accountStore ?? appwriteAccountStore());
-  const sessionSecret = accountSecret || apiKey || 'insecure-dev-secret';
+  // No fallback to apiKey (a payment-provider credential, not a signing secret — reusing
+  // it means leaking OXAPAY_MERCHANT_API_KEY also forges sessions) or a hardcoded default
+  // (forges sessions outright wherever AUTH_SECRET is simply left unset). Every deployment
+  // that signs sessions — admin login included — must set a real one.
+  if (!accountSecret) throw new Error('AUTH_SECRET is required (set it in the environment, or pass options.authSecret for tests).');
+  const sessionSecret = accountSecret;
   // Password hashing: scrypt with a per-user salt. Legacy HMAC hashes are still
   // accepted so pre-existing accounts keep working and get rehashed on next
   // successful sign-in.
@@ -427,11 +432,9 @@ export function createApp(options = {}) {
       } catch { return res.status(409).json({error:'Unable to reserve order. Please try again.'}); }
       const debited = await withUserLock(session.sub, async () => {
         try {
-          const fresh = await accounts().getUser(session.sub);
-          if (!fresh || (fresh.balanceCents||0) < amountCents) return false;
-          fresh.balanceCents -= amountCents;
-          await accounts().upsertUser(fresh);
-          await accounts().createDeposit({id:randomUUID(),email:fresh.email,amountCents,
+          const result = await accounts().adjustBalance(session.sub, -amountCents, { minResult: 0 });
+          if (!result.ok) return false;
+          await accounts().createDeposit({id:randomUUID(),email:session.sub,amountCents,
             note:`Card purchase (balance): ${label}`, method:'cards-balance-debit', status:'credited',
             ip:null,country:null,createdAt:Date.now(),resolvedAt:Date.now(),resolvedBy:'cards-checkout'});
           return true;
@@ -756,10 +759,8 @@ export function createApp(options = {}) {
       if (latest.status === 'credited' || latest.status === 'rejected') return latest;
       if (next === 'credited') {
         await withUserLock(latest.email, async () => {
-          const user = await accounts().getUser(latest.email);
-          if (!user) throw new Error('User no longer exists');
-          user.balanceCents = (user.balanceCents || 0) + (latest.amountCents || 0);
-          await accounts().upsertUser(user);
+          const result = await accounts().adjustBalance(latest.email, latest.amountCents || 0);
+          if (!result.ok) throw new Error('User no longer exists');
         });
       }
       latest.status = next;
@@ -907,14 +908,8 @@ export function createApp(options = {}) {
         const deposit = await accounts().getDeposit(req.params.id);
         if (!deposit) return { status: 404, error: 'Deposit not found.' };
         if (!RESOLVABLE.includes(deposit.status)) return { status: 409, error: 'Deposit already resolved.' };
-        const credited = await withUserLock(deposit.email, async () => {
-          const user = await accounts().getUser(deposit.email);
-          if (!user) return false;
-          user.balanceCents = (user.balanceCents || 0) + (deposit.amountCents || 0);
-          await accounts().upsertUser(user);
-          return true;
-        });
-        if (!credited) return { status: 409, error: 'User no longer exists.' };
+        const credited = await withUserLock(deposit.email, () => accounts().adjustBalance(deposit.email, deposit.amountCents || 0));
+        if (!credited.ok) return { status: 409, error: 'User no longer exists.' };
         deposit.status = 'credited';
         deposit.resolvedAt = Date.now();
         deposit.resolvedBy = adminEmail;
@@ -950,14 +945,16 @@ export function createApp(options = {}) {
       return res.status(400).json({ error: 'Enter an amount.' });
     try {
       const normalized = email.toLowerCase().trim();
-      const newBalance = await withUserLock(normalized, async () => {
-        const user = await accounts().getUser(normalized);
-        if (!user) return undefined;
-        user.balanceCents = Math.max(0, (user.balanceCents || 0) + amount);
-        await accounts().upsertUser(user);
-        return user.balanceCents;
-      });
-      if (newBalance === undefined) return res.status(404).json({ error: 'User not found.' });
+      // minResult: -Infinity — an admin debit is allowed to floor at 0 same as before,
+      // adjustBalance's own minResult can't express "clamp", so clamp after reading via a
+      // plain negative-amount adjust is wrong too; instead let a negative debit that would
+      // go below zero just floor at 0 by capping the delta to -(current balance) first.
+      const current = await accounts().getUser(normalized);
+      if (!current) return res.status(404).json({ error: 'User not found.' });
+      const delta = amount < 0 ? Math.max(amount, -(current.balanceCents || 0)) : amount;
+      const result = await withUserLock(normalized, () => accounts().adjustBalance(normalized, delta, { minResult: 0 }));
+      if (!result.ok) return res.status(404).json({ error: 'User not found.' });
+      const newBalance = result.user.balanceCents;
       const id = randomUUID();
       await accounts().createDeposit({ id, email: normalized, amountCents: Math.abs(amount),
         note: typeof note === 'string' ? note.slice(0, 500) : '',

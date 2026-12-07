@@ -77,14 +77,19 @@ services:
       # after the address is generated; CARDS_ONION_PROXY_SECRET must match nginx's.
       CARDS_ONION_HOST: ${CARDS_ONION_HOST:-}
       CARDS_ONION_PROXY_SECRET: ${CARDS_ONION_PROXY_SECRET:?set CARDS_ONION_PROXY_SECRET in .env}
+      # Required: the app refuses to start without it (server.mjs throws) — sessions
+      # (user sign-in and admin login alike) must never be signed with a fallback secret.
+      AUTH_SECRET: ${AUTH_SECRET:?set AUTH_SECRET in .env.tor}
       # Accounts/balance (sign-in, balanceCents) always live in Appwrite regardless of
       # ORDER_STORE — must point at the same project as the clearnet deployment so a
       # balance deposited there can actually be spent from the onion Cards Directory.
-      APPWRITE_ENDPOINT: ${APPWRITE_ENDPOINT:-}
-      APPWRITE_PROJECT_ID: ${APPWRITE_PROJECT_ID:-}
-      APPWRITE_API_KEY: ${APPWRITE_API_KEY:-}
-      APPWRITE_DATABASE_ID: ${APPWRITE_DATABASE_ID:-}
-      APPWRITE_ORDERS_COLLECTION_ID: ${APPWRITE_ORDERS_COLLECTION_ID:-}
+      # :? (not :-) so a missing value fails `docker compose up` itself, not every
+      # request at runtime with the same unhelpful 503.
+      APPWRITE_ENDPOINT: ${APPWRITE_ENDPOINT:?set APPWRITE_ENDPOINT in .env.tor}
+      APPWRITE_PROJECT_ID: ${APPWRITE_PROJECT_ID:?set APPWRITE_PROJECT_ID in .env.tor}
+      APPWRITE_API_KEY: ${APPWRITE_API_KEY:?set APPWRITE_API_KEY in .env.tor}
+      APPWRITE_DATABASE_ID: ${APPWRITE_DATABASE_ID:?set APPWRITE_DATABASE_ID in .env.tor}
+      APPWRITE_ORDERS_COLLECTION_ID: ${APPWRITE_ORDERS_COLLECTION_ID:?set APPWRITE_ORDERS_COLLECTION_ID in .env.tor}
     expose:
       - "3000"
     healthcheck:

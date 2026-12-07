@@ -7,7 +7,7 @@ const users = new Map();
 const accountStore = { getUser: async e => users.get(e) ?? null, upsertUser: async u => { users.set(u.email, u); }, listUsers: async () => [...users.values()], listDeposits: async () => [] };
 
 async function boot(demo = true) {
-  const app = createApp({ apiKey: '', dbPath: ':memory:', catalog: [], accountStore, adminEmail: 'admin@example.com', adminPassword: 'correct horse battery',
+  const app = createApp({ apiKey: '', authSecret: 'test-secret', dbPath: ':memory:', catalog: [], accountStore, adminEmail: 'admin@example.com', adminPassword: 'correct horse battery',
     cardsStore: cardsStore(':memory:', { demo }) });
   const server = app.listen(0, '127.0.0.1');
   await new Promise(r => server.once('listening', r));

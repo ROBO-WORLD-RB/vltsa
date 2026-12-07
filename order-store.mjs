@@ -63,21 +63,37 @@ export function appwriteAccountStore(config={}) {
   const unpack = row => row && row.payload ? JSON.parse(row.payload) : undefined;
   return {
     kind: 'appwrite-accounts',
-    async getUser(email) {
-      try { return unpack(await base.request(base.rows(table()) + '/' + userRowId(email))); }
+    async getUser(email, tx) {
+      try { return unpack(await base.request(base.rows(table()) + '/' + userRowId(email) + (tx ? '?transactionId=' + encodeURIComponent(tx) : ''))); }
       catch (e) { if (e.status === 404) return undefined; throw e; }
     },
-    async upsertUser(user) {
+    async upsertUser(user, tx) {
       const rowId = userRowId(user.email);
       const data = { productId: 'user', productName: user.email.slice(0, 128), amountCents: Math.max(0, user.balanceCents | 0),
         status: 'paid', trackId: rowId, createdAt: user.joinedAt, updatedAt: Date.now(),
         token: rowId, payload: JSON.stringify(user) };
-      try { await base.request(base.rows(table()) + '/' + rowId, 'PATCH', { data }); return user; }
+      try { await base.request(base.rows(table()) + '/' + rowId, 'PATCH', { data, ...(tx ? { transactionId: tx } : {}) }); return user; }
       catch (e) {
         if (e.status !== 404) throw e;
-        await base.request(base.rows(table()), 'POST', { rowId, data });
+        await base.request(base.rows(table()), 'POST', { rowId, data, ...(tx ? { transactionId: tx } : {}) });
         return user;
       }
+    },
+    // Appwrite-transactional read-check-write: closes the cross-instance race a plain
+    // getUser+upsertUser pair has (two processes — Vercel and the onion VPS both talk to
+    // the same accounts table — can otherwise both read the same stale balance and both
+    // pass a sufficiency check before either writes). minResult guards against going
+    // negative (a debit whose balance check raced and lost should fail, not overdraw).
+    async adjustBalance(email, deltaCents, { minResult = 0 } = {}) {
+      return base.transaction(async tx => {
+        const user = await this.getUser(email, tx);
+        if (!user) return { ok: false, reason: 'no-user' };
+        const next = (user.balanceCents || 0) + deltaCents;
+        if (next < minResult) return { ok: false, reason: 'insufficient', user };
+        const updated = { ...user, balanceCents: next };
+        await this.upsertUser(updated, tx);
+        return { ok: true, user: updated };
+      });
     },
     async listUsers() {
       const params = new URLSearchParams();

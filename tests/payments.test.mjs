@@ -11,7 +11,7 @@ const product = {id:'owned-name',name:'OwnedName',priceCents:15000,category:'Dis
 async function fixture(t, options={}) {
   const calls=[];
   let providerInfo;
-  const app=createApp({apiKey:'test-secret',sandbox:true,baseUrl:'http://localhost:3000',dbPath:':memory:',catalog:[product],
+  const app=createApp({apiKey:'test-secret',authSecret:'test-secret',sandbox:true,baseUrl:'http://localhost:3000',dbPath:':memory:',catalog:[product],
     fetcher:async(url,opts)=>{
       calls.push({url,opts});
       if (opts.method==='POST') {

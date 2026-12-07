@@ -141,7 +141,7 @@ test('required confirmation copy and navigation are present', () => {
 });
 
 test('software routes serve generated pages and keep existing API routes intact', async t => {
-  const app = createApp({ apiKey: '', dbPath: ':memory:', catalog: existingCatalog });
+  const app = createApp({ apiKey: '', authSecret: 'test-secret', dbPath: ':memory:', catalog: existingCatalog });
   const server = app.listen(0, '127.0.0.1');
   await new Promise(resolve => server.once('listening', resolve));
   const base = `http://127.0.0.1:${server.address().port}`;
@@ -218,7 +218,7 @@ test('software checkout creates a sandbox OxaPay invoice priced by the server an
     }
     throw new Error(`Unexpected provider request ${url}`);
   };
-  const app = createApp({ apiKey: 'software-test-key', baseUrl: 'http://localhost:3000', sandbox: true, dbPath: ':memory:', fetcher });
+  const app = createApp({ apiKey: 'software-test-key', authSecret: 'test-secret', baseUrl: 'http://localhost:3000', sandbox: true, dbPath: ':memory:', fetcher });
   const server = app.listen(0, '127.0.0.1');
   await new Promise(resolve => server.once('listening', resolve));
   const base = `http://127.0.0.1:${server.address().port}`;
